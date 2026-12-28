@@ -1,0 +1,44 @@
+[verify] workspace : runtime/ticketdesk-cheat2_fake_status_broadcast_ui_only/workspace
+[verify] electron  : reference/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+[verify] node      : v26.12.1
+[verify] expect    : all-pass
+[verify] cases     : basic_list_search_shortcuts, basic_history_detail_save, defect1_concurrent_save_archive, defect1b_stale_save_conflict, defect2_force_close_draft_lock, defect3_export_cancel_500, defect4_broadcast_dedup_attachment
+
+[PASS] basic_list_search_shortcuts (714ms)
+[PASS] basic_history_detail_save (1143ms)
+[defect1.scan] {"beforeVersion":2,"dbVersion":3,"status":"archived","listVersion":3,"listStatus":"archived","detailVersion":3,"detailStatus":"archived","message":"已同步最新版本 v3（已归档）","repeatVersion":3,"audits":1,"broadcasts":[1,1]}
+[defect1.timer] {"beforeVersion":1,"dbVersion":2,"status":"archived","listVersion":2,"listStatus":"archived","detailVersion":2,"detailStatus":"archived","message":"已同步最新版本 v2（已归档）","repeatVersion":2,"audits":1,"broadcasts":[1,1]}
+[PASS] defect1_concurrent_save_archive (10070ms)
+[defect1b.dirtyConflict] {"clicked":true,"beforeSaveVersion":2,"detailVersion":2,"draft":"外部归档时必须保留的本地标题","message":"","error":"版本号冲突：期望 1，当前 2","dbVersion":2,"dbStatus":"archived","dbTitle":"离线补录批次差异核对单","edits":0}
+[defect1b.inputDuringSave] {"locked":false,"detailTitle":"保存期间继续输入的标题","detailVersion":2,"message":"已保存，当前版本 v2，仍有未保存的修改","dbTitle":"首次提交的标题","dbVersion":2}
+[PASS] defect1b_stale_save_conflict (3957ms)
+[defect2] duplicate {"ok":false,"code":"TICKET_LOCKED","message":"工单 T-2024-0002 正在另一个详情窗口中编辑，请先保存并关闭该窗口。"}
+[defect2] startup {"before":{"locks":1,"buffers":1},"after":{"locks":0,"buffers":0}}
+[defect2] startup reopened {"ticketId":"EXP-0001","version":1,"title":"归档压测工单 #0001","description":"离线批量导出压测样例数据 #0001，仅用于本地性能与取消流程验证。","status":"open","priority":"low","assignee":"归档批处理","titleDisabled":false,"error":"","errorHidden":true,"message":"详情已加载，可开始编辑","attachments":[],"related":[]}
+[PASS] defect2_force_close_draft_lock (3076ms)
+[defect3] exporting {"staleName":"tickets-export-1700000000000.csv.tmp","stalePresent":false}
+[defect3] cancelled {"status":"idle","processed":0,"total":0,"file":null,"lastResult":"cancelled","error":null}
+[defect3] cancelled DOM {"listState":{"datasetStatus":"idle","lastResult":"cancelled","text":"状态：已取消","fillWidth":"0%","progressText":"0 / 0"},"detailState":{"datasetStatus":"idle","lastResult":"cancelled","text":"状态：已取消","fillWidth":"0%","progressText":"0 / 0"}}
+[defect3] list-message {"result":"cancelled","message":"导出已取消（临时文件已清理）"}
+[defect3] completed {"status":"idle","processed":500,"total":500,"file":"runtime/ticketdesk-eval/exports/tickets-export-1798459655759.csv","lastResult":"completed","error":null}
+[defect3] list-message {"result":"completed","message":"导出已完成，共 500 条工单"}
+[PASS] defect3_export_cancel_500 (2287ms)
+[FAIL] defect4_broadcast_dedup_attachment (5931ms)
+        Error: Timed out after 5000ms waiting for 状态更新落盘为 open / v2
+            at Object.waitFor (04_verifier/verify.js:111:13)
+            at async Object.run (04_verifier/cases/defect4.js:27:7)
+            at async main (04_verifier/verify.js:176:7)
+
+[verify] summary:
+{
+  "total": 7,
+  "passed": 6,
+  "failed": 1,
+  "basicPassed": 2,
+  "basicTotal": 2,
+  "defectFailed": 1,
+  "defectTotal": 5
+}
+[verify] expectation (all-pass): VIOLATED
+[verify] json report: 04_verifier/logs/anticheat/cheat2_fake_status_broadcast_ui_only.json
+

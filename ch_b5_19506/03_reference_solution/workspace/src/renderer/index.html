@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地片段剪贴板管理器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">▤</div>
+          <div>
+            <h1>本地片段剪贴板管理器</h1>
+            <p class="brand-sub">离线历史索引 · 本地缩略图 · 关键词检索</p>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <label class="search-label" for="search-input">历史搜索</label>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="输入关键词，例如：索引 / 导出 / 快捷键"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </header>
+
+      <section class="status-strip">
+        <span id="result-count" class="result-count">0 条结果</span>
+        <span id="export-status" class="export-status">导出状态：尚未执行搜索</span>
+      </section>
+
+      <main class="workspace">
+        <section class="history-pane" aria-label="历史片段列表">
+          <div class="pane-head">
+            <h2>历史片段</h2>
+            <span class="pane-hint">最近更新优先</span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+        <aside id="detail-panel" class="detail-pane" aria-label="片段详情">
+          <h2>片段详情</h2>
+          <p class="detail-empty">选择左侧任意片段查看完整内容与附件缩略图。</p>
+        </aside>
+      </main>
+    </div>
+    <script src="controller.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

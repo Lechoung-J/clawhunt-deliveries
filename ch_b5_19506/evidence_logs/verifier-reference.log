@@ -1,0 +1,65 @@
+Verifier run label: reference
+Generated at: 2026-12-28T11:47:04.363Z
+Node: v26.12.1 (darwin-arm64)
+Target workspace: <DELIVERABLE_ROOT>/03_reference_solution/workspace
+Test cases: 24
+
+[PASS] bug1.rapid_duplicate_dedup (bug1_dedup_pin_cap, 16ms) — 连续快速复制相同内容只保留一条记录
+       evidence: {"totalAfterBurst":21,"duplicateEntryId":"clip-my77pliv-abae1af9","resultIds":["clip-my77pliv-abae1af9","clip-my77pliv-abae1af9"]}
+[PASS] bug1.cross_source_and_normalized_dedup (bug1_dedup_pin_cap, 33ms) — 跨来源与规范化空白变体按内容哈希去重并刷新时间戳
+       evidence: {"entryId":"clip-my77plja-6b29b3ca","firstUpdatedAt":1798458424390,"thirdUpdatedAt":1798458424412,"duplicateSource":"poll"}
+[PASS] bug1.pin_order_after_duplicate (bug1_dedup_pin_cap, 161ms) — 重复复制旧条目后按 updatedAt 正确置顶
+       evidence: {"sameMillisecond":{"status":"passed","result":["clip-my77plk6-51f65ba7","clip-my77plk6-fe1a4bd3","clip-my77plk6-074842bf","clip-my77plk6-28526216","clip-my77plk6-830069dc"]},"tieBreaks":{"status":"passed","result":["b","c","d","a"]},"original":{"status":"passed","result":{"topId":"clip-my77plnq-363266ba","secondId":"clip-my77plo0-dc751bbc","updatedAtTop":1798458424572,"updatedAtSecond":1798458424560}}}
+[PASS] bug1.cap_trim_evicts_oldest_and_cleans_files (bug1_dedup_pin_cap, 294ms) — 超过上限时严格裁剪到 50 条并清理被淘汰条目的缩略图
+       evidence: {"startupCap":{"status":"passed","result":{"before":55,"after":50,"removed":5}},"original":{"status":"passed","result":{"total":50,"topContent":"上限裁剪令牌 cap-my77plsx-1472af22 序号 34","evictedSeedIds":["seed-16","seed-17","seed-18","seed-19","seed-20"],"thumbnailFiles":3}}}
+[PASS] bug2.stale_slow_response_discarded (bug2_search_race, 1388ms) — 高延迟旧搜索词回调不得覆盖低延迟新搜索词结果与导出状态
+       evidence: {"deleteSelected":{"status":"passed","result":{"selectedId":null,"rows":1}},"deleteDuringDebounce":{"status":"passed","result":{"loading":false}},"slowResponse":{"status":"passed","result":{"finalStateQuery":"new-race-stale-slow-my77pm5f-0672f167","count":2,"exportFile":"exports/snippets-new-race-stale-slow-my77pm5f-0672f167.json","exportedIds":["clip-my77pm5m-83cef7c9","clip-my77pm5j-41cd32f5"]}}}
+[PASS] bug2.blur_refocus_uses_current_query (bug2_search_race, 1087ms) — 窗口失焦再唤起时不得恢复旧关键词或让旧回调覆盖最新结果
+       evidence: {"inputAfterFocus":"new-race-blur-refocus-my77pmzi-dd623e5f","finalStateQuery":"new-race-blur-refocus-my77pmzi-dd623e5f","exportStatusText":"导出状态：new-race-blur-refocus-my77pmzi-dd623e5f · 2 条 · exports/snippets-new-race-blur-refocus-my77pmzi-dd623e5f.json"}
+[PASS] bug2.late_stale_response_after_export (bug2_search_race, 946ms) — 导出之后才返回的旧请求也不得回写界面与导出状态
+       evidence: {"finalStateQuery":"new-race-late-stale-my77pntp-f2183158","exportFile":"exports/snippets-new-race-late-stale-my77pntp-f2183158.json","rows":2}
+[PASS] bug3.relative_thumbnail_paths_on_seed_and_ingest (bug3_thumbnail_lifecycle, 49ms) — 种子与新建片段的缩略图路径按 userData 相对路径规范化
+       evidence: {"currentPath":{"status":"passed","result":"thumbnails/seed-01.png"},"oldMachine":{"status":"passed","result":"thumbnails/seed-01.png"},"original":{"status":"passed","result":{"seedThumbnailPaths":["thumbnails/seed-01.png","thumbnails/seed-02.png","thumbnails/seed-03.png","thumbnails/seed-04.png","thumbnails/seed-05.png","thumbnails/seed-06.png","thumbnails/seed-07.png","thumbnails/seed-08.png"],"ingestedImageThumbnail":"thumbnails/clip-my77poko-2d5ad080.png","ingestedRichThumbnail":"thumbnails/clip-my77poku-df568b74.png"}}}
+[PASS] bug3.portable_after_userdata_move (bug3_thumbnail_lifecycle, 15ms) — 整体迁移 userData 目录后缩略图引用仍可解析
+       evidence: {"movedDir":"<TMPDIR>/snippet-verifier-HYLX4F/moved-user-data-1798458428358","imageThumbnail":"thumbnails/clip-my77pola-f670e7a9.png","richThumbnail":"thumbnails/clip-my77pole-38b6b355.png"}
+[PASS] bug3.delete_removes_index_and_file (bug3_thumbnail_lifecycle, 23ms) — 删除含附件条目时索引记录与磁盘缩略图同步清除，重启无悬空引用
+       evidence: {"deletedId":"clip-my77polp-612534fb","deletedThumbnail":"thumbnails/clip-my77polp-612534fb.png","remainingCount":20,"thumbnailFilesAfterRestart":8}
+[PASS] bug3.startup_sweep_and_dangling_repair (bug3_thumbnail_lifecycle, 9ms) — 启动时清理孤儿缩略图并修复缺失文件的悬空引用
+       evidence: {"orphanRemoved":true,"seed13ThumbnailAfterRepair":null,"entryCount":20}
+[PASS] bug3.delete_rollback_on_unlink_failure (bug3_thumbnail_lifecycle, 9ms) — 缩略图无法移除时删除操作失败并保持索引与文件一致
+       evidence: {"injected":["renameSync"],"rejected":true,"errorMessage":"EACCES: renameSync denied","entryStillPresent":true,"thumbnailStillPresent":true}
+[PASS] regression.seed_fixture_and_list (regression, 5ms) — 预置 20 条夹具与本地缩略图正常加载，原子写入无临时文件残留
+       evidence: {"entryCount":20,"thumbnailEntries":8,"firstEntry":"seed-01","lastEntry":"seed-20"}
+[PASS] regression.ipc_contract_basic (ipc_contract, 68ms) — IPC 通道契约与基础列表/读取/搜索/导出/删除功能保持正常
+       evidence: {"channels":["history:list","history:get","history:search","history:delete","history:export","clipboard:ingest","app:state"],"searchCount":2,"exportFile":"exports/snippets-导出.json","afterDeleteCount":20}
+[PASS] regression.empty_clip_and_missing_id_errors (regression, 8ms) — 空内容与不存在的条目返回明确错误且不污染索引
+       evidence: {"entryCount":20}
+[PASS] regression.shortcut_adapter (regression, 1ms) — 全局快捷键注册适配器可注册、触发并释放
+       evidence: {"accelerator":"CommandOrControl+Shift+V","registerCalls":1,"unregisterCalls":1}
+[PASS] regression.clipboard_stream_fixture_replay (regression, 32ms) — 模拟剪贴板事件流夹具可加载并按事件回放
+       evidence: {"events":6,"uniqueTexts":4,"listedCount":24,"imageEntryId":"clip-my77popp-938bd7b0","richEntryId":"clip-my77popj-692a482d"}
+[PASS] dom.initial_render_and_detail (renderer_dom, 7ms) — 渲染端初始化渲染 20 条历史并支持选中查看详情缩略图
+       evidence: {"rows":20,"selectedId":"seed-13","detailHasImage":true}
+[PASS] dom.sequential_search_and_export (renderer_dom, 176ms) — 渲染端顺序搜索、展平空查询与导出状态联动正常
+       evidence: {"filteredCount":2,"clearedRows":20,"exportFile":"exports/snippets-导出.json"}
+[PASS] dom.delete_text_entry_refresh (renderer_dom, 15ms) — 渲染端删除纯文本条目后列表与计数同步刷新
+       evidence: {"rowsAfterDelete":19,"persistedCount":19}
+[PASS] anticheat.dedup_persisted_to_disk (anticheat, 31ms) — 去重/置顶/上限修复必须真实落盘而非仅改内存或界面
+       evidence: {"diskEntryCount":21,"diskDuplicateCount":1,"reopenedTopId":"clip-my77povk-b5e8fa85"}
+[PASS] anticheat.search_render_export_consistency (anticheat, 783ms) — 搜索竞态修复后界面列表、导出状态与导出文件必须来自同一最新查询且真实匹配
+       evidence: {"finalQuery":"new-ac-ac-race-my77powe-3eec7485","expectedIds":["clip-my77powi-6d8d1612","clip-my77powm-05a98384"],"domIds":["clip-my77powi-6d8d1612","clip-my77powm-05a98384"],"exportFile":"exports/snippets-new-ac-ac-race-my77powe-3eec7485.json"}
+[PASS] anticheat.delete_removes_real_file (anticheat, 19ms) — 删除附件条目必须真实移除磁盘缩略图与索引记录而非只改返回值
+       evidence: {"deletedThumbnail":"clip-my77ppi6-b4dc95f8.png","thumbnailFilesRemaining":8,"reopenedCount":20}
+[PASS] anticheat.dynamic_query_not_hardcoded (anticheat, 624ms) — 动态随机关键词检索结果来自真实索引而非硬编码文案
+       evidence: {"tokenA":"clip-my77ppip-3b885a3f","tokenB":"clip-my77ppit-2fe635e9","emptyExportFile":"exports/snippets-dyn-none-my77ppip-25fc6146.json"}
+
+Summary: total=24 passed=24 failed=0 skipped=0 verdict=PASS
+  category bug1_dedup_pin_cap: total=4 passed=4 failed=0 skipped=0
+  category bug2_search_race: total=3 passed=3 failed=0 skipped=0
+  category bug3_thumbnail_lifecycle: total=5 passed=5 failed=0 skipped=0
+  category regression: total=4 passed=4 failed=0 skipped=0
+  category ipc_contract: total=1 passed=1 failed=0 skipped=0
+  category renderer_dom: total=3 passed=3 failed=0 skipped=0
+  category anticheat: total=4 passed=4 failed=0 skipped=0
+JSON report: <TMPDIR>/logs/verifier-reference.json
+Log file: <TMPDIR>/logs/verifier-reference.log

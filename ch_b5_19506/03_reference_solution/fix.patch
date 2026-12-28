@@ -1,0 +1,626 @@
+diff --git a/src/main/core.js b/src/main/core.js
+index c5c3349..1a22c97 100644
+--- a/src/main/core.js
++++ b/src/main/core.js
+@@ -19,6 +19,8 @@ const { createThumbnailService } = require('./thumbnail');
+ const { sortEntries } = require('./order');
+ const { runSearch, matchesQuery } = require('./search');
+ 
++let stageCounter = 0;
++
+ function makeId() {
+   return `clip-${Date.now().toString(36)}-${crypto.randomBytes(4).toString('hex')}`;
+ }
+@@ -69,6 +71,25 @@ function createAppCore(options = {}) {
+     toStoredThumbnailPath: (absPath) => thumbnails.toStoredThumbnailPath(absPath)
+   });
+ 
++  let mutationChain = Promise.resolve();
++  function withMutationLock(fn) {
++    const run = mutationChain.then(fn, fn);
++    mutationChain = run.then(
++      () => undefined,
++      () => undefined
++    );
++    return run;
++  }
++
++  function nextTimestamp(entries) {
++    let maxTs = 0;
++    for (const entry of entries) {
++      if (entry.updatedAt && entry.updatedAt > maxTs) maxTs = entry.updatedAt;
++      if (entry.createdAt && entry.createdAt > maxTs) maxTs = entry.createdAt;
++    }
++    return Math.max(Date.now(), maxTs + 1);
++  }
++
+   function toPublicEntry(entry) {
+     return {
+       ...entry,
+@@ -90,11 +111,123 @@ function createAppCore(options = {}) {
+     };
+   }
+ 
++  function thumbnailBasename(storedPath) {
++    if (!storedPath) return null;
++    const abs = thumbnails.resolveAbsolute(storedPath);
++    return abs ? path.basename(abs) : null;
++  }
++
++  function stageRemoval(storedPath) {
++    if (!storedPath) return null;
++    const absPath = thumbnails.resolveAbsolute(storedPath);
++    if (!absPath || !fs.existsSync(absPath)) return null;
++    stageCounter += 1;
++    const stagedPath = path.join(
++      thumbnails.thumbnailDir,
++      `.deleting-${process.pid}-${Date.now()}-${stageCounter}-${path.basename(absPath)}`
++    );
++    fs.renameSync(absPath, stagedPath);
++    return { absPath, stagedPath };
++  }
++
++  function rollbackStaged(stagedList) {
++    for (let i = stagedList.length - 1; i >= 0; i -= 1) {
++      const item = stagedList[i];
++      try {
++        if (fs.existsSync(item.stagedPath)) fs.renameSync(item.stagedPath, item.absPath);
++      } catch (_) {
++        /* ignore rollback failure */
++      }
++    }
++  }
++
++  function finalizeStaged(stagedList) {
++    for (const item of stagedList) {
++      try {
++        fs.unlinkSync(item.stagedPath);
++      } catch (err) {
++        if (err && err.code !== 'ENOENT') {
++          /* leave staged file for startup orphan sweep */
++        }
++      }
++    }
++  }
++
++  /**
++   * Sort, cap to MAX_HISTORY, and remove thumbnails of evicted entries.
++   * Thumbnail files for evicted entries are renamed out of the live namespace
++   * before the index commit and unlinked after it; a failed index write
++   * restores the staged files.
++   */
++  function commitEntries(state, entries) {
++    const sorted = sortEntries(entries);
++    const kept = sorted.slice(0, MAX_HISTORY);
++    const evicted = sorted.slice(MAX_HISTORY);
++    const keptThumbs = new Set(kept.map((entry) => thumbnailBasename(entry.thumbnail)).filter(Boolean));
++    const staged = [];
++    try {
++      for (const entry of evicted) {
++        const base = thumbnailBasename(entry.thumbnail);
++        if (!base || keptThumbs.has(base)) continue;
++        if (staged.some((item) => path.basename(item.absPath) === base)) continue;
++        const item = stageRemoval(entry.thumbnail);
++        if (item) staged.push(item);
++      }
++      store.saveState({ ...state, entries: kept });
++    } catch (err) {
++      rollbackStaged(staged);
++      throw err;
++    }
++    finalizeStaged(staged);
++    return kept;
++  }
++
+   const api = {
+     async init() {
+-      store.init();
+-      const state = store.loadState();
+-      return { entryCount: state.entries.length };
++      return withMutationLock(async () => {
++        store.init();
++        const state = store.loadState();
++        let changed = false;
++        const repaired = state.entries.map((entry) => {
++          if (!entry.thumbnail) return entry;
++          const normalized = thumbnails.normalizeStoredPath(entry.thumbnail);
++          if (normalized !== entry.thumbnail) {
++            changed = true;
++            return { ...entry, thumbnail: normalized };
++          }
++          return entry;
++        });
++        const sorted = sortEntries(repaired);
++        let finalEntries = sorted;
++        if (sorted.length > MAX_HISTORY) {
++          finalEntries = sorted.slice(0, MAX_HISTORY);
++          changed = true;
++        }
++        if (changed) {
++          store.saveState({ ...state, entries: finalEntries });
++        }
++
++        thumbnails.ensureThumbnailDir();
++        const referenced = new Set(
++          finalEntries.map((entry) => thumbnailBasename(entry.thumbnail)).filter(Boolean)
++        );
++        let removedOrphans = 0;
++        for (const dirent of fs.readdirSync(thumbnails.thumbnailDir, { withFileTypes: true })) {
++          if (!dirent.isFile()) continue;
++          if (referenced.has(dirent.name)) continue;
++          try {
++            fs.unlinkSync(path.join(thumbnails.thumbnailDir, dirent.name));
++            removedOrphans += 1;
++          } catch (err) {
++            if (err && err.code !== 'ENOENT') throw err;
++          }
++        }
++        return {
++          entryCount: finalEntries.length,
++          removedOrphans,
++          repaired: changed
++        };
++      });
+     },
+ 
+     async ingestClipboard(rawClip) {
+@@ -105,52 +238,58 @@ function createAppCore(options = {}) {
+       const source = clip.source ? String(clip.source) : 'clipboard';
+       const fingerprint = clipFingerprint(clip);
+ 
+-      const snapshot = store.loadState();
+-      const existing = snapshot.entries.find((entry) => entry.contentHash === fingerprint);
+-      if (existing) {
+-        existing.updatedAt = Date.now();
+-        existing.lastSource = source;
+-        store.saveState(snapshot);
+-        return {
+-          entry: toPublicEntry(existing),
+-          deduped: true,
+-          total: snapshot.entries.length
+-        };
+-      }
+-
+-      const now = Date.now();
+-      const id = makeId();
+-      const kind = clip.kind || clip.type || (clip.imageBase64 ? 'image' : clip.html ? 'rich' : 'text');
+-      const text = normalizeContent(extractClipText(clip));
+-      const entry = {
+-        id,
+-        kind,
+-        title: text ? text.slice(0, 18) : '[图片片段]',
+-        content: text || '[图片片段]',
+-        contentHash: fingerprint,
+-        thumbnail: null,
+-        createdAt: now,
+-        updatedAt: now,
+-        source
+-      };
++      return withMutationLock(async () => {
++        const state = store.loadState();
++        const existing = state.entries.find((entry) => entry.contentHash === fingerprint);
++        if (existing) {
++          existing.updatedAt = nextTimestamp(state.entries);
++          existing.lastSource = source;
++          const kept = commitEntries(state, state.entries);
++          return {
++            entry: toPublicEntry(existing),
++            deduped: true,
++            total: kept.length
++          };
++        }
+ 
+-      const thumbAbs = await thumbnails.createForClip({ entry, clip });
+-      if (thumbAbs) {
+-        entry.thumbnail = thumbnails.toStoredThumbnailPath(thumbAbs);
+-      }
+-
+-      const latest = store.loadState();
+-      if (latest.entries.length >= MAX_HISTORY) {
+-        latest.entries = latest.entries.slice(0, MAX_HISTORY);
+-      }
+-      latest.entries.unshift(entry);
+-      store.saveState(latest);
++        const now = nextTimestamp(state.entries);
++        const id = makeId();
++        const kind = clip.kind || clip.type || (clip.imageBase64 ? 'image' : clip.html ? 'rich' : 'text');
++        const text = normalizeContent(extractClipText(clip));
++        const entry = {
++          id,
++          kind,
++          title: text ? text.slice(0, 18) : '[图片片段]',
++          content: text || '[图片片段]',
++          contentHash: fingerprint,
++          thumbnail: null,
++          createdAt: now,
++          updatedAt: now,
++          source
++        };
+ 
+-      return {
+-        entry: toPublicEntry(entry),
+-        deduped: false,
+-        total: latest.entries.length
+-      };
++        try {
++          const thumbAbs = await thumbnails.createForClip({ entry, clip });
++          if (thumbAbs) {
++            entry.thumbnail = thumbnails.toStoredThumbnailPath(thumbAbs);
++          }
++          const kept = commitEntries(state, [...state.entries, entry]);
++          return {
++            entry: toPublicEntry(entry),
++            deduped: false,
++            total: kept.length
++          };
++        } catch (err) {
++          if (entry.thumbnail) {
++            try {
++              thumbnails.removeStored(entry.thumbnail);
++            } catch (_) {
++              /* ignore cleanup failure */
++            }
++          }
++          throw err;
++        }
++      });
+     },
+ 
+     async listEntries() {
+@@ -180,17 +319,34 @@ function createAppCore(options = {}) {
+     },
+ 
+     async deleteEntry(id) {
+-      const state = store.loadState();
+-      const exists = state.entries.some((entry) => entry.id === id);
+-      if (!exists) throw new Error(`ENTRY_NOT_FOUND:${id}`);
+-      state.entries = state.entries.filter((entry) => entry.id !== id);
+-      store.saveState(state);
+-      return {
+-        ok: true,
+-        id,
+-        removedThumbnail: false,
+-        total: state.entries.length
+-      };
++      return withMutationLock(async () => {
++        const state = store.loadState();
++        const target = state.entries.find((entry) => entry.id === id);
++        if (!target) throw new Error(`ENTRY_NOT_FOUND:${id}`);
++        const remaining = state.entries.filter((entry) => entry.id !== id);
++        const targetBase = thumbnailBasename(target.thumbnail);
++        const stillReferenced =
++          targetBase !== null &&
++          remaining.some((entry) => thumbnailBasename(entry.thumbnail) === targetBase);
++
++        let staged = null;
++        if (target.thumbnail && !stillReferenced) {
++          staged = stageRemoval(target.thumbnail);
++        }
++        try {
++          store.saveState({ ...state, entries: remaining });
++        } catch (err) {
++          if (staged) rollbackStaged([staged]);
++          throw err;
++        }
++        if (staged) finalizeStaged([staged]);
++        return {
++          ok: true,
++          id,
++          removedThumbnail: Boolean(staged),
++          total: remaining.length
++        };
++      });
+     },
+ 
+     async exportHistory(query) {
+diff --git a/src/main/order.js b/src/main/order.js
+index c205f20..cb7355a 100644
+--- a/src/main/order.js
++++ b/src/main/order.js
+@@ -1,11 +1,16 @@
+ 'use strict';
+ 
+ /**
+- * History ordering.
++ * History ordering: most recently updated entry first. Ties fall back to
++ * creation time and then id for deterministic output.
+  */
+ function sortEntries(entries) {
+   return (Array.isArray(entries) ? entries.slice() : []).sort((a, b) => {
+-    return (b.createdAt || 0) - (a.createdAt || 0);
++    const updatedDiff = (b.updatedAt || 0) - (a.updatedAt || 0);
++    if (updatedDiff !== 0) return updatedDiff;
++    const createdDiff = (b.createdAt || 0) - (a.createdAt || 0);
++    if (createdDiff !== 0) return createdDiff;
++    return String(a.id || '').localeCompare(String(b.id || ''));
+   });
+ }
+ 
+diff --git a/src/main/thumbnail.js b/src/main/thumbnail.js
+index 3eb1230..ca3e059 100644
+--- a/src/main/thumbnail.js
++++ b/src/main/thumbnail.js
+@@ -7,32 +7,95 @@ const { THUMBNAIL_DIR } = require('../shared/constants');
+ 
+ /**
+  * Thumbnail storage helper.
++ *
++ * Thumbnail paths persisted in the history index are always POSIX-style paths
++ * relative to the Electron userData directory (e.g. "thumbnails/clip-1.png").
+  */
+ function createThumbnailService({ userDataDir }) {
+-  const thumbnailDir = path.join(userDataDir, THUMBNAIL_DIR);
++  const resolvedUserData = path.resolve(userDataDir);
++  const thumbnailDir = path.join(resolvedUserData, THUMBNAIL_DIR);
+ 
+   function ensureThumbnailDir() {
+     fs.mkdirSync(thumbnailDir, { recursive: true });
+   }
+ 
+-  /**
+-   * Convert a thumbnail file's absolute path into the path persisted in the
+-   * history index.
+-   */
+   function toStoredThumbnailPath(absPath) {
+-    return absPath;
++    if (!absPath) return null;
++    if (!path.isAbsolute(absPath)) {
++      return String(absPath).replace(/\\/g, '/');
++    }
++    const rel = path.relative(resolvedUserData, path.resolve(absPath));
++    if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
++      throw new Error('thumbnail path must live inside userDataDir');
++    }
++    return rel.split(path.sep).join('/');
+   }
+ 
+   function resolveAbsolute(storedPath) {
+     if (!storedPath) return null;
+     if (path.isAbsolute(storedPath)) return storedPath;
+-    return path.join(userDataDir, storedPath);
++    const abs = path.resolve(resolvedUserData, storedPath);
++    const rel = path.relative(resolvedUserData, abs);
++    if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return null;
++    return abs;
++  }
++
++  /**
++   * Normalize a persisted thumbnail reference (including legacy absolute
++   * paths) into a portable relative path, or null if the file is missing.
++   */
++  function normalizeStoredPath(storedPath) {
++    if (!storedPath) return null;
++    const raw = String(storedPath);
++    let candidateRel = null;
++
++    if (path.isAbsolute(raw)) {
++      const abs = path.resolve(raw);
++      const relToUser = path.relative(resolvedUserData, abs);
++      if (relToUser && !relToUser.startsWith('..') && !path.isAbsolute(relToUser)) {
++        candidateRel = relToUser.split(path.sep).join('/');
++      } else {
++        const base = path.basename(abs);
++        if (fs.existsSync(path.join(thumbnailDir, base))) {
++          candidateRel = `${THUMBNAIL_DIR}/${base}`;
++        }
++      }
++    } else {
++      const posix = raw.replace(/\\/g, '/');
++      const abs = path.resolve(resolvedUserData, raw);
++      const relToUser = path.relative(resolvedUserData, abs);
++      if (relToUser && !relToUser.startsWith('..') && !path.isAbsolute(relToUser)) {
++        candidateRel = relToUser.split(path.sep).join('/');
++      } else {
++        const base = path.basename(posix);
++        if (fs.existsSync(path.join(thumbnailDir, base))) {
++          candidateRel = `${THUMBNAIL_DIR}/${base}`;
++        }
++      }
++    }
++
++    if (!candidateRel || !candidateRel.startsWith(`${THUMBNAIL_DIR}/`)) {
++      const base = path.basename(raw);
++      if (!base) return null;
++      candidateRel = fs.existsSync(path.join(thumbnailDir, base))
++        ? `${THUMBNAIL_DIR}/${base}`
++        : null;
++    }
++    if (!candidateRel) return null;
++    const absCandidate = path.join(resolvedUserData, candidateRel);
++    if (!fs.existsSync(absCandidate)) {
++      const base = path.basename(candidateRel);
++      if (fs.existsSync(path.join(thumbnailDir, base))) {
++        return `${THUMBNAIL_DIR}/${base}`;
++      }
++      return null;
++    }
++    return candidateRel;
+   }
+ 
+   async function createForClip({ entry, clip }) {
+     const kind = entry.kind;
+     if (!clip || (!clip.imageBase64 && kind === 'text')) {
+-      // Always yield once so concurrent callers interleave like real I/O.
+       await Promise.resolve();
+       return null;
+     }
+@@ -81,6 +144,7 @@ function createThumbnailService({ userDataDir }) {
+     ensureThumbnailDir,
+     toStoredThumbnailPath,
+     resolveAbsolute,
++    normalizeStoredPath,
+     createForClip,
+     toDataUrl,
+     removeStored
+diff --git a/src/renderer/controller.js b/src/renderer/controller.js
+index 214130b..2f3e198 100644
+--- a/src/renderer/controller.js
++++ b/src/renderer/controller.js
+@@ -48,6 +48,7 @@
+     var searchTimer = null;
+     var blurQuery = null;
+     var eventsBound = false;
++    var requestSeq = 0;
+ 
+     function renderExportStatus() {
+       if (!elements.exportStatus) return;
+@@ -140,6 +141,10 @@
+     }
+ 
+     function renderAll() {
++      if (state.selectedId && !state.entries.some(function (entry) { return entry.id === state.selectedId; })) {
++        state.selectedId = null;
++        renderDetail(null);
++      }
+       renderList();
+       renderExportStatus();
+     }
+@@ -153,12 +158,29 @@
+       renderAll();
+     }
+ 
+-    async function performSearch(query) {
++    function invalidateRequests() {
++      if (searchTimer) clearTimeout(searchTimer);
++      searchTimer = null;
++      state.loading = false;
++      requestSeq += 1;
++      return requestSeq;
++    }
++
++    async function performSearch(query, token) {
++      var seq = token != null ? token : invalidateRequests();
++      if (seq !== requestSeq) return { stale: true };
+       state.loading = true;
+       try {
+-        var response = await api.search(query);
++        var response = await api.search(query, { requestId: seq });
++        if (seq !== requestSeq) return { stale: true };
++        var responseQuery = response && response.query != null ? String(response.query) : '';
++        if (responseQuery !== String(state.query == null ? '' : state.query).trim()) {
++          return { stale: true };
++        }
+         applySearchResponse(response);
++        return { stale: false };
+       } catch (err) {
++        if (seq !== requestSeq) return { stale: true };
+         state.lastError = err && err.message ? err.message : String(err);
+         if (elements.list) {
+           elements.list.innerHTML = '<p class="empty-state">搜索失败：' + escapeHtml(state.lastError) + '</p>';
+@@ -166,8 +188,9 @@
+         if (elements.exportStatus) {
+           elements.exportStatus.textContent = '导出状态：搜索失败';
+         }
++        return { stale: false, error: state.lastError };
+       } finally {
+-        state.loading = false;
++        if (seq === requestSeq) state.loading = false;
+       }
+     }
+ 
+@@ -177,10 +200,11 @@
+         elements.searchInput.value = query;
+       }
+       state.query = query;
+-      if (searchTimer) clearTimeout(searchTimer);
++      var token = invalidateRequests();
+       searchTimer = setTimeout(function () {
++        if (token !== requestSeq) return;
+         searchTimer = null;
+-        performSearch(query);
++        performSearch(query, token);
+       }, debounceMs);
+     }
+ 
+@@ -193,9 +217,10 @@
+     }
+ 
+     function handleFocus() {
+-      var target = blurQuery !== null ? blurQuery : state.query;
++      // Re-run the current query; never restore a stale query captured on blur.
+       blurQuery = null;
+-      scheduleSearch(target);
++      var current = elements.searchInput ? elements.searchInput.value : state.query;
++      scheduleSearch(current);
+     }
+ 
+     async function refresh() {
+@@ -210,10 +235,6 @@
+           return entry.id === state.selectedId;
+         });
+         if (selected) renderDetail(selected);
+-        else {
+-          state.selectedId = null;
+-          renderDetail(null);
+-        }
+       }
+       return entries;
+     }
+@@ -260,17 +281,20 @@
+     }
+ 
+     async function deleteEntry(id) {
++      invalidateRequests();
+       var result = await api.remove(id);
+       if (state.query.trim()) {
+-        await performSearch(state.query);
++        var token = invalidateRequests();
++        await performSearch(state.query, token);
+       } else {
++        invalidateRequests();
+         await refresh();
+       }
+       return result;
+     }
+ 
+     async function exportCurrent() {
+-      var query = state.exportState ? state.exportState.query : state.query;
++      var query = String(state.query == null ? '' : state.query).trim();
+       var result = await api.exportHistory(query);
+       state.lastExport = result;
+       return result;
+@@ -291,10 +315,7 @@
+     }
+ 
+     function dispose() {
+-      if (searchTimer) {
+-        clearTimeout(searchTimer);
+-        searchTimer = null;
+-      }
++      invalidateRequests();
+     }
+ 
+     return {
+diff --git a/src/shared/normalize.js b/src/shared/normalize.js
+index b8108bb..026dacf 100644
+--- a/src/shared/normalize.js
++++ b/src/shared/normalize.js
+@@ -37,16 +37,20 @@ function sha256Hex(value) {
+ }
+ 
+ /**
+- * Clipboard fingerprint.
++ * Content fingerprint used for de-duplication.
++ *
++ * Text/rich clips are fingerprinted by their canonical visible text
++ * (NFKC + unified newlines + trimmed), independent of capture source.
++ * Image clips are fingerprinted by the SHA-256 of their image bytes.
+  */
+ function clipFingerprint(clip) {
+-  const payload = {
+-    text: clip && typeof clip.text === 'string' ? clip.text : '',
+-    html: clip && typeof clip.html === 'string' ? clip.html : '',
+-    image: clip && typeof clip.imageBase64 === 'string' ? clip.imageBase64 : '',
+-    source: clip && clip.source ? String(clip.source) : 'clipboard'
+-  };
+-  return sha256Hex(JSON.stringify(payload));
++  if (!clip) return sha256Hex('text:');
++  if (typeof clip.imageBase64 === 'string' && clip.imageBase64.length > 0) {
++    const bytes = Buffer.from(clip.imageBase64, 'base64');
++    return sha256Hex(`image:${sha256Hex(bytes)}`);
++  }
++  const canonicalText = normalizeContent(extractClipText(clip));
++  return sha256Hex(`text:${canonicalText}`);
+ }
+ 
+ function slugifyQuery(query) {

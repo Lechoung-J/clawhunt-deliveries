@@ -1,0 +1,16 @@
+Verifier run label: old
+Generated at: 2026-12-28T11:47:27.998Z
+Node: v26.12.1 (darwin-arm64)
+Target workspace: <TMPDIR>/original/03_reference_solution/workspace
+Test cases: 1
+
+[FAIL] bug2.stale_slow_response_discarded (bug2_search_race, 1388ms) — 高延迟旧搜索词回调不得覆盖低延迟新搜索词结果与导出状态
+       error: deleteSelected: deleted selection cleared: expected null, got "clip-my77q3rn-2c07854e" | deleteDuringDebounce: obsolete timer must not keep loading true: expected false, got true
+       Error: deleteSelected: deleted selection cleared: expected null, got "clip-my77q3rn-2c07854e" | deleteDuringDebounce: obsolete timer must not keep loading true: expected false, got true
+           at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+
+Summary: total=1 passed=0 failed=1 skipped=0 verdict=FAIL
+  category bug2_search_race: total=1 passed=0 failed=1 skipped=0
+JSON report: <TMPDIR>/logs/control_old_controller.json
+Log file: <TMPDIR>/logs/control_old_controller.log

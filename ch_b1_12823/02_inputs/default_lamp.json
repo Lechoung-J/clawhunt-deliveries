@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "default_lamp",
+  "label": "标准选型",
+  "displayName": "经典折叠台灯 · 标准工况",
+  "description": "标准杆长与桌面尺寸，初始光轴落点在桌面内，光斑右缘超出桌面并被裁切；上臂限位 120°。",
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "area": "cm2",
+    "sceneUnit": "1 scene unit = 1 cm"
+  },
+  "coordinateSystem": {
+    "origin": "桌面几何中心；台灯底座中心位于原点",
+    "x": "桌面宽度方向，向右为正",
+    "y": "竖直向上，桌面上表面为 y = 0",
+    "z": "桌面深度方向，朝向主视角为正；灯臂与光轴在 z = 0 平面内运动，U 形叉架两侧臂位于 z = ±3.05 cm",
+    "angleConvention": "下臂角 θ₁、上臂角 θ₂ 和光轴俯仰角 φ 在 X–Y 平面内从 +X 轴逆时针量取。两臂夹角取最小夹角（0°–180°）。从腕关节 P2 经分叉点 F 到俯仰枢轴 P3 的方向为 θ₂ + 14°。拖动目标为 P3，沿 φ 从 P3 前进 1.4 cm 到达发光面中心 A。"
+  },
+  "lamp": {
+    "baseHeightCm": 4.0,
+    "lowerArmLengthCm": 26.0,
+    "upperArmLengthCm": 24.0,
+    "neckLengthCm": 8.5,
+    "neckAngleOffsetDeg": 14.0,
+    "neckStemLengthCm": 2.5,
+    "lensOffsetCm": 1.4,
+    "joints": {
+      "lowerArm": { "minDeg": 35.0, "maxDeg": 100.0, "initialDeg": 72.0 },
+      "upperArm": { "minDeg": -30.0, "maxDeg": 120.0, "initialDeg": 18.0 },
+      "headTilt": { "minDeg": -116.0, "maxDeg": -64.0, "initialDeg": -84.0 }
+    },
+    "foldPose": { "lowerArmDeg": 18.0, "upperArmDeg": -174.0, "headTiltDeg": -165.0 },
+    "beam": { "coneHalfAngleDeg": 30.0, "softEdge": 0.78, "nominalLumens": 720 }
+  },
+  "table": {
+    "widthCm": 124.0,
+    "depthCm": 72.0,
+    "thicknessCm": 3.0,
+    "surfaceY": 0.0
+  },
+  "colorTemperatures": {
+    "warm": { "label": "暖白", "kelvin": 2700, "colorHex": "#FFB067", "intensity": 1.0 },
+    "cool": { "label": "冷白", "kelvin": 5600, "colorHex": "#9CC8FF", "intensity": 1.0 }
+  },
+  "defaultColorTemp": "warm"
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>折叠台灯选型台 · Folding Lamp Selector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312171f'/%3E%3Cpath d='M7 25h18M9 25l5-11 8 4' stroke='%23ffb067' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='18' r='2.4' fill='%23ffb067'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div id="app" data-ready="false" data-input="default_lamp" data-color-temp="warm" data-fold-phase="open" data-dragging="false" style="--accent:#FFB067">
+    <header class="topbar">
+      <div class="brandmark">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#141a22" stroke="rgba(255,255,255,.12)"/>
+          <path d="M8 30h24" stroke="rgba(214,228,244,.45)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 30l5-15 10 5" stroke="#ffb067" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="30" r="2.4" fill="#0d1218" stroke="#ffb067" stroke-width="1.8"/>
+          <circle cx="17" cy="15" r="2.4" fill="#0d1218" stroke="#dbe5f1" stroke-width="1.8"/>
+          <path d="M25 18l5 1.5-1.2 4.2-5-1.5z" fill="#2c333d" stroke="#dbe5f1" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <div class="brandcopy">
+          <h1>折叠台灯选型台</h1>
+          <p>FOLDING LAMP SELECTOR · 双关节限位 · 光锥覆盖几何示意</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="preset-switch" role="group" aria-label="输入预设">
+          <span class="switch-label">输入预设</span>
+          <button type="button" class="seg-btn is-active" data-testid="preset-default" data-preset="default_lamp" data-line="standard" aria-pressed="true">
+            <span>标准选型</span><small>default_lamp</small>
+          </button>
+          <button type="button" class="seg-btn" data-testid="preset-boundary" data-preset="boundary_lamp" data-line="boundary" aria-pressed="false">
+            <span>边界测试</span><small>boundary_lamp</small>
+          </button>
+        </div>
+        <div class="status-chip" id="status-chip" aria-live="polite">
+          <i></i><span id="status-text">就绪</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="3D 场景与正交视图">
+        <div class="vp vp-main" id="vp-main">
+          <canvas id="main-canvas" class="gl-canvas" aria-label="折叠台灯 3D 主视口，可拖拽灯头调节双关节"></canvas>
+          <div class="vp-head">
+            <span class="vp-tag">3D 主视口</span>
+            <span class="vp-hint" id="hint-chip">拖拽灯头 · 双关节联动</span>
+          </div>
+          <div class="hud-top-right">
+            <div class="hud-chip"><span>输入</span><strong id="hud-input-name">标准选型</strong></div>
+            <div class="hud-chip"><span>色温</span><strong id="hud-temp">暖白 · 2700K</strong></div>
+          </div>
+          <div class="spot-label" id="spot-label" data-clipped="false" hidden>
+            <span class="dot"></span>
+            <div>
+              <b>光轴落点 · 光斑中心</b>
+              <em id="spot-label-coord">X 0.0 · Z 0.0 cm</em>
+              <em id="spot-label-area">覆盖面积 0.0 cm²</em>
+            </div>
+          </div>
+          <div class="main-legend" aria-hidden="true">
+            <span><i class="sw ellipse"></i>外接椭圆</span>
+            <span><i class="sw clipped"></i>裁切覆盖区</span>
+            <span><i class="sw center"></i>光轴落点</span>
+          </div>
+        </div>
+
+        <div class="views-row">
+          <div class="vp vp-side" id="vp-side">
+            <canvas id="side-canvas" class="gl-canvas" aria-label="侧视图：双关节角度"></canvas>
+            <canvas id="side-overlay" class="overlay-canvas" aria-hidden="true"></canvas>
+            <div class="vp-head">
+              <span class="vp-tag">侧视图 · X–Y</span>
+              <span class="vp-sub">X–Y 侧平面</span>
+            </div>
+          </div>
+          <div class="vp vp-top" id="vp-top">
+            <canvas id="top-canvas" class="gl-canvas" aria-label="俯视图：照明覆盖区与光轴落点"></canvas>
+            <canvas id="top-overlay" class="overlay-canvas" aria-hidden="true"></canvas>
+            <div class="vp-head">
+              <span class="vp-tag">俯视图 · X–Z</span>
+              <span class="vp-sub">覆盖区与光轴落点</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-col" aria-label="姿态、光色与覆盖区读数">
+        <section class="card pose-card">
+          <header class="card-head">
+            <h2>关节姿态</h2>
+            <span class="badge" id="badge-fold" data-state="open">展开</span>
+          </header>
+          <div class="metric-row two">
+            <div class="metric">
+              <label>下臂 θ₁</label>
+              <strong data-testid="readout-lower" id="readout-lower">72.0°</strong>
+              <small data-testid="limit-lower" id="limit-lower">限位 35°–100°</small>
+            </div>
+            <div class="metric">
+              <label>上臂 θ₂</label>
+              <strong data-testid="readout-upper" id="readout-upper">18.0°</strong>
+              <small data-testid="limit-upper" id="limit-upper">限位 −30°–120°</small>
+            </div>
+          </div>
+          <div class="metric-row three">
+            <div class="metric">
+              <label>两节夹角</label>
+              <strong data-testid="readout-included" id="readout-included">54.0°</strong>
+            </div>
+            <div class="metric">
+              <label>灯头俯仰</label>
+              <strong data-testid="readout-tilt" id="readout-tilt">−84.0°</strong>
+            </div>
+            <div class="metric">
+              <label>灯头高度</label>
+              <strong><span id="readout-height">34.0</span><small class="unit"> cm</small></strong>
+            </div>
+          </div>
+          <div class="slider-row">
+            <label for="head-tilt-slider">灯头俯仰</label>
+            <input id="head-tilt-slider" data-testid="head-tilt" type="range" min="-116" max="-64" step="0.5" value="-84" aria-label="灯头俯仰角" />
+            <output id="tilt-output" for="head-tilt-slider">−84.0°</output>
+            <small class="slider-range" id="slider-range">限位 −116° – −64°</small>
+          </div>
+          <div class="clamp-note" id="clamp-note" data-testid="clamp-note" role="status" hidden></div>
+        </section>
+
+        <section class="card control-card">
+          <header class="card-head">
+            <h2>光色与操作</h2>
+            <span class="badge badge-quiet">保留姿态</span>
+          </header>
+          <div class="temp-row" role="group" aria-label="色温选择">
+            <button type="button" class="temp-btn warm is-active" data-testid="temp-warm" data-temp="warm" aria-pressed="true">
+              <i></i><span><b>暖白</b><small>2700 K</small></span>
+            </button>
+            <button type="button" class="temp-btn cool" data-testid="temp-cool" data-temp="cool" aria-pressed="false">
+              <i></i><span><b>冷白</b><small>5600 K</small></span>
+            </button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" data-testid="fold-toggle" id="fold-toggle" data-action="fold">折叠收起</button>
+            <button type="button" class="btn" data-testid="reset" id="reset-btn">重置</button>
+          </div>
+        </section>
+
+        <section class="card coverage-card">
+          <header class="card-head">
+            <h2>覆盖区读数</h2>
+            <span class="badge" id="coverage-badge" data-state="full">几何示意</span>
+          </header>
+          <div class="coord-grid">
+            <div class="coord">
+              <label>光斑中心 X</label>
+              <div><strong data-testid="readout-spot-x" id="readout-spot-x">42.3</strong><small>cm</small></div>
+            </div>
+            <div class="coord">
+              <label>光斑中心 Z</label>
+              <div><strong data-testid="readout-spot-z" id="readout-spot-z">0.0</strong><small>cm</small></div>
+            </div>
+            <div class="coord">
+              <label>覆盖面积</label>
+              <div><strong data-testid="readout-area" id="readout-area">1560.1</strong><small>cm²</small></div>
+            </div>
+            <div class="coord">
+              <label>外接椭圆半轴</label>
+              <div><strong data-testid="readout-axes" id="readout-axes">19.9 × 19.7</strong><small>cm</small></div>
+            </div>
+          </div>
+          <div class="notice" id="coverage-notice" data-testid="coverage-notice" role="status" hidden></div>
+          <div class="legend">
+            <span><i class="sw ellipse"></i>外接椭圆</span>
+            <span><i class="sw clipped"></i>裁切覆盖区</span>
+            <span><i class="sw center"></i>光轴落点 / 中心</span>
+          </div>
+          <p class="fineprint">
+            光斑为几何示意：按理想光锥（半角取自输入预设）与桌面 y = 0 求交计算；光斑中心定义为光轴与桌面的交点（光轴落点）。覆盖区为外接椭圆与桌面矩形的交集。
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="fatal" hidden>
+      <div class="fatal-card">
+        <h2>无法启动 3D 选型台</h2>
+        <p id="fatal-text">WebGL2 初始化失败。</p>
+        <p class="fatal-tip">请使用支持 WebGL2 的现代浏览器，并确认已启用硬件加速。</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

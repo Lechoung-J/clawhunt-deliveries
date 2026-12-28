@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>本地离线工单归档台</title>
+  <link rel="stylesheet" href="list.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">TD</div>
+        <div>
+          <h1>本地离线工单归档台</h1>
+          <p class="subtitle">离线 SQLite 存储 · 多窗口协同 · 工单归档与批量导出</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">离线模式</span>
+        <span class="pill pill-muted">Electron 桌面端</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="toolbar" aria-label="工具栏">
+        <div class="search-box">
+          <input data-testid="search-input" type="search" placeholder="搜索编号、标题、描述或处理人（Ctrl/⌘ + F）" autocomplete="off">
+        </div>
+        <select data-testid="status-filter" aria-label="状态筛选">
+          <option value="all">全部状态</option>
+          <option value="open">待处理</option>
+          <option value="in_progress">处理中</option>
+          <option value="archived">已归档</option>
+        </select>
+        <button data-testid="archive-scan" class="btn btn-secondary" type="button">执行定时归档扫描</button>
+        <button data-testid="export-start" class="btn btn-primary" type="button">导出全部 CSV</button>
+        <button data-testid="export-cancel" class="btn btn-danger" type="button" disabled>取消导出</button>
+      </section>
+
+      <section class="panel export-panel" aria-label="批量导出状态">
+        <div class="export-row">
+          <div class="export-title">
+            <span class="panel-title">批量 CSV 导出</span>
+            <span data-testid="export-status" class="export-state" data-status="idle" data-last-result="">状态：空闲</span>
+          </div>
+          <span data-testid="export-file" class="export-file"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" data-testid="export-progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="export-meta">
+          <span data-testid="export-progress-text">0 / 0</span>
+          <span class="hint">大批量导出可随时取消，取消后保留已落盘工单数据</span>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <span data-testid="ticket-count" class="list-count">共 0 条工单</span>
+        <span data-testid="list-message" class="message" role="status"></span>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="table-wrap">
+          <table data-testid="ticket-table" class="ticket-table">
+            <thead>
+              <tr>
+                <th class="col-id">工单编号</th>
+                <th>标题</th>
+                <th class="col-status">状态</th>
+                <th class="col-version">版本</th>
+                <th class="col-attach">附件核验</th>
+                <th class="col-rel">关联工单</th>
+                <th class="col-time">最近更新</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody data-testid="ticket-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="list.js"></script>
+</body>
+</html>

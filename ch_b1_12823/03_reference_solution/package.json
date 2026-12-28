@@ -1,0 +1,20 @@
+{
+  "name": "folding-lamp-selector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "折叠台灯选型台 · Three.js 3D 产品展示与双关节限位交互参考实现",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js --dir dist --port 8787",
+    "test": "node --test test/*.test.js",
+    "verify": "node scripts/verify_headless.js --dist dist --out evidence"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  }
+}

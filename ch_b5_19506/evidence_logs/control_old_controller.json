@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T11:47:27.999Z",
+  "targetWorkspace": "<TMPDIR>/original/03_reference_solution/workspace",
+  "workspaceName": "old",
+  "environment": {
+    "node": "v26.12.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "verdict": "FAIL",
+    "byCategory": {
+      "bug2_search_race": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "bug2.stale_slow_response_discarded",
+      "category": "bug2_search_race",
+      "title": "高延迟旧搜索词回调不得覆盖低延迟新搜索词结果与导出状态",
+      "status": "failed",
+      "durationMs": 1388,
+      "message": "deleteSelected: deleted selection cleared: expected null, got \"clip-my77q3rn-2c07854e\" | deleteDuringDebounce: obsolete timer must not keep loading true: expected false, got true",
+      "stack": "Error: deleteSelected: deleted selection cleared: expected null, got \"clip-my77q3rn-2c07854e\" | deleteDuringDebounce: obsolete timer must not keep loading true: expected false, got true\n    at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)\n    at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)",
+      "evidence": {
+        "deleteSelected": {
+          "status": "failed",
+          "message": "deleted selection cleared: expected null, got \"clip-my77q3rn-2c07854e\"",
+          "stack": "Error: deleted selection cleared: expected null, got \"clip-my77q3rn-2c07854e\"\n    at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)\n    at deleteSelected (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:107:7)\n    at async Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:288:52)\n    at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)"
+        },
+        "deleteDuringDebounce": {
+          "status": "failed",
+          "message": "obsolete timer must not keep loading true: expected false, got true",
+          "stack": "Error: obsolete timer must not keep loading true: expected false, got true\n    at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)\n    at deleteDuringDebounce (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:125:7)\n    at async Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:288:52)\n    at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)"
+        },
+        "slowResponse": {
+          "status": "passed",
+          "result": {
+            "finalStateQuery": "new-race-stale-slow-my77q3zy-2236e7db",
+            "count": 2,
+            "exportFile": "exports/snippets-new-race-stale-slow-my77q3zy-2236e7db.json",
+            "exportedIds": [
+              "clip-my77q406-95dde941",
+              "clip-my77q402-1bd91eb6"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

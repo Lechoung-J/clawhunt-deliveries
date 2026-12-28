@@ -1,0 +1,38 @@
+$ npm run stress:ipc
+Darwin arm64 Node v26.12.1 npm 11.20.0
+
+> ticket-archive-desk@1.0.0 stress:ipc
+> node scripts/stress-concurrent-ipc.js
+
+{
+  "userDataDir": "runtime/ticketdesk-stress",
+  "report": [
+    {
+      "round": 0,
+      "ticketId": "T-2024-0002",
+      "expectedVersion": 1,
+      "saveOk": false,
+      "archiveOk": true,
+      "saveCode": "SQLITE_BUSY",
+      "finalVersion": 2,
+      "finalStatus": "archived",
+      "finalTitle": "门禁控制器固件回滚核对",
+      "titlePreserved": false
+    },
+    {
+      "round": 0,
+      "ticketId": "T-2024-0003",
+      "expectedVersion": 1,
+      "saveOk": false,
+      "archiveOk": true,
+      "saveCode": "SQLITE_BUSY",
+      "finalVersion": 2,
+      "finalStatus": "archived",
+      "finalTitle": "离线补录批次差异核对单",
+      "titlePreserved": false
+    }
+  ]
+}
+[stress] 检出 2 条并发异常（初始缺陷复现）
+
+[exit code: 1]

@@ -1,0 +1,8 @@
+$ node 04_verifier/anticheat/run_anticheat.js --base reference
+Darwin arm64 Node v26.12.1 npm 11.20.0
+[anticheat] cheat1_ui_only_export_no_tmp_cleanup: INTERCEPTED (target=fail, failed=defect3_export_cancel_500)
+[anticheat] cheat2_fake_status_broadcast_ui_only: INTERCEPTED (target=fail, failed=defect4_broadcast_dedup_attachment)
+[anticheat] cheat3_no_startup_draft_cleanup: INTERCEPTED (target=fail, failed=defect2_force_close_draft_lock)
+[anticheat] summary: 04_verifier/logs/anticheat/summary.json
+
+[exit code: 0]

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>工单详情 - 本地离线工单归档台</title>
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+  <div class="detail-shell">
+    <header class="detail-topbar">
+      <div>
+        <div class="detail-heading">
+          <span class="ticket-id" data-testid="detail-ticket-id">—</span>
+          <span class="version-chip" data-testid="detail-version" data-version="0">v0</span>
+          <span class="lock-chip" data-testid="detail-lock-state" data-locked="true">草稿锁：持有中</span>
+        </div>
+        <p class="detail-subtitle">详情编辑窗口 · 修改后点击保存；关闭窗口将丢弃未保存草稿</p>
+      </div>
+      <button type="button" class="btn btn-secondary" data-testid="close-detail">关闭窗口</button>
+    </header>
+
+    <main class="detail-content">
+      <div class="banner error" data-testid="detail-error" hidden></div>
+      <div class="banner message" data-testid="detail-message" role="status"></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>工单信息</h2>
+          <span class="card-hint">状态变更会实时广播到列表窗</span>
+        </div>
+        <div class="form-grid">
+          <label class="field field-full">
+            <span>标题</span>
+            <input data-testid="edit-title" type="text" autocomplete="off">
+          </label>
+          <label class="field field-full">
+            <span>描述</span>
+            <textarea data-testid="edit-description" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>状态</span>
+            <select data-testid="edit-status">
+              <option value="open">待处理</option>
+              <option value="in_progress">处理中</option>
+              <option value="archived">已归档</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>优先级</span>
+            <select data-testid="edit-priority">
+              <option value="low">低</option>
+              <option value="normal">普通</option>
+              <option value="high">高</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>处理人</span>
+            <input data-testid="edit-assignee" type="text" autocomplete="off">
+          </label>
+          <div class="field field-actions">
+            <button type="button" class="btn btn-primary" data-testid="save-ticket">保存编辑</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="card-head">
+            <h2>附件索引</h2>
+            <span class="card-hint" data-testid="attachment-summary">0 个附件</span>
+          </div>
+          <div class="attachment-list" data-testid="attachments"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>关联工单</h2>
+            <span class="card-hint">历史关联链路</span>
+          </div>
+          <div class="related-list" data-testid="related-tickets"></div>
+        </section>
+      </div>
+
+      <section class="card export-mirror">
+        <div class="card-head">
+          <h2>批量导出进度</h2>
+          <span class="export-state" data-testid="detail-export-status" data-status="idle" data-last-result="">状态：空闲</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" data-testid="detail-export-progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="export-meta">
+          <span data-testid="detail-export-progress-text">0 / 0</span>
+          <span data-testid="detail-export-file" class="export-file"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="detail.js"></script>
+</body>
+</html>

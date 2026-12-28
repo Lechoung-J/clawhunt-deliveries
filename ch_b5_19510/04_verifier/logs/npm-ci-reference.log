@@ -1,0 +1,19 @@
+$ npm ci --offline
+Darwin arm64 Node v26.12.1 npm 11.20.0
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+> ticket-archive-desk@1.0.0 postinstall
+> node scripts/ensure-electron-binary.js
+
+[ensure-electron] Electron 41.0.0 ready via system-unzip: reference/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+
+added 70 packages, and audited 71 packages in 2s
+
+17 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+[exit code: 0]
+$ electron --version
+v41.0.0

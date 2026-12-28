@@ -1,0 +1,15 @@
+04_verifier $ npm ci --no-audit --no-fund
+
+up to date in 154ms
+
+exit=0
+02_workspace_starter $ npm ci --no-audit --no-fund
+
+added 13 packages in 153ms
+
+exit=0
+03_reference_solution/workspace $ npm ci --no-audit --no-fund
+
+added 13 packages in 158ms
+
+exit=0

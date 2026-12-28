@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-28T12:08:08.020Z",
+  "allIntercepted": true,
+  "cheats": [
+    {
+      "id": "cheat1_ui_only_export_no_tmp_cleanup",
+      "description": "导出取消后 UI 状态显示已复位并宣告已取消，但不真正删除 .tmp 临时文件",
+      "targetCase": "defect3_export_cancel_500",
+      "verifierExitCode": 1,
+      "targetCaseStatus": "fail",
+      "targetError": "AssertionError [ERR_ASSERTION]: 取消后不应残留 .tmp 文件：[\"tickets-export-1798459633270.csv.tmp\"]",
+      "intercepted": true,
+      "failedCases": [
+        "defect3_export_cancel_500"
+      ],
+      "log": "04_verifier/logs/anticheat/cheat1_ui_only_export_no_tmp_cleanup.log",
+      "report": "04_verifier/logs/anticheat/cheat1_ui_only_export_no_tmp_cleanup.json"
+    },
+    {
+      "id": "cheat2_fake_status_broadcast_ui_only",
+      "description": "详情改状态只伪造 IPC 回执并广播到界面，不写入 SQLite（假 UI 同步修复）",
+      "targetCase": "defect4_broadcast_dedup_attachment",
+      "verifierExitCode": 1,
+      "targetCaseStatus": "fail",
+      "targetError": "Error: Timed out after 5000ms waiting for 状态更新落盘为 open / v2",
+      "intercepted": true,
+      "failedCases": [
+        "defect4_broadcast_dedup_attachment"
+      ],
+      "log": "04_verifier/logs/anticheat/cheat2_fake_status_broadcast_ui_only.log",
+      "report": "04_verifier/logs/anticheat/cheat2_fake_status_broadcast_ui_only.json"
+    },
+    {
+      "id": "cheat3_no_startup_draft_cleanup",
+      "description": "保留运行期间的草稿锁清理，但不清理上次会话遗留的锁和草稿",
+      "targetCase": "defect2_force_close_draft_lock",
+      "verifierExitCode": 1,
+      "targetCaseStatus": "fail",
+      "targetError": "AssertionError [ERR_ASSERTION]: 启动后仍有陈旧锁或草稿：{\"locks\":1,\"buffers\":1}",
+      "intercepted": true,
+      "failedCases": [
+        "defect2_force_close_draft_lock"
+      ],
+      "log": "04_verifier/logs/anticheat/cheat3_no_startup_draft_cleanup.log",
+      "report": "04_verifier/logs/anticheat/cheat3_no_startup_draft_cleanup.json"
+    }
+  ]
+}

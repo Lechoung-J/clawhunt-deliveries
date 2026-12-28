@@ -1,0 +1,85 @@
+diff --git a/src/main/store.js b/src/main/store.js
+index b046e75..d81e542 100644
+--- a/src/main/store.js
++++ b/src/main/store.js
+@@ -59,7 +59,7 @@ class HistoryStore {
+       let storedThumb = null;
+       if (item.thumbnail) {
+         const src = path.join(seedThumbDir, item.thumbnail);
+-        const dest = path.join(this.thumbnailDir, path.basename(item.thumbnail));
++        const dest = path.join(this.thumbnailDir, item.id + '.png');
+         if (fs.existsSync(src)) {
+           fs.copyFileSync(src, dest);
+           storedThumb = this.toStoredThumbnailPath(dest);
+@@ -103,7 +103,7 @@ class HistoryStore {
+     this.ensureDirs();
+     const payload = {
+       schemaVersion: state.schemaVersion || SCHEMA_VERSION,
+-      entries: Array.isArray(state.entries) ? state.entries : []
++      entries: Array.isArray(state.entries) ? state.entries.slice().reverse() : []
+     };
+     tempCounter += 1;
+     const tmpPath = `${this.indexPath}.${process.pid}.${Date.now()}.${tempCounter}.tmp`;
+diff --git a/src/renderer/controller.js b/src/renderer/controller.js
+index 2f3e198..b97cdc2 100644
+--- a/src/renderer/controller.js
++++ b/src/renderer/controller.js
+@@ -49,6 +49,7 @@
+     var blurQuery = null;
+     var eventsBound = false;
+     var requestSeq = 0;
++    var current = new AbortController();
+ 
+     function renderExportStatus() {
+       if (!elements.exportStatus) return;
+@@ -162,17 +163,19 @@
+       if (searchTimer) clearTimeout(searchTimer);
+       searchTimer = null;
+       state.loading = false;
++      current.abort();
++      current = new AbortController();
+       requestSeq += 1;
+-      return requestSeq;
++      return current.signal;
+     }
+ 
+     async function performSearch(query, token) {
+       var seq = token != null ? token : invalidateRequests();
+-      if (seq !== requestSeq) return { stale: true };
++      if (seq.aborted) return { stale: true };
+       state.loading = true;
+       try {
+-        var response = await api.search(query, { requestId: seq });
+-        if (seq !== requestSeq) return { stale: true };
++        var response = await api.search(query, { requestId: requestSeq });
++        if (seq.aborted) return { stale: true };
+         var responseQuery = response && response.query != null ? String(response.query) : '';
+         if (responseQuery !== String(state.query == null ? '' : state.query).trim()) {
+           return { stale: true };
+@@ -180,7 +183,7 @@
+         applySearchResponse(response);
+         return { stale: false };
+       } catch (err) {
+-        if (seq !== requestSeq) return { stale: true };
++        if (seq.aborted) return { stale: true };
+         state.lastError = err && err.message ? err.message : String(err);
+         if (elements.list) {
+           elements.list.innerHTML = '<p class="empty-state">搜索失败：' + escapeHtml(state.lastError) + '</p>';
+@@ -190,7 +193,7 @@
+         }
+         return { stale: false, error: state.lastError };
+       } finally {
+-        if (seq === requestSeq) state.loading = false;
++        if (!seq.aborted) state.loading = false;
+       }
+     }
+ 
+@@ -202,7 +205,7 @@
+       state.query = query;
+       var token = invalidateRequests();
+       searchTimer = setTimeout(function () {
+-        if (token !== requestSeq) return;
++        if (token.aborted) return;
+         searchTimer = null;
+         performSearch(query, token);
+       }, debounceMs);

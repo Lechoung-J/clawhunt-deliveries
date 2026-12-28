@@ -1,0 +1,41 @@
+[screenshot] history -> <TMPDIR>/shots/reference_01_history_dedup.png (272171 bytes) {"scenario":"history","entryCount":22,"duplicateRowsForClipA":1,"topContents":["发布窗口:周六 09:00 灰度放量(新内容)","发布窗口:周五 18:00 冻结变更(连续复制去重演示)","发布前检查清单：迁移脚本已在影子库回放，回滚脚本与负责人已登记。","git 提交规范：标题不超过 72 字符，正文说明动机与影响范围。","索引原子写入：先写同目录临时文件，fsync 后 rename 替换目标文件。","Node 调试内存：启动参数加 --max-old-space-size=4096 后再采集堆快照。"]}
+[screenshot] search -> <TMPDIR>/shots/reference_02_search_race.png (161507 bytes) {"scenario":"search","oldQuery":"legacy-shot-3beded","newQuery":"new-shot-3beded","oldResultCount":1,"newResultCount":2}
+{
+  "workspace": "<DELIVERABLE_ROOT>/03_reference_solution/workspace",
+  "label": "reference",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "screenshots": [
+    {
+      "scenario": "history",
+      "screenshot": "<TMPDIR>/shots/reference_01_history_dedup.png",
+      "bytes": 272171,
+      "summary": {
+        "scenario": "history",
+        "entryCount": 22,
+        "duplicateRowsForClipA": 1,
+        "topContents": [
+          "发布窗口:周六 09:00 灰度放量(新内容)",
+          "发布窗口:周五 18:00 冻结变更(连续复制去重演示)",
+          "发布前检查清单：迁移脚本已在影子库回放，回滚脚本与负责人已登记。",
+          "git 提交规范：标题不超过 72 字符，正文说明动机与影响范围。",
+          "索引原子写入：先写同目录临时文件，fsync 后 rename 替换目标文件。",
+          "Node 调试内存：启动参数加 --max-old-space-size=4096 后再采集堆快照。"
+        ]
+      }
+    },
+    {
+      "scenario": "search",
+      "screenshot": "<TMPDIR>/shots/reference_02_search_race.png",
+      "bytes": 161507,
+      "summary": {
+        "scenario": "search",
+        "oldQuery": "legacy-shot-3beded",
+        "newQuery": "new-shot-3beded",
+        "oldResultCount": 1,
+        "newResultCount": 2
+      }
+    }
+  ]
+}
+
+exit=0

@@ -1,0 +1,15 @@
+{
+  "name": "snippet-clipboard-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent headless verification suite for the Local Snippet Clipboard Manager defect-fix task",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/run-verification.js",
+    "verify": "node scripts/run-verification.js",
+    "screenshots": "node scripts/capture-screenshots.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

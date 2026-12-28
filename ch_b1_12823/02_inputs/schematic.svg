@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-labelledby="title desc">
+<title id="title">折叠台灯 · 标准预设初态</title>
+<desc id="desc">侧视图标出 P2 → F → P3 → A。颈杆按 θ₂ + 14° 延伸，U 形叉架在 z = ±3.05 cm 夹持灯头。拖动 P3，光轴经过 A 落到桌面 O。俯视图中光斑右缘被裁切。</desc>
+<defs>
+ <style>
+ text{font:16px 'PingFang SC','Hiragino Sans GB',sans-serif;fill:#e5eef5} .title{font-size:27px;font-weight:650}.h{font-size:19px;font-weight:600}.small{font-size:14px;fill:#a8bbc9}.cyan{fill:#99d5ef}.warm{fill:#ffc17e}.key{font-weight:600}.box{fill:#101922;stroke:#30404f}.guide{fill:none;stroke:#506373;stroke-dasharray:4 5}.beam{fill:none;stroke:#ffc17e;stroke-width:1.5}.metal{fill:url(#steel);stroke:#899eae;stroke-width:.8}.dark{fill:#253340;stroke:#7b8d9c}.edge{fill:none;stroke:#d7e5ed;stroke-width:1.1}.ring{fill:#13202b;stroke:#a7c0cf;stroke-width:1.3}
+ </style>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#839bac"/><stop offset=".18" stop-color="#e6f0f5"/><stop offset=".58" stop-color="#9aafbf"/><stop offset=".85" stop-color="#637b91"/><stop offset="1" stop-color="#354c62"/></linearGradient>
+ <linearGradient id="cross"><stop stop-color="#4b6276"/><stop offset=".3" stop-color="#c2d2de"/><stop offset="1" stop-color="#486379"/></linearGradient>
+ <linearGradient id="cone" x2="0" y2="1"><stop stop-color="#ffc17e" stop-opacity=".28"/><stop offset="1" stop-color="#ffc17e" stop-opacity=".05"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff5dc"/><stop offset="1" stop-color="#ffc17e"/></radialGradient>
+ <g id="bearing"><circle r="14" class="dark"/><circle r="12" class="metal"/><circle r="9.8" class="ring"/><circle r="7.7" class="metal"/><circle r="4.8" fill="#5e768a"/><path d="M-3 0l1.5 -2.6h3L3 0l-1.5 2.6h-3Z" fill="#16232d"/></g>
+ <g id="link"><rect x="0" y="-8" width="220.8" height="16" rx="6" class="metal"/><rect x="13" y="-3.7" width="194.8" height="7.4" rx="3.7" fill="#354c60"/><rect x="18" y="-2" width="185" height="2" rx="1" fill="#647d91"/><rect x="13" y="-8.5" width="12" height="17" rx="2" class="metal"/><rect x="195.8" y="-8.5" width="12" height="17" rx="2" class="metal"/><circle cx="19" r="1.7" fill="#263745"/><circle cx="202" r="1.7" fill="#263745"/></g>
+ <g id="fork"><rect x="1129" y="195" width="20" height="60" fill="url(#cross)"/><rect x="1124" y="214" width="30" height="9" rx="2" fill="url(#cross)" stroke="#384f60"/><rect x="1121" y="224" width="36" height="9" rx="3" fill="url(#cross)" stroke="#384f60"/><rect x="925" y="185.5" width="227" height="21.6" rx="10" class="metal"/><rect x="952" y="193" width="158" height="6.6" rx="3.3" fill="#50667a"/><rect x="1125" y="181" width="28" height="8" rx="3" fill="url(#cross)"/><rect x="1121" y="190" width="36" height="19" rx="4" class="metal"/><path d="M1129 190v19m20 -19v19" stroke="#51697c"/></g>
+ <clipPath id="table"><rect x="824" y="590" width="372" height="216"/></clipPath>
+</defs>
+<rect width="1280" height="900" fill="#0b121a"/>
+<text x="34" y="49" class="title">折叠台灯　/　从关节到光斑</text><text x="1245" y="47" text-anchor="end" class="small">标准选型　·　初始姿态　　 1 场景单位 = 1 cm</text>
+<rect x="24" y="80" width="742" height="534" rx="16" class="box"/>
+<text x="46" y="116" class="h">01　侧视　·　X–Y</text><text x="743" y="114" text-anchor="end" class="small">z = 0　　角度从 +X 逆时针量取</text>
+<path d="M114 155V503.2H267 M187.917 275.707H364 M397.91 207.476l95.1 -30.9 M464.228 166.037h120" class="guide"/>
+<text x="103" y="145" class="small">+Y</text><text x="277" y="508" class="small">+X</text>
+<path d="M465.574 178.846L304.778 540H727.968Z" fill="url(#cone)" stroke="#b38b5e"/>
+<path d="M465.574 178.846L503.533 540" class="beam" stroke-dasharray="7 5"/>
+<path d="M520.228 166.037A56 56 0 0 1 470.082 221.73 M476.55 283.27A105 105 0 0 0 527.29 263.79" class="beam"/>
+<text x="537" y="206" class="warm">φ = −84°</text><text x="499" y="350" class="warm">β = 30°</text>
+<rect x="42" y="540" width="642.4" height="15" rx="3" fill="#273949"/><path d="M42 540H684.4" stroke="#9db5c6" stroke-width="2"/><path d="M304.778 540H684.4" stroke="#ffc17e" stroke-width="4"/>
+<g transform="translate(114 540)"><rect x="-52" y="-5" width="104" height="5" rx="2" fill="#080f16"/><rect x="-59" y="-12" width="118" height="10" rx="3" class="metal"/><rect x="-55" y="-16" width="110" height="5" rx="2" class="dark"/><rect x="-26" y="-22" width="52" height="6" rx="2" class="metal"/><rect x="-16" y="-37" width="32" height="15" fill="url(#cross)"/><rect x="-19" y="-27" width="38" height="5" rx="2" class="metal"/></g>
+<use xlink:href="#link" transform="translate(114 503.2) rotate(-72) scale(1.083333 1)"/><use xlink:href="#link" transform="translate(187.917 275.707) rotate(-18)"/>
+<use xlink:href="#bearing" x="114" y="503.2"/><use xlink:href="#bearing" x="187.917" y="275.707"/>
+<g transform="translate(397.91 207.476) rotate(-32)"><rect y="-4.6" width="23" height="9.2" class="metal"/><rect x="21" y="-3" width="57.2" height="6" class="metal"/><rect x="19" y="-5.5" width="8" height="11" rx="2" class="metal"/></g>
+<use xlink:href="#bearing" transform="translate(397.91 207.476) scale(.75)"/>
+<g transform="translate(464.228 166.037) rotate(84)"><path d="M-11.96 -10.58Q-21.16 0 -11.96 10.58Z" class="dark"/><path d="M-11.96 -10.58L13.8 -22.54V22.54L-11.96 10.58Z" class="metal"/><path d="M12.88 -21V21" stroke="#ffcf8f" stroke-width="3"/><circle cx="12.88" r="3" fill="#fff3d5"/></g>
+<use xlink:href="#bearing" transform="translate(464.228 166.037) scale(.47)"/>
+<text x="51" y="498" class="key">P0</text><text x="142" y="264" class="key">P1</text><text x="354" y="188" class="key">P2</text><text x="410" y="177" class="cyan key">F</text><text x="450" y="136" class="cyan key">P3</text><text x="432" y="215" class="warm key">A</text>
+<path d="M164 503.2A50 50 0 0 0 129.45 455.65 M257.917 275.707A70 70 0 0 0 254.49 254.08" fill="none" stroke="#99d5ef" stroke-width="1.8"/>
+<text x="178" y="466" class="cyan">θ₁ = 72°</text><text x="270" y="300" class="cyan">θ₂ = 18°</text><text x="177" y="404" class="small">下臂 26 cm</text><text x="231" y="214" class="small">上臂 24 cm</text>
+<circle cx="503.533" cy="540" r="6" fill="#0b121a" stroke="#ffcc8a" stroke-width="2"/><path d="M492 540H515M503.533 529V551" class="beam"/>
+<text x="47" y="587" class="small">桌面 y = 0　·　仅显示底座附近及右侧</text><text x="486" y="587" class="warm">O　光轴落点</text><text x="652" y="587" class="small">x = 62</text>
+<rect x="24" y="630" width="742" height="246" rx="16" class="box"/>
+<text x="46" y="668" class="h">P2 → F → P3 → A</text><text x="741" y="668" text-anchor="end" class="cyan">颈杆方向　θ₂ + 14° = 32°</text>
+<text x="46" y="711">P2 → F</text><text x="184" y="711">主干长 2.5 cm，叉架从 F 向两侧分开。</text>
+<text x="46" y="748">P2 → P3</text><text x="184" y="748">颈杆总长 8.5 cm。拖动 P3 时，两节灯臂联动。</text>
+<text x="46" y="785">P3 → A</text><text x="184" y="785">沿光轴前进 1.4 cm 到达发光面中心。调节俯仰时 P3 固定。</text>
+<path d="M46 808H742" stroke="#30404f"/><text x="46" y="847" class="warm">A → O</text><text x="184" y="847">光轴与桌面相交于 O。光斑右缘超出桌面 4.74 cm。</text>
+<rect x="782" y="80" width="474" height="414" rx="16" class="box"/>
+<text x="804" y="116" class="h">02　U 形叉架　·　颈杆与 Z 轴平面</text>
+<text x="804" y="147" class="small">两支叉臂分别沿 z = −3.05 cm 和 +3.05 cm 延伸</text>
+<rect x="850" y="284" width="85" height="32" rx="6" class="metal"/><rect x="889" y="283" width="11" height="34" rx="2" class="metal"/>
+<rect x="924" y="189" width="22" height="222" rx="11" fill="url(#cross)"/><rect x="918" y="279" width="34" height="42" rx="6" class="metal"/>
+<use xlink:href="#fork"/><use xlink:href="#fork" transform="translate(0 600) scale(1 -1)"/>
+<g transform="translate(850 300) scale(1.8)"><use xlink:href="#bearing"/></g>
+<!-- In the neck/Z plane, the projected lens offset scales by cos(116°), its radius by sin(116°). -->
+<ellipse cx="1116.64" cy="300" rx="74.87" ry="83.3" class="metal"/><ellipse cx="1116.64" cy="300" rx="71.5" ry="79.5" class="dark"/><ellipse cx="1116.64" cy="300" rx="68.8" ry="76.55" class="metal"/><ellipse cx="1118.13" cy="300" rx="65.6" ry="73" fill="url(#light)"/>
+<circle cx="935" cy="300" r="5" class="ring"/><circle cx="1139" cy="300" r="5" class="ring"/><circle cx="1118.13" cy="300" r="4" fill="#754120"/>
+<text x="839" y="349">P2</text><text x="964" y="306" class="cyan">F</text><text x="1152" y="306" style="fill:#14232d" class="key">P3</text><text x="1098" y="306" style="fill:#78461c" class="key">A</text>
+<text x="807" y="200" class="small">−Z</text><text x="807" y="409" class="small">+Z</text><text x="804" y="463" class="small">灯罩开口半径 2.45 cm　·　发光面比前缘内收 0.1 cm</text>
+<rect x="782" y="510" width="474" height="366" rx="16" class="box"/><text x="804" y="549" class="h">03　俯视　·　X–Z</text><text x="1236" y="548" text-anchor="end" class="small">124 × 72 cm</text>
+<rect x="824" y="590" width="372" height="216" fill="#162432" stroke="#647988"/>
+<path d="M824 698H1196M1010 590V806" class="guide"/>
+<circle cx="1010" cy="698" r="19" class="dark"/><circle cx="1010" cy="698" r="9" class="ring"/><circle cx="1010" cy="698" r="3" fill="#889eaf"/>
+<text x="943" y="737" class="small">底座原点</text><text x="835" y="794" class="small">+Z 向下</text><text x="1123" y="613" class="small">+X 向右</text>
+<ellipse cx="1141.208" cy="698" rx="68.998" ry="68.494" fill="#ffc17e" fill-opacity=".27" clip-path="url(#table)"/>
+<ellipse cx="1141.208" cy="698" rx="68.998" ry="68.494" class="beam" stroke-dasharray="5 4"/>
+<path d="M1196 656.52V739.48" stroke="#ffc17e" stroke-width="2"/><circle cx="1137.022" cy="698" r="6" class="ring"/><path d="M1125 698H1149M1137.022 686V710" class="beam"/><text x="1154" y="691" class="warm">O</text>
+<text x="804" y="847" class="small">虚线为完整椭圆，填色为桌面覆盖区</text><text x="1236" y="847" text-anchor="end" class="warm">O (42.34, 0)</text>
+</svg>

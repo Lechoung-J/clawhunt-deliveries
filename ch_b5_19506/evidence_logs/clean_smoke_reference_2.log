@@ -1,0 +1,7 @@
+
+> local-snippet-clipboard@1.0.0 smoke
+> node scripts/launch-electron.js --smoke-test --user-data-dir=<TMPDIR>/reference-smoke-2
+
+{"ok":true,"mode":"smoke","appReady":true,"electron":"45.7.0","node":"24.23.0","userDataDir":"<TMPDIR>/reference-smoke-2","entryCount":20,"ipcChannels":["history:list","history:get","history:search","history:delete","history:export","clipboard:ingest","app:state"],"accelerator":"CommandOrControl+Shift+V","acceleratorRegistered":true}
+
+exit=0

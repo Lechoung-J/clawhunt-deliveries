@@ -1,0 +1,13 @@
+Verifier run label: bygit
+Generated at: 2026-12-28T11:48:08.739Z
+Node: v26.12.1 (darwin-arm64)
+Target workspace: <TMPDIR>/bygit
+Test cases: 1
+
+[PASS] bug3.delete_rollback_on_unlink_failure (bug3_thumbnail_lifecycle, 15ms) — 缩略图无法移除时删除操作失败并保持索引与文件一致
+       evidence: {"injected":["renameSync"],"rejected":true,"errorMessage":"EACCES: renameSync denied","entryStillPresent":true,"thumbnailStillPresent":true}
+
+Summary: total=1 passed=1 failed=0 skipped=0 verdict=PASS
+  category bug3_thumbnail_lifecycle: total=1 passed=1 failed=0 skipped=0
+JSON report: <TMPDIR>/logs/root_sim.json
+Log file: <TMPDIR>/logs/root_sim.log

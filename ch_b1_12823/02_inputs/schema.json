@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/folding-lamp-selector/lamp-preset.schema.json",
+  "title": "折叠台灯选型台输入预设",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "label",
+    "units",
+    "coordinateSystem",
+    "lamp",
+    "table",
+    "colorTemperatures",
+    "defaultColorTemp"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "label": { "type": "string", "minLength": 1 },
+    "displayName": { "type": "string" },
+    "description": { "type": "string" },
+    "units": {
+      "type": "object",
+      "required": ["length", "angle", "area", "sceneUnit"],
+      "properties": {
+        "length": { "const": "cm" },
+        "angle": { "const": "deg" },
+        "area": { "const": "cm2" },
+        "sceneUnit": { "const": "1 scene unit = 1 cm" }
+      }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "required": ["origin", "x", "y", "z", "angleConvention"],
+      "properties": {
+        "origin": { "type": "string" },
+        "x": { "type": "string" },
+        "y": { "type": "string" },
+        "z": { "type": "string" },
+        "angleConvention": { "type": "string" }
+      }
+    },
+    "lamp": {
+      "type": "object",
+      "required": ["baseHeightCm", "lowerArmLengthCm", "upperArmLengthCm", "neckLengthCm", "neckAngleOffsetDeg", "neckStemLengthCm", "lensOffsetCm", "joints", "foldPose", "beam"],
+      "properties": {
+        "baseHeightCm": { "type": "number", "minimum": 1, "maximum": 20 },
+        "lowerArmLengthCm": { "type": "number", "minimum": 8, "maximum": 60 },
+        "upperArmLengthCm": { "type": "number", "minimum": 8, "maximum": 60 },
+        "neckLengthCm": { "type": "number", "const": 8.5, "description": "腕关节 P2 到俯仰枢轴 P3 的距离（cm）" },
+        "neckAngleOffsetDeg": { "type": "number", "const": 14.0, "description": "颈杆相对上臂的逆时针偏角（度）" },
+        "neckStemLengthCm": { "type": "number", "const": 2.5, "description": "腕关节 P2 到分叉点 F 的距离（cm）" },
+        "lensOffsetCm": { "type": "number", "const": 1.4, "description": "从 P3 沿光轴到发光面中心 A 的距离（cm）" },
+        "joints": {
+          "type": "object",
+          "required": ["lowerArm", "upperArm", "headTilt"],
+          "properties": {
+            "lowerArm": { "$ref": "#/$defs/jointLimit" },
+            "upperArm": { "$ref": "#/$defs/jointLimit" },
+            "headTilt": { "$ref": "#/$defs/jointLimit" }
+          }
+        },
+        "foldPose": {
+          "type": "object",
+          "required": ["lowerArmDeg", "upperArmDeg", "headTiltDeg"],
+          "properties": {
+            "lowerArmDeg": { "type": "number", "minimum": -90, "maximum": 180 },
+            "upperArmDeg": { "type": "number", "minimum": -360, "maximum": 360 },
+            "headTiltDeg": { "type": "number", "minimum": -360, "maximum": 360 }
+          }
+        },
+        "beam": {
+          "type": "object",
+          "required": ["coneHalfAngleDeg", "softEdge", "nominalLumens"],
+          "properties": {
+            "coneHalfAngleDeg": { "type": "number", "exclusiveMinimum": 5, "maximum": 60 },
+            "softEdge": { "type": "number", "exclusiveMinimum": 0.1, "maximum": 1 },
+            "nominalLumens": { "type": "number", "minimum": 100, "maximum": 5000 }
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["widthCm", "depthCm", "thicknessCm", "surfaceY"],
+      "properties": {
+        "widthCm": { "type": "number", "minimum": 30, "maximum": 300 },
+        "depthCm": { "type": "number", "minimum": 30, "maximum": 300 },
+        "thicknessCm": { "type": "number", "minimum": 0.5, "maximum": 20 },
+        "surfaceY": { "const": 0 }
+      }
+    },
+    "colorTemperatures": {
+      "type": "object",
+      "required": ["warm", "cool"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "kelvin", "colorHex", "intensity"],
+        "properties": {
+          "label": { "type": "string" },
+          "kelvin": { "type": "number", "minimum": 1000, "maximum": 12000 },
+          "colorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "intensity": { "type": "number", "exclusiveMinimum": 0, "maximum": 4 }
+        }
+      }
+    },
+    "defaultColorTemp": { "enum": ["warm", "cool"] }
+  },
+  "$defs": {
+    "jointLimit": {
+      "type": "object",
+      "required": ["minDeg", "maxDeg", "initialDeg"],
+      "properties": {
+        "minDeg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "maxDeg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "initialDeg": { "type": "number", "minimum": -360, "maximum": 360 }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "generatedAt": "2026-12-28T12:49:18.399113+00:00",
+    "node": "v26.12.1",
+    "npm": "11.20.0",
+    "platform": "darwin arm64",
+    "chrome": "159.0.8154.108",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "three": "0.187.0",
+    "esbuild": "0.28.2",
+    "playwrightCore": "1.65.1"
+  },
+  "cleanCopy": {
+    "root": "/tmp/g12823-review/clean/03_reference_solution",
+    "layout": [
+      "03_reference_solution 单独构建和离线验收使用 inputs 快照。独立复建和单元测试另加入同级 02_inputs。"
+    ],
+    "excluded": [
+      "node_modules",
+      "dist",
+      "原有 npm 缓存"
+    ]
+  },
+  "commands": [
+    {
+      "id": "CLEAN_INSTALL",
+      "command": "npm ci --no-audit --no-fund --cache /tmp/g12823-review/cache --fetch-retries=1",
+      "cwd": "/tmp/g12823-review/clean/03_reference_solution",
+      "stdout": "added 4 packages in 2m\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.20.0 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+      "exitCode": 0
+    },
+    {
+      "id": "CLEAN_BUILD",
+      "command": "npm run build",
+      "cwd": "/tmp/g12823-review/clean/03_reference_solution",
+      "stdout": "> folding-lamp-selector@1.0.0 build\n> node scripts/build.js\n\n{\n  \"ok\": true,\n  \"dist\": \"/private/tmp/g12823-review/clean/03_reference_solution/dist\",\n  \"files\": 8,\n  \"totalBytes\": 1379699,\n  \"three\": \"0.187.0\",\n  \"esbuild\": \"0.28.2\",\n  \"inputs\": {\n    \"default_lamp\": \"e8022e2b747615c00ad9355bc6ede6b47095e4121e3e213876d246fb0ed0880e\",\n    \"boundary_lamp\": \"abeead879c25ec589a8f21eb1fc1c9cae42bb382e498a66719b13eb1a0f2b4f5\"\n  }\n}",
+      "exitCode": 0
+    },
+    {
+      "id": "CLEAN_REBUILD",
+      "command": "npm run build --prefix clean/03_reference_solution",
+      "cwd": "/tmp/g12823-review",
+      "stdout": "> folding-lamp-selector@1.0.0 build\n> node scripts/build.js\n\n{\n  \"ok\": true,\n  \"dist\": \"/private/tmp/g12823-review/clean/03_reference_solution/dist\",\n  \"files\": 8,\n  \"totalBytes\": 1379699,\n  \"three\": \"0.187.0\",\n  \"esbuild\": \"0.28.2\",\n  \"inputs\": {\n    \"default_lamp\": \"e8022e2b747615c00ad9355bc6ede6b47095e4121e3e213876d246fb0ed0880e\",\n    \"boundary_lamp\": \"abeead879c25ec589a8f21eb1fc1c9cae42bb382e498a66719b13eb1a0f2b4f5\"\n  }\n}",
+      "exitCode": 0
+    },
+    {
+      "id": "CLEAN_TEST",
+      "command": "npm test",
+      "cwd": "/tmp/g12823-review/clean/03_reference_solution",
+      "stdout": "> folding-lamp-selector@1.0.0 test\n> node --test test/*.test.js\n\ndefault_lamp open 528198 samples, lower bounds (cm) {\"lowerArm\":21.877199029313136,\"upperArm\":4.477383000914737,\"shoulder\":21.387751819422448,\"elbow\":27.340301041723066,\"wrist\":3.577383000914738,\"stem\":2.627383000914735,\"forkBridge\":2.9073830009147352,\"forkMinusZ\":0.37999999999999945,\"forkPlusZ\":0.37999999999999945,\"plate\":17.81071686083024,\"baseTop\":18.85617911690022,\"outerRing\":19.735361331855263,\"innerRing\":22.806002459350715,\"shaft\":22.1020656847736,\"collar\":21.676242459100486,\"desk\":2.147869441600717}\ndefault_lamp fold 6489 samples, lower bounds (cm) {\"lowerArm\":4.455936851611632,\"upperArm\":4.477283566564946,\"shoulder\":3.0809368516116327,\"elbow\":27.340294161265362,\"wrist\":3.5772835665649465,\"stem\":2.6272835665649477,\"forkBridge\":2.907283566564948,\"forkMinusZ\":0.37999999999999945,\"forkPlusZ\":0.37999999999999945,\"plate\":2.3638406749947576,\"baseTop\":2.0838406749947573,\"outerRing\":2.2269336318171935,\"innerRing\":4.917483554587038,\"shaft\":3.8012394628654675,\"collar\":3.3624026014070236,\"desk\":2.147869441600717}\nboundary_lamp open 850935 samples, lower bounds (cm) {\"lowerArm\":26.53976791478586,\"upperArm\":4.4773830009147355,\"shoulder\":27.672425404676645,\"elbow\":29.33647704772661,\"wrist\":3.577383000914736,\"stem\":2.6273830009147345,\"forkBridge\":2.907383000914735,\"forkMinusZ\":0.37999999999999945,\"forkPlusZ\":0.37999999999999945,\"plate\":25.236197028673278,\"baseTop\":26.14515350664388,\"outerRing\":26.916623060994866,\"innerRing\":29.722643978458226,\"shaft\":28.54424014009421,\"collar\":28.098505173935326,\"desk\":5.8648971119622635}\nboundary_lamp fold 6489 samples, lower bounds (cm) {\"lowerArm\":3.6270791514627065,\"upperArm\":4.477283788085422,\"shoulder\":2.2520791514627065,\"elbow\":29.33647634264342,\"wrist\":3.5772837880854222,\"stem\":2.627283788085421,\"forkBridge\":2.9072837880854214,\"forkMinusZ\":0.37999999999999945,\"forkPlusZ\":0.37999999999999945,\"plate\":0.9816789600665268,\"baseTop\":0.7016789600665265,\"outerRing\":0.6814588015983309,\"innerRing\":3.7380795975805285,\"shaft\":2.760994232924471,\"collar\":2.3935325000118404,\"desk\":2.4816789600665268}\n✔ 输入预设通过校验，且非法变体会被拒绝 (1.231708ms)\n✔ 正运动学与初始姿态数值正确 (0.185417ms)\n✔ 拖拽目标越过上臂 120° 限位时严格停在 120° (0.391583ms)\n✔ 可达目标精确到达且角度均位于限位内 (0.188125ms)\n✔ 网格目标扫描：任意拖拽目标均不越限，且连续路径无跳变 (3.25875ms)\n✔ 光斑中心等于光轴落点，外接椭圆满足光锥方程 (2.210125ms)\n✔ 水平桌面正下方照射时覆盖区为圆，半径 = H·tanβ (0.353334ms)\n✔ 标准初态沿 X 裁切，边界初态沿 X、Z 裁切 (1.003166ms)\n✔ 折叠动画路径不穿过桌面，折叠后回到折叠停靠姿态，展开精确恢复折叠前姿态 (0.82825ms)\n✔ 切换色温严格保留双关节姿态、灯头俯仰与覆盖区几何 (0.565875ms)\n✔ 灯头俯仰受输入限位约束并给出限位标记 (0.080584ms)\n✔ 重置在任意阶段取消折叠动画并回到当前预设初始状态 (0.16575ms)\n✔ 拖拽在限位处仍更新状态修订与求解记录；折叠态忽略拖拽 (0.049959ms)\n✔ 多边形裁切与面积辅助函数正确 (0.03975ms)\n✔ default_lamp 零穿模：展开限位网格及完整折叠路径各部件间隙 > 0.3 cm (353.524834ms)\n✔ boundary_lamp 零穿模：展开限位网格及完整折叠路径各部件间隙 > 0.3 cm (544.762375ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 996.442041",
+      "exitCode": 0,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "distHashComparison": {
+    "deliveredDir": "<DELIVERABLE_ROOT>/03_reference_solution/dist",
+    "cleanBuiltDir": "/tmp/g12823-review/clean/03_reference_solution/dist",
+    "deliveredFiles": 8,
+    "cleanFiles": 8,
+    "diffCount": 0,
+    "identical": true,
+    "files": [
+      {
+        "file": "BUILD_MANIFEST.json",
+        "bytes": 1605,
+        "sha256": "1ace82d15bc0864a3e8d013aab5e750d2ab7181585b670d5f6bd6abb2c496d28"
+      },
+      {
+        "file": "THIRD_PARTY_NOTICES.txt",
+        "bytes": 1592,
+        "sha256": "7ecddb3fd7a6823b4b9010ecc58e8df430349c06ee1710cee6625f4d60f6c20c"
+      },
+      {
+        "file": "assets/app.js",
+        "bytes": 1339164,
+        "sha256": "fd017359f8acf0dea516b9eef7e1447e0b212a10eb0d110a1ddc80bffb79ed42"
+      },
+      {
+        "file": "assets/styles.css",
+        "bytes": 18158,
+        "sha256": "661c22d1c9efa8deb6671dd2d5ab7156eb9b15caa990685f18f18c6b7dd87437"
+      },
+      {
+        "file": "data/boundary_lamp.json",
+        "bytes": 2103,
+        "sha256": "abeead879c25ec589a8f21eb1fc1c9cae42bb382e498a66719b13eb1a0f2b4f5"
+      },
+      {
+        "file": "data/default_lamp.json",
+        "bytes": 2043,
+        "sha256": "e8022e2b747615c00ad9355bc6ede6b47095e4121e3e213876d246fb0ed0880e"
+      },
+      {
+        "file": "index.html",
+        "bytes": 10283,
+        "sha256": "2b68e37dea946f9f92b2a61a01d542fedc8c701fbaee0399aa579d1a77679ba3"
+      },
+      {
+        "file": "serve.mjs",
+        "bytes": 6356,
+        "sha256": "361a86fdefd33b66c08bc963fa90735c358c5dccebb5f0dbe90fd8545e40c713"
+      }
+    ]
+  },
+  "offlineVerification": {
+    "command": "node scripts/verify_headless.js --dist ../../offline --log-dir ../../results --shot-dir ../../images --shot-copy ../../mirror --resolutions 1280x720,1440x900",
+    "cwd": "/tmp/g12823-review/clean/03_reference_solution",
+    "exitCode": 0,
+    "staticServer": "dist/serve.mjs 子进程",
+    "staticServerUrl": "http://127.0.0.1:51574",
+    "summary": {
+      "total": 208,
+      "passed": 208,
+      "failed": 0,
+      "allPassed": true,
+      "cases": 21,
+      "screenshots": 24,
+      "resolutions": [
+        "1280x720",
+        "1440x900"
+      ],
+      "firstDivergence": null
+    },
+    "consoleLogEmpty": true,
+    "externalRequests": 0,
+    "stdoutTail": "[verify] static server ready: http://127.0.0.1:51574 (dist/serve.mjs 子进程)\n[verify] Chrome 159.0.8154.108 launched\n{\n  \"total\": 208,\n  \"passed\": 208,\n  \"failed\": 0,\n  \"allPassed\": true,\n  \"cases\": 21,\n  \"screenshots\": 24,\n  \"resolutions\": [\n    \"1280x720\",\n    \"1440x900\"\n  ],\n  \"firstDivergence\": null\n}"
+  },
+  "conclusion": "两次构建和交付的 dist 完全一致。独立静态目录双分辨率验收通过。",
+  "npmLs": {
+    "esbuild": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@esbuild/aix-ppc64": {},
+        "@esbuild/android-arm": {},
+        "@esbuild/android-arm64": {},
+        "@esbuild/android-x64": {},
+        "@esbuild/darwin-arm64": {
+          "version": "0.28.2",
+          "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
+          "overridden": false
+        },
+        "@esbuild/darwin-x64": {},
+        "@esbuild/freebsd-arm64": {},
+        "@esbuild/freebsd-x64": {},
+        "@esbuild/linux-arm": {},
+        "@esbuild/linux-arm64": {},
+        "@esbuild/linux-ia32": {},
+        "@esbuild/linux-loong64": {},
+        "@esbuild/linux-mips64el": {},
+        "@esbuild/linux-ppc64": {},
+        "@esbuild/linux-riscv64": {},
+        "@esbuild/linux-s390x": {},
+        "@esbuild/linux-x64": {},
+        "@esbuild/netbsd-arm64": {},
+        "@esbuild/netbsd-x64": {},
+        "@esbuild/openbsd-arm64": {},
+        "@esbuild/openbsd-x64": {},
+        "@esbuild/openharmony-arm64": {},
+        "@esbuild/sunos-x64": {},
+        "@esbuild/win32-arm64": {},
+        "@esbuild/win32-ia32": {},
+        "@esbuild/win32-x64": {}
+      }
+    },
+    "playwright-core": {
+      "version": "1.65.1",
+      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz",
+      "overridden": false
+    },
+    "three": {
+      "version": "0.187.0",
+      "resolved": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+      "overridden": false
+    }
+  }
+}

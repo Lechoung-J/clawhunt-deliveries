@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-28T12:46:54.645Z",
+    "node": "v26.12.1",
+    "chrome": "159.0.8154.108",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "three": "0.187.0",
+    "dist": "offline",
+    "staticServer": "dist/serve.mjs 子进程",
+    "staticServerUrl": "http://127.0.0.1:51574",
+    "offlineIsolation": {
+      "browserLaunchFlag": "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+      "routeGuard": "仅允许 http://127.0.0.1:<port>/ 静态资源，其余请求 abort 并记录",
+      "externalAttempts": []
+    },
+    "resolutions": [
+      {
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  "allowedPaths": [
+    "/",
+    "/index.html",
+    "/assets/app.js",
+    "/assets/styles.css",
+    "/data/default_lamp.json",
+    "/data/boundary_lamp.json"
+  ],
+  "requests": [
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/boundary_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "main@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "resize@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "resize@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "resize@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "resize@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1280x720",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/boundary_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "main@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "resize@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "resize@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "resize@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "resize@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/",
+      "resourceType": "document",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/styles.css",
+      "resourceType": "stylesheet",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/assets/app.js",
+      "resourceType": "script",
+      "allowed": true
+    },
+    {
+      "page": "fallback@1440x900",
+      "method": "GET",
+      "url": "http://127.0.0.1:51574/data/default_lamp.json",
+      "resourceType": "fetch",
+      "allowed": true
+    }
+  ],
+  "externalAttempts": [],
+  "unexpectedLocal": []
+}

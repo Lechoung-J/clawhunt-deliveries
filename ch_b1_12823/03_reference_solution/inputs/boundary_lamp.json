@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "boundary_lamp",
+  "label": "边界测试",
+  "displayName": "长臂折叠台灯 · 边界工况",
+  "description": "更长的灯臂、更小的桌面与更宽的光锥：初始光轴落点在桌面右侧，部分光斑仍照在桌面上；默认色温为冷白，用于检验边界与状态保留。",
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "area": "cm2",
+    "sceneUnit": "1 scene unit = 1 cm"
+  },
+  "coordinateSystem": {
+    "origin": "桌面几何中心；台灯底座中心位于原点",
+    "x": "桌面宽度方向，向右为正",
+    "y": "竖直向上，桌面上表面为 y = 0",
+    "z": "桌面深度方向，朝向主视角为正；灯臂与光轴在 z = 0 平面内运动，U 形叉架两侧臂位于 z = ±3.05 cm",
+    "angleConvention": "下臂角 θ₁、上臂角 θ₂ 和光轴俯仰角 φ 在 X–Y 平面内从 +X 轴逆时针量取。两臂夹角取最小夹角（0°–180°）。从腕关节 P2 经分叉点 F 到俯仰枢轴 P3 的方向为 θ₂ + 14°。拖动目标为 P3，沿 φ 从 P3 前进 1.4 cm 到达发光面中心 A。"
+  },
+  "lamp": {
+    "baseHeightCm": 4.4,
+    "lowerArmLengthCm": 28.0,
+    "upperArmLengthCm": 26.0,
+    "neckLengthCm": 8.5,
+    "neckAngleOffsetDeg": 14.0,
+    "neckStemLengthCm": 2.5,
+    "lensOffsetCm": 1.4,
+    "joints": {
+      "lowerArm": { "minDeg": 30.0, "maxDeg": 100.0, "initialDeg": 74.0 },
+      "upperArm": { "minDeg": -20.0, "maxDeg": 120.0, "initialDeg": 24.0 },
+      "headTilt": { "minDeg": -132.0, "maxDeg": -48.0, "initialDeg": -80.0 }
+    },
+    "foldPose": { "lowerArmDeg": 16.0, "upperArmDeg": -172.0, "headTiltDeg": -158.0 },
+    "beam": { "coneHalfAngleDeg": 32.0, "softEdge": 0.72, "nominalLumens": 640 }
+  },
+  "table": {
+    "widthCm": 80.0,
+    "depthCm": 52.0,
+    "thicknessCm": 3.0,
+    "surfaceY": 0.0
+  },
+  "colorTemperatures": {
+    "warm": { "label": "暖白", "kelvin": 2700, "colorHex": "#FFB067", "intensity": 1.0 },
+    "cool": { "label": "冷白", "kelvin": 5600, "colorHex": "#9CC8FF", "intensity": 1.0 }
+  },
+  "defaultColorTemp": "cool"
+}

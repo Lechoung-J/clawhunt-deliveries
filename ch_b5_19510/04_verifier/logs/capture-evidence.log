@@ -1,0 +1,13 @@
+$ node 04_verifier/capture_evidence.js --starter starter --reference reference --out evidence_screenshots
+Darwin arm64 Node v26.12.1 npm 11.20.0
+[evidence] defect1 defect: DB version=2 status=archived title=离线补录批次差异核对单
+[evidence] defect1 fixed: DB version=3 status=archived title=离线补录批次差异核对单（并发保存最新修改）
+[evidence] defect2 defect: locks=[{"ticket_id":"T-2024-0002","window_id":2,"acquired_at":"2026-12-28T12:09:31.292Z"}] listMessage=工单 T-2024-0002 正在另一个详情窗口中编辑，请先保存并关闭该窗口。
+[evidence] defect2 fixed: locks=[{"ticket_id":"T-2024-0002","window_id":3,"acquired_at":"2026-12-28T12:09:34.398Z"}] listMessage=已打开工单 T-2024-0002 的详情编辑窗口
+[evidence] defect3 defect: list={"datasetStatus":"exporting","lastResult":"","text":"状态：导出中","fillWidth":"12%","progressText":"60 / 500"} detail={"datasetStatus":"idle","lastResult":"","text":"状态：空闲","fillWidth":"0%","progressText":"0 / 0"} files=["tickets-export-1798459777248.csv.tmp"]
+[evidence] defect3 fixed: list={"datasetStatus":"idle","lastResult":"cancelled","text":"状态：已取消","fillWidth":"0%","progressText":"0 / 0"} detail={"datasetStatus":"idle","lastResult":"cancelled","text":"状态：已取消","fillWidth":"0%","progressText":"0 / 0"} files=[]
+[evidence] defect4 defect: detail=v4 status_update,attachment_verify=3,2 list=[{"id":"T-2024-0002","title":"门禁控制器固件回滚核对","status":"in_progress","statusText":"处理中","version":1,"attachmentsText":"0/1","attachmentsVerified":0,"attachmentsTotal":1,"relationsText":"T-2024-0001、T-2024-0003"}]
+[evidence] defect4 fixed: detail=v3 status_update,attachment_verify=2,1 list=[{"id":"T-2024-0002","title":"门禁控制器固件回滚核对","status":"in_progress","statusText":"处理中","version":3,"attachmentsText":"1/1","attachmentsVerified":1,"attachmentsTotal":1,"relationsText":"T-2024-0001、T-2024-0003"}]
+[evidence] composites written to evidence_screenshots
+
+[exit code: 0]

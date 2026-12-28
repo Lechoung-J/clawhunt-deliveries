@@ -1,0 +1,56 @@
+
+> local-snippet-clipboard@1.0.0 repro
+> node scripts/repro-bugs.js --user-data-dir=/tmp/snippet-repro-check
+
+[FIXED ] bug1_dedup_pin_cap
+  {"duplicateCountForA":1,"topEntryIsA":true,"totalAfterCap":50,"maxHistory":50,"capRespected":true}
+[FIXED ] bug2_search_race
+  {"finalExportStateQuery":"new-repro","listShowsNew":true,"listShowsOld":false,"exportedFileQuery":"new-repro","exportFile":"exports/snippets-new-repro.json"}
+[FIXED ] bug3_thumbnail_lifecycle
+  {"storedThumbnailPath":"thumbnails/clip-my77ldot-d527aea9.png","storedIsAbsolute":false,"fileExistsBeforeDelete":true,"fileExistsAfterDelete":false,"movedDirectoryThumbnailReadable":true,"orphanFilesAfterRestart":[],"richStoredPathBeforeMove":"thumbnails/clip-my77ldp2-04413ad5.png"}
+{
+  "workspace": "<DELIVERABLE_ROOT>/03_reference_solution/workspace",
+  "generatedAt": "2026-12-28T11:43:47.615Z",
+  "node": "v26.12.1",
+  "results": [
+    {
+      "name": "bug1_dedup_pin_cap",
+      "reproduced": false,
+      "details": {
+        "duplicateCountForA": 1,
+        "topEntryIsA": true,
+        "totalAfterCap": 50,
+        "maxHistory": 50,
+        "capRespected": true
+      }
+    },
+    {
+      "name": "bug2_search_race",
+      "reproduced": false,
+      "details": {
+        "finalExportStateQuery": "new-repro",
+        "listShowsNew": true,
+        "listShowsOld": false,
+        "exportedFileQuery": "new-repro",
+        "exportFile": "exports/snippets-new-repro.json"
+      }
+    },
+    {
+      "name": "bug3_thumbnail_lifecycle",
+      "reproduced": false,
+      "details": {
+        "storedThumbnailPath": "thumbnails/clip-my77ldot-d527aea9.png",
+        "storedIsAbsolute": false,
+        "fileExistsBeforeDelete": true,
+        "fileExistsAfterDelete": false,
+        "movedDirectoryThumbnailReadable": true,
+        "orphanFilesAfterRestart": [],
+        "richStoredPathBeforeMove": "thumbnails/clip-my77ldp2-04413ad5.png"
+      }
+    }
+  ],
+  "allFixed": true,
+  "reproducedCount": 0
+}
+
+exit=0

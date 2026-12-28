@@ -1,0 +1,58 @@
+
+> local-snippet-clipboard@1.0.0 repro
+> node scripts/repro-bugs.js --user-data-dir=/tmp/snippet-repro-check
+
+[DEFECT] bug1_dedup_pin_cap
+  {"duplicateCountForA":4,"topEntryIsA":false,"totalAfterCap":51,"maxHistory":50,"capRespected":false}
+[DEFECT] bug2_search_race
+  {"finalExportStateQuery":"legacy-repro","listShowsNew":false,"listShowsOld":true,"exportedFileQuery":"legacy-repro","exportFile":"exports/snippets-legacy-repro.json"}
+[DEFECT] bug3_thumbnail_lifecycle
+  {"storedThumbnailPath":"/tmp/snippet-repro-check/bug3/thumbnails/clip-my77l7hu-f8311cf3.png","storedIsAbsolute":true,"fileExistsBeforeDelete":true,"fileExistsAfterDelete":true,"movedDirectoryThumbnailReadable":false,"orphanFilesAfterRestart":["clip-my77l7hu-f8311cf3.png"],"richStoredPathBeforeMove":"/tmp/snippet-repro-check/bug3/thumbnails/clip-my77l7i4-ac7deec7.png"}
+{
+  "workspace": "<DELIVERABLE_ROOT>/02_workspace_starter",
+  "generatedAt": "2026-12-28T11:43:39.589Z",
+  "node": "v26.12.1",
+  "results": [
+    {
+      "name": "bug1_dedup_pin_cap",
+      "reproduced": true,
+      "details": {
+        "duplicateCountForA": 4,
+        "topEntryIsA": false,
+        "totalAfterCap": 51,
+        "maxHistory": 50,
+        "capRespected": false
+      }
+    },
+    {
+      "name": "bug2_search_race",
+      "reproduced": true,
+      "details": {
+        "finalExportStateQuery": "legacy-repro",
+        "listShowsNew": false,
+        "listShowsOld": true,
+        "exportedFileQuery": "legacy-repro",
+        "exportFile": "exports/snippets-legacy-repro.json"
+      }
+    },
+    {
+      "name": "bug3_thumbnail_lifecycle",
+      "reproduced": true,
+      "details": {
+        "storedThumbnailPath": "/tmp/snippet-repro-check/bug3/thumbnails/clip-my77l7hu-f8311cf3.png",
+        "storedIsAbsolute": true,
+        "fileExistsBeforeDelete": true,
+        "fileExistsAfterDelete": true,
+        "movedDirectoryThumbnailReadable": false,
+        "orphanFilesAfterRestart": [
+          "clip-my77l7hu-f8311cf3.png"
+        ],
+        "richStoredPathBeforeMove": "/tmp/snippet-repro-check/bug3/thumbnails/clip-my77l7i4-ac7deec7.png"
+      }
+    }
+  ],
+  "allFixed": false,
+  "reproducedCount": 3
+}
+
+exit=0

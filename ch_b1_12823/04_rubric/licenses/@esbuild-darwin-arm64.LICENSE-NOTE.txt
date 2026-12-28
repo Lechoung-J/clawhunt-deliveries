@@ -1,0 +1,5 @@
+@esbuild/darwin-arm64 0.28.2（以及 package-lock.json 中列出的其他可选平台二进制包 @esbuild/*）
+是 esbuild 0.28.2 的官方平台二进制分发，随 npm 包元数据声明 license 为 MIT。
+上游项目：https://github.com/evanw/esbuild
+版权与许可文本同 esbuild：Copyright (c) 2020 Evan Wallace，MIT License（见同目录 esbuild.LICENSE.md）。
+上述可选平台包只在对应操作系统/架构安装时才会进入 node_modules，不随本交付的 dist/ 或源码包分发。

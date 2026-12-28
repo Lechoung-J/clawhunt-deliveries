@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T11:48:08.739Z",
+  "targetWorkspace": "<TMPDIR>/bygit",
+  "workspaceName": "bygit",
+  "environment": {
+    "node": "v26.12.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "PASS",
+    "byCategory": {
+      "bug3_thumbnail_lifecycle": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "bug3.delete_rollback_on_unlink_failure",
+      "category": "bug3_thumbnail_lifecycle",
+      "title": "缩略图无法移除时删除操作失败并保持索引与文件一致",
+      "status": "passed",
+      "durationMs": 15,
+      "evidence": {
+        "injected": [
+          "renameSync"
+        ],
+        "rejected": true,
+        "errorMessage": "EACCES: renameSync denied",
+        "entryStillPresent": true,
+        "thumbnailStillPresent": true
+      }
+    }
+  ]
+}

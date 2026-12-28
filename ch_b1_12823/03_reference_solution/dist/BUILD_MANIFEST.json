@@ -1,0 +1,58 @@
+{
+  "name": "folding-lamp-selector",
+  "version": "1.0.0",
+  "buildTool": "esbuild 0.28.2",
+  "runtimeDependencies": {
+    "three": "0.187.0"
+  },
+  "inputs": [
+    {
+      "id": "default_lamp",
+      "path": "data/default_lamp.json",
+      "sha256": "e8022e2b747615c00ad9355bc6ede6b47095e4121e3e213876d246fb0ed0880e"
+    },
+    {
+      "id": "boundary_lamp",
+      "path": "data/boundary_lamp.json",
+      "sha256": "abeead879c25ec589a8f21eb1fc1c9cae42bb382e498a66719b13eb1a0f2b4f5"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/app.js",
+      "bytes": 1339164,
+      "sha256": "fd017359f8acf0dea516b9eef7e1447e0b212a10eb0d110a1ddc80bffb79ed42"
+    },
+    {
+      "path": "assets/styles.css",
+      "bytes": 18158,
+      "sha256": "661c22d1c9efa8deb6671dd2d5ab7156eb9b15caa990685f18f18c6b7dd87437"
+    },
+    {
+      "path": "data/boundary_lamp.json",
+      "bytes": 2103,
+      "sha256": "abeead879c25ec589a8f21eb1fc1c9cae42bb382e498a66719b13eb1a0f2b4f5"
+    },
+    {
+      "path": "data/default_lamp.json",
+      "bytes": 2043,
+      "sha256": "e8022e2b747615c00ad9355bc6ede6b47095e4121e3e213876d246fb0ed0880e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 10283,
+      "sha256": "2b68e37dea946f9f92b2a61a01d542fedc8c701fbaee0399aa579d1a77679ba3"
+    },
+    {
+      "path": "serve.mjs",
+      "bytes": 6356,
+      "sha256": "361a86fdefd33b66c08bc963fa90735c358c5dccebb5f0dbe90fd8545e40c713"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 1592,
+      "sha256": "7ecddb3fd7a6823b4b9010ecc58e8df430349c06ee1710cee6625f4d60f6c20c"
+    }
+  ],
+  "totalBytes": 1379699
+}

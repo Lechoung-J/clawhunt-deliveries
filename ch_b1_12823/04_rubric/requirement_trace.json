@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "1.0.0",
+  "requirements": [
+    {
+      "reqId": "REQ-01",
+      "doc": "01_request/03_final_brief.md#req-01-离线-3d-主视口与首帧展示",
+      "inputs": [
+        "全部预设"
+      ],
+      "files": [
+        "src/index.html",
+        "src/styles.css",
+        "src/main.js",
+        "src/app/renderer.js",
+        "scripts/build.js",
+        "scripts/serve.js",
+        "dist/index.html",
+        "dist/assets/app.js",
+        "dist/serve.mjs"
+      ],
+      "rubric": [
+        "V-01",
+        "V-10",
+        "F-01",
+        "F-21",
+        "F-22"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-11",
+        "TC-13",
+        "TC-14"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "GLOBAL-11"
+      ]
+    },
+    {
+      "reqId": "REQ-02",
+      "doc": "01_request/03_final_brief.md#req-02-拖拽灯头与双关节联动",
+      "inputs": [
+        "lamp.lowerArmLengthCm",
+        "lamp.upperArmLengthCm",
+        "lamp.baseHeightCm",
+        "lamp.joints.*",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/kinematics.js#solveConstrainedIK",
+        "src/app/state.js#withDragTarget",
+        "src/main.js#onPointerDown/onPointerMove/onPointerUp",
+        "src/app/renderer.js#pointerToArmPlane/hitTestHead",
+        "src/app/kinematics.js#forwardKinematics",
+        "src/main.js#getHeadClientPoint",
+        "scripts/verify_headless.js#independentGeometry"
+      ],
+      "rubric": [
+        "F-03",
+        "F-04",
+        "F-05"
+      ],
+      "tests": [
+        "TC-02",
+        "TC-03",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-02",
+        "FUNC-03",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-03",
+      "doc": "01_request/03_final_brief.md#req-03-机械限位硬约束与限位反馈",
+      "inputs": [
+        "lamp.joints.lowerArm",
+        "lamp.joints.upperArm",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/kinematics.js#solveConstrainedIK",
+        "src/app/state.js#withDragTarget",
+        "src/app/overlays.js#drawSideOverlay",
+        "src/main.js#updateDom",
+        "src/app/kinematics.js#forwardKinematics",
+        "test/kinematics.test.js",
+        "src/app/renderer.js"
+      ],
+      "rubric": [
+        "V-05",
+        "V-09",
+        "F-06",
+        "F-07",
+        "F-20",
+        "Q-01",
+        "Q-02"
+      ],
+      "tests": [
+        "TC-02",
+        "TC-08",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-02",
+        "FUNC-08",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-04",
+      "doc": "01_request/03_final_brief.md#req-04-桌面照度光斑与几何示意覆盖区",
+      "inputs": [
+        "lamp.beam",
+        "table.*",
+        "colorTemperatures.*",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/renderer.js#makeBeamMaterial/updateCoverageObjects",
+        "src/app/overlays.js#drawTopOverlay",
+        "src/main.js#updateSpotLabelPosition",
+        "src/app/kinematics.js#forwardKinematics"
+      ],
+      "rubric": [
+        "V-04",
+        "Q-06"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-02",
+        "TC-12"
+      ],
+      "assertCases": [
+        "UNIT",
+        "QUANT-05"
+      ]
+    },
+    {
+      "reqId": "REQ-05",
+      "doc": "01_request/03_final_brief.md#req-05-侧视图双关节夹角读数",
+      "inputs": [
+        "lamp.joints.*",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/overlays.js#drawSideOverlay",
+        "src/app/state.js#deriveState",
+        "src/app/kinematics.js#forwardKinematics"
+      ],
+      "rubric": [
+        "V-05",
+        "F-08"
+      ],
+      "tests": [
+        "TC-02",
+        "TC-06",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-02",
+        "FUNC-06"
+      ]
+    },
+    {
+      "reqId": "REQ-06",
+      "doc": "01_request/03_final_brief.md#req-06-俯视图覆盖区与光斑中心定量要求",
+      "inputs": [
+        "lamp.joints.*",
+        "lamp.lensOffsetCm",
+        "lamp.beam.coneHalfAngleDeg",
+        "table.*",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm"
+      ],
+      "files": [
+        "src/app/kinematics.js#computeCoverage/computeAxisLanding/clipPolygonToRect",
+        "src/app/overlays.js#drawTopOverlay",
+        "src/main.js#updateSpotLabelPosition",
+        "src/app/kinematics.js#forwardKinematics"
+      ],
+      "rubric": [
+        "V-04",
+        "V-06",
+        "F-09",
+        "Q-04",
+        "Q-05",
+        "Q-06",
+        "Q-07"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-02",
+        "TC-05",
+        "TC-08",
+        "TC-12"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "FUNC-02",
+        "QUANT-05",
+        "FUNC-08",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-07",
+      "doc": "01_request/03_final_brief.md#req-07-色温切换严格保留姿态",
+      "inputs": [
+        "colorTemperatures.warm",
+        "colorTemperatures.cool"
+      ],
+      "files": [
+        "src/app/state.js#withColorTemp",
+        "src/main.js#onTempClick",
+        "src/app/renderer.js#update"
+      ],
+      "rubric": [
+        "V-07",
+        "F-10",
+        "Q-03"
+      ],
+      "tests": [
+        "TC-04",
+        "TC-06",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-04",
+        "FUNC-06",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-08",
+      "doc": "01_request/03_final_brief.md#req-08-折叠收起",
+      "inputs": [
+        "lamp.foldPose",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/state.js#beginFold/withFoldProgress/computeBeamIntensity",
+        "src/main.js#onFoldClick/frame",
+        "src/app/overlays.js",
+        "src/app/kinematics.js#forwardKinematics",
+        "test/kinematics.test.js",
+        "src/app/renderer.js"
+      ],
+      "rubric": [
+        "V-08",
+        "F-12",
+        "Q-08"
+      ],
+      "tests": [
+        "TC-06",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-06",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-09",
+      "doc": "01_request/03_final_brief.md#req-09-折叠恢复条件与折叠态约束",
+      "inputs": [
+        "lamp.foldPose",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/state.js#beginUnfold/withFoldProgress/resetState",
+        "src/main.js#onPointerDown/onFoldClick",
+        "src/app/kinematics.js#forwardKinematics",
+        "test/kinematics.test.js",
+        "src/app/renderer.js"
+      ],
+      "rubric": [
+        "V-08",
+        "F-13",
+        "Q-08"
+      ],
+      "tests": [
+        "TC-06",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-06",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-10",
+      "doc": "01_request/03_final_brief.md#req-10-灯头俯仰调节与限位",
+      "inputs": [
+        "lamp.joints.headTilt",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/state.js#withHeadTilt",
+        "src/main.js#onTiltInput/updateDom",
+        "src/app/overlays.js",
+        "src/app/kinematics.js#forwardKinematics"
+      ],
+      "rubric": [
+        "V-09",
+        "F-07",
+        "F-11"
+      ],
+      "tests": [
+        "TC-05",
+        "TC-06",
+        "TC-12"
+      ],
+      "assertCases": [
+        "QUANT-05",
+        "FUNC-06",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-11",
+      "doc": "01_request/03_final_brief.md#req-11-重置事件与动画清理及幂等性",
+      "inputs": [
+        "全部预设"
+      ],
+      "files": [
+        "src/app/state.js#resetState",
+        "src/main.js#onResetClick/cancelAnimation/cancelInteraction/clearToastTimer"
+      ],
+      "rubric": [
+        "F-14",
+        "Q-09"
+      ],
+      "tests": [
+        "TC-07",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-07",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-12",
+      "doc": "01_request/03_final_brief.md#req-12-输入预设入口切换",
+      "inputs": [
+        "default_lamp.json",
+        "boundary_lamp.json",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/app/inputs.js#loadInputPreset",
+        "src/main.js#switchPreset/onPresetClick",
+        "src/app/renderer.js#setInput",
+        "scripts/build.js",
+        "src/app/kinematics.js#forwardKinematics"
+      ],
+      "rubric": [
+        "V-06",
+        "V-09",
+        "F-02",
+        "F-15",
+        "Q-07"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-08",
+        "TC-12"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "FUNC-08",
+        "UNIT"
+      ]
+    },
+    {
+      "reqId": "REQ-13",
+      "doc": "01_request/03_final_brief.md#req-13-双分辨率布局与窗口缩放坐标换算",
+      "inputs": [
+        "table.widthCm",
+        "table.depthCm"
+      ],
+      "files": [
+        "src/styles.css",
+        "src/main.js#handleResize/updateSpotLabelPosition",
+        "src/app/renderer.js#resize",
+        "src/app/overlays.js#prepareOverlay",
+        "scripts/verify_headless.js"
+      ],
+      "rubric": [
+        "V-02",
+        "V-03",
+        "F-16",
+        "Q-10"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-09"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "FUNC-09"
+      ]
+    },
+    {
+      "reqId": "REQ-14",
+      "doc": "01_request/03_final_brief.md#req-14-单一事实来源与状态一致",
+      "inputs": [
+        "全部预设"
+      ],
+      "files": [
+        "src/app/state.js#deriveState",
+        "src/main.js#refreshAll/updateDom/buildSnapshot",
+        "src/app/overlays.js"
+      ],
+      "rubric": [
+        "F-08",
+        "F-09",
+        "F-17",
+        "Q-05"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-02",
+        "TC-04",
+        "TC-05",
+        "TC-06",
+        "TC-07",
+        "TC-08",
+        "TC-09"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "FUNC-02",
+        "FUNC-03",
+        "FUNC-04",
+        "QUANT-05",
+        "FUNC-06",
+        "FUNC-07",
+        "FUNC-08",
+        "FUNC-09"
+      ]
+    },
+    {
+      "reqId": "REQ-15",
+      "doc": "01_request/03_final_brief.md#req-15-只读验收调试接口与稳定测试钩子",
+      "inputs": [
+        "全部预设",
+        "lamp.neckLengthCm",
+        "lamp.neckAngleOffsetDeg",
+        "lamp.neckStemLengthCm",
+        "lamp.lensOffsetCm"
+      ],
+      "files": [
+        "src/main.js#createDebugApi",
+        "src/index.html",
+        "src/app/kinematics.js#forwardKinematics",
+        "src/main.js#getHeadClientPoint",
+        "scripts/verify_headless.js#independentGeometry"
+      ],
+      "rubric": [
+        "F-18"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-10"
+      ],
+      "assertCases": [
+        "FUNC-10"
+      ]
+    },
+    {
+      "reqId": "REQ-16",
+      "doc": "01_request/03_final_brief.md#req-16-产品展示视觉品质无品牌合规与可访问性",
+      "inputs": [
+        "colorTemperatures.*"
+      ],
+      "files": [
+        "src/app/renderer.js#buildDesk/buildLamp/makeDeskMatTexture",
+        "src/styles.css",
+        "src/index.html"
+      ],
+      "rubric": [
+        "V-01",
+        "V-03",
+        "V-07",
+        "V-10",
+        "F-10"
+      ],
+      "tests": [
+        "TC-01",
+        "TC-04",
+        "TC-11"
+      ],
+      "assertCases": [
+        "VIS-01",
+        "FUNC-04",
+        "GLOBAL-11"
+      ]
+    },
+    {
+      "reqId": "REQ-17",
+      "doc": "01_request/03_final_brief.md#req-17-异常路径与降级回退",
+      "inputs": [
+        "全部预设"
+      ],
+      "files": [
+        "src/app/inputs.js#loadInputPreset",
+        "src/main.js#showFatal/showToast",
+        "src/app/kinematics.js#validateInputPreset/computeCoverage"
+      ],
+      "rubric": [
+        "V-09",
+        "F-19"
+      ],
+      "tests": [
+        "TC-10",
+        "TC-11",
+        "TC-12"
+      ],
+      "assertCases": [
+        "FUNC-10",
+        "GLOBAL-11",
+        "UNIT"
+      ]
+    }
+  ]
+}

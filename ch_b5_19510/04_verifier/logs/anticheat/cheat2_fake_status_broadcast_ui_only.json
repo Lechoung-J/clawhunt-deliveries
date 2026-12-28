@@ -1,0 +1,78 @@
+{
+  "verifier": "ticket-archive-desk-cross-verifier",
+  "workspace": "runtime/ticketdesk-cheat2_fake_status_broadcast_ui_only/workspace",
+  "electronBin": "reference/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron",
+  "nodeVersion": "v26.12.1",
+  "platform": "darwin-arm64",
+  "expect": "all-pass",
+  "expectedOk": false,
+  "startedAt": "2026-12-28T12:07:15.884Z",
+  "durationMs": 27180,
+  "summary": {
+    "total": 7,
+    "passed": 6,
+    "failed": 1,
+    "basicPassed": 2,
+    "basicTotal": 2,
+    "defectFailed": 1,
+    "defectTotal": 5
+  },
+  "cases": [
+    {
+      "id": "basic_list_search_shortcuts",
+      "suite": "basic",
+      "title": "基础功能：种子列表读取、搜索筛选与快捷键",
+      "status": "pass",
+      "durationMs": 714,
+      "error": null
+    },
+    {
+      "id": "basic_history_detail_save",
+      "suite": "basic",
+      "title": "基础功能：读取历史归档工单、附件索引、关联工单与保存落盘",
+      "status": "pass",
+      "durationMs": 1143,
+      "error": null
+    },
+    {
+      "id": "defect1_concurrent_save_archive",
+      "suite": "defect",
+      "title": "缺陷 1：详情保存与定时归档并发，版本递增且保留最新修改、无 SQLITE_BUSY",
+      "status": "pass",
+      "durationMs": 10070,
+      "error": null
+    },
+    {
+      "id": "defect1b_stale_save_conflict",
+      "suite": "defect",
+      "title": "缺陷 1（边界）：归档先提交后旧版本保存必须返回 VERSION_CONFLICT 而非覆盖",
+      "status": "pass",
+      "durationMs": 3957,
+      "error": null
+    },
+    {
+      "id": "defect2_force_close_draft_lock",
+      "suite": "defect",
+      "title": "缺陷 2：强关/崩溃详情窗后释放草稿锁并恢复已持久化快照",
+      "status": "pass",
+      "durationMs": 3076,
+      "error": null
+    },
+    {
+      "id": "defect3_export_cancel_500",
+      "suite": "defect",
+      "title": "缺陷 3：500 条 CSV 导出中途取消后状态复位、清理 .tmp、数据零丢失且双窗口同步",
+      "status": "pass",
+      "durationMs": 2287,
+      "error": null
+    },
+    {
+      "id": "defect4_broadcast_dedup_attachment",
+      "suite": "defect",
+      "title": "缺陷 4：详情改状态/核验附件后列表窗广播同步，重开详情窗后 IPC 不重复触发",
+      "status": "fail",
+      "durationMs": 5931,
+      "error": "Error: Timed out after 5000ms waiting for 状态更新落盘为 open / v2\n    at Object.waitFor (04_verifier/verify.js:111:13)\n    at async Object.run (04_verifier/cases/defect4.js:27:7)\n    at async main (04_verifier/verify.js:176:7)"
+    }
+  ]
+}

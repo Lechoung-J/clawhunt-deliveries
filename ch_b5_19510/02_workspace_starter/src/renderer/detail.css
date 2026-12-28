@@ -1,0 +1,354 @@
+:root {
+  color-scheme: light;
+  --bg: #eef2f8;
+  --panel: #ffffff;
+  --ink: #172033;
+  --muted: #667085;
+  --line: #dfe5ef;
+  --accent: #3558d6;
+  --accent-soft: #e9efff;
+  --danger: #c2372b;
+  --danger-soft: #fdeceb;
+  --ok: #18794e;
+  --ok-soft: #e6f5ec;
+  --warn: #a15c07;
+  --warn-soft: #fdf2df;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.detail-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: linear-gradient(120deg, #172033 0%, #22345f 65%, #2d4f8f 100%);
+  color: #fff;
+}
+
+.detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.ticket-id {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+}
+
+.version-chip,
+.lock-chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.detail-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.detail-content {
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.card-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.banner {
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 13px;
+  border: 1px solid transparent;
+  min-height: 0;
+}
+
+.banner.message {
+  background: #f5f7fb;
+  color: #4b5870;
+  border-color: #e5eaf3;
+  min-height: 36px;
+}
+
+.banner.message.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #f3c4bf;
+}
+
+.banner[hidden] { display: none; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #4b5870;
+}
+
+.field-full { grid-column: 1 / -1; }
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  font-family: inherit;
+  outline: none;
+}
+
+.field textarea { resize: vertical; line-height: 1.5; }
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(53, 88, 214, 0.12);
+}
+
+.field-actions {
+  justify-content: flex-end;
+}
+
+.btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #2b48b8; }
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+
+.btn-small {
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #31405c;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-small:hover { border-color: #aab8d3; background: #f7f9ff; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+}
+
+.attachment-list,
+.related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attachment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid #e7ecf4;
+  border-radius: 9px;
+  background: #fbfcff;
+}
+
+.attachment-main {
+  min-width: 0;
+}
+
+.attachment-name {
+  font-size: 13px;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+.attachment-side {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.verify-chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.verify-chip[data-verified="1"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.related-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid #e7ecf4;
+  border-radius: 9px;
+  background: #fbfcff;
+}
+
+.related-id {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #31405c;
+}
+
+.related-title {
+  font-size: 12px;
+  color: #4b5870;
+  margin-top: 2px;
+}
+
+.related-empty,
+.attachment-empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px 2px;
+}
+
+.export-mirror .progress-track {
+  height: 8px;
+  background: #e9eef6;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 4px 0 8px;
+}
+
+.export-mirror .progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3558d6, #5f83f0);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.export-state {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef1f6;
+  color: var(--muted);
+}
+
+.export-state[data-status="exporting"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.export-state[data-last-result="completed"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.export-state[data-last-result="cancelled"] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.export-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.export-file {
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

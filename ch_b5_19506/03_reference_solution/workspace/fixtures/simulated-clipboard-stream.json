@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "description": "Original synthetic clipboard event stream for reproducing local clipboard capture and persistence behavior.",
+  "events": [
+    {
+      "atMs": 0,
+      "note": "首次复制：站会纪要",
+      "clip": {
+        "type": "text",
+        "kind": "text",
+        "text": "站会纪要：周三上午十点评审剪贴板管理器修复清单",
+        "source": "poll"
+      }
+    },
+    {
+      "atMs": 30,
+      "note": "全局快捷键再次捕获同一内容",
+      "clip": {
+        "type": "text",
+        "kind": "text",
+        "text": "站会纪要：周三上午十点评审剪贴板管理器修复清单",
+        "source": "shortcut"
+      }
+    },
+    {
+      "atMs": 70,
+      "note": "复制不同内容",
+      "clip": {
+        "type": "text",
+        "kind": "text",
+        "text": "验收命令：npm test 与干净目录复跑日志一并提交",
+        "source": "poll"
+      }
+    },
+    {
+      "atMs": 120,
+      "note": "带首尾空白与 CRLF 的重复内容",
+      "clip": {
+        "type": "text",
+        "kind": "text",
+        "text": "  验收命令：npm test 与干净目录复跑日志一并提交  \r\n",
+        "source": "poll"
+      }
+    },
+    {
+      "atMs": 160,
+      "note": "富文本片段（生成占位缩略图）",
+      "clip": {
+        "type": "rich",
+        "kind": "rich",
+        "text": "富文本片段：发布窗口周五 18:00 冻结变更",
+        "html": "<p><strong>富文本片段：</strong>发布窗口周五 18:00 冻结变更</p>",
+        "source": "poll"
+      }
+    },
+    {
+      "atMs": 210,
+      "note": "图片片段（携带 PNG 字节）",
+      "clip": {
+        "type": "image",
+        "kind": "image",
+        "text": "界面草图：悬浮检索窗与导出状态栏",
+        "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAUCAIAAABj86gYAAAElUlEQVR4nA3NocqsQACA0fskf7FYLBbLFotli8UywQURQcMEBRFBwwQXZBE0TFAQETRYtnzFt7t7XuD8+xMYAlNgCWyBI3gIXIEneAp8QSAQgpcgFqQCKSgElaARKMFb8BGMAi1YBJvgEFyCrwDBLfj3F2KEmCFWiB3ihDxC3BAv5BnihwQhIuQVEoekITKkCKlCmhAV8g75hIwhOmQJ2UKOkCvkG0LIHf6CCCPCjLAi7Agn4hHhRngRzwg/IogQEa+IOCKNkBFFRBXRRKiId8QnYozQEUvEFnFEXBHfCCLu6BckGAlmgpVgJzgJjwQ3wUt4JvgJQYJIeCXECWmCTCgSqoQmQSW8Ez4JY4JOWBK2hCPhSvgmkHAnvyDDyDAzrAw7w8l4ZLgZXsYzw88IMkTGKyPOSDNkRpFRZTQZKuOd8ckYM3TGkrFlHBlXxjeDjDv7BRJDYkosiS1xJA+JK/EkT4kvCSRC8pLEklQiJYWkkjQSJXlLPpJRoiWLZJMckkvylSC55S/IMXLMHCvHznFyHjlujpfzzPFzghyR88qJc9IcmVPkVDlNjsp553xyxhyds+RsOUfOlfPNIefOf0GJUWKWWCV2iVPyKHFLvJJniV8SlIiSV0lckpbIkqKkKmlKVMm75FMyluiSpWQrOUqukm8JJXf5C2qMGrPGqrFrnJpHjVvj1Txr/JqgRtS8auKatEbWFDVVTVOjat41n5qxRtcsNVvNUXPVfGuouetf0GK0mC1Wi93itDxa3Bav5dnitwQtouXVErekLbKlaKlamhbV8m75tIwtumVp2VqOlqvl20LL3f4ChaEwFZbCVjiKh8JVeIqnwlcECqF4KWJFqpCKQlEpGoVSvBUfxajQikWxKQ7FpfgqUNzqF3QYHWaH1WF3OB2PDrfD63h2+B1Bh+h4dcQdaYfsKDqqjqZDdbw7Ph1jh+5YOraOo+Pq+HbQcXe/oMfoMXusHrvH6Xn0uD1ez7PH7wl6RM+rJ+5Je2RP0VP1ND2q593z6Rl7dM/Ss/UcPVfPt4eeu/8FA8aAOWAN2APOwGPAHfAGngP+QDAgBl4D8UA6IAeKgWqgGVAD74HPwDigB5aBbeAYuAa+Awzcwy+YMCbMCWvCnnAmHhPuhDfxnPAnggkx8ZqIJ9IJOVFMVBPNhJp4T3wmxgk9sUxsE8fENfGdYOKefoHG0JgaS2NrHM1D42o8zVPjawKN0Lw0sSbVSE2hqTSNRmnemo9m1GjNotk0h+bSfDVobv0LZowZc8aasWecmceMO+PNPGf8mWBGzLxm4pl0Rs4UM9VMM6Nm3jOfmXFGzywz28wxc818Z5i551+wYqyYK9aKveKsPFbcFW/lueKvBCti5bUSr6QrcqVYqVaaFbXyXvmsjCt6ZVnZVo6Va+W7wsq9/oIdY8fcsXbsHWfnsePueDvPHX8n2BE7r514J92RO8VOtdPsqJ33zmdn3NE7y862c+xcO98ddu79F5wYJ+aJdWKfOCePE/fEO3me+CfBiTh5ncQn6Yk8KU6qk+ZEnbxPPifjiT5ZTraT4+Q6+Z5wcp/8B5rvDv12DwAbAAAAAElFTkSuQmCC",
+        "source": "poll"
+      }
+    }
+  ]
+}

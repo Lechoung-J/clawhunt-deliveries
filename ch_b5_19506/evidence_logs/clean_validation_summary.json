@@ -1,0 +1,541 @@
+{
+  "runs": {
+    "verifier-starter": {
+      "exit": 1,
+      "total": 24,
+      "passed": 9,
+      "failed": 15,
+      "skipped": 0,
+      "verdict": "FAIL",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 0,
+          "failed": 3,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 0,
+          "failed": 5,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0
+        }
+      }
+    },
+    "clean_verifier_starter_1": {
+      "exit": 1,
+      "total": 24,
+      "passed": 9,
+      "failed": 15,
+      "skipped": 0,
+      "verdict": "FAIL",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 0,
+          "failed": 3,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 0,
+          "failed": 5,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0
+        }
+      }
+    },
+    "clean_verifier_starter_2": {
+      "exit": 1,
+      "total": 24,
+      "passed": 9,
+      "failed": 15,
+      "skipped": 0,
+      "verdict": "FAIL",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 0,
+          "failed": 3,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 0,
+          "failed": 5,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0
+        }
+      }
+    },
+    "verifier-reference": {
+      "exit": 0,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "verdict": "PASS",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "clean_verifier_reference_1": {
+      "exit": 0,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "verdict": "PASS",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "clean_verifier_reference_2": {
+      "exit": 0,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "verdict": "PASS",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "alt_abort_controller_verifier": {
+      "exit": 0,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "verdict": "PASS",
+      "byCategory": {
+        "bug1_dedup_pin_cap": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug2_search_race": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "bug3_thumbnail_lifecycle": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "regression": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "ipc_contract": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "renderer_dom": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "anticheat": {
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "control_old_controller": {
+      "exit": 1,
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "verdict": "FAIL",
+      "byCategory": {
+        "bug2_search_race": {
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "starter": {
+      "reproExit": [
+        0,
+        0
+      ],
+      "smokeExit": [
+        0,
+        0
+      ],
+      "sameDataDir": "/tmp/snippet-repro-check",
+      "normalizedRepro": {
+        "workspace": "<DELIVERABLE_ROOT>/02_workspace_starter",
+        "node": "v26.12.1",
+        "results": [
+          {
+            "name": "bug1_dedup_pin_cap",
+            "reproduced": true,
+            "details": {
+              "duplicateCountForA": 4,
+              "topEntryIsA": false,
+              "totalAfterCap": 51,
+              "maxHistory": 50,
+              "capRespected": false
+            }
+          },
+          {
+            "name": "bug2_search_race",
+            "reproduced": true,
+            "details": {
+              "finalExportStateQuery": "legacy-repro",
+              "listShowsNew": false,
+              "listShowsOld": true,
+              "exportedFileQuery": "legacy-repro",
+              "exportFile": "exports/snippets-legacy-repro.json"
+            }
+          },
+          {
+            "name": "bug3_thumbnail_lifecycle",
+            "reproduced": true,
+            "details": {
+              "storedThumbnailPath": "/tmp/snippet-repro-check/bug3/thumbnails/clip-0.png",
+              "storedIsAbsolute": true,
+              "fileExistsBeforeDelete": true,
+              "fileExistsAfterDelete": true,
+              "movedDirectoryThumbnailReadable": false,
+              "orphanFilesAfterRestart": [
+                "clip-0.png"
+              ],
+              "richStoredPathBeforeMove": "/tmp/snippet-repro-check/bug3/thumbnails/clip-1.png"
+            }
+          }
+        ],
+        "allFixed": false,
+        "reproducedCount": 3
+      },
+      "smoke": {
+        "ok": true,
+        "mode": "smoke",
+        "appReady": true,
+        "electron": "45.7.0",
+        "node": "24.23.0",
+        "entryCount": 20,
+        "ipcChannels": [
+          "history:list",
+          "history:get",
+          "history:search",
+          "history:delete",
+          "history:export",
+          "clipboard:ingest",
+          "app:state"
+        ],
+        "accelerator": "CommandOrControl+Shift+V",
+        "acceleratorRegistered": true
+      },
+      "sameCaseStatuses": true,
+      "sameSmoke": true,
+      "sameRepro": true
+    },
+    "reference": {
+      "reproExit": [
+        0,
+        0
+      ],
+      "smokeExit": [
+        0,
+        0
+      ],
+      "sameDataDir": "/tmp/snippet-repro-check",
+      "normalizedRepro": {
+        "workspace": "<DELIVERABLE_ROOT>/03_reference_solution/workspace",
+        "node": "v26.12.1",
+        "results": [
+          {
+            "name": "bug1_dedup_pin_cap",
+            "reproduced": false,
+            "details": {
+              "duplicateCountForA": 1,
+              "topEntryIsA": true,
+              "totalAfterCap": 50,
+              "maxHistory": 50,
+              "capRespected": true
+            }
+          },
+          {
+            "name": "bug2_search_race",
+            "reproduced": false,
+            "details": {
+              "finalExportStateQuery": "new-repro",
+              "listShowsNew": true,
+              "listShowsOld": false,
+              "exportedFileQuery": "new-repro",
+              "exportFile": "exports/snippets-new-repro.json"
+            }
+          },
+          {
+            "name": "bug3_thumbnail_lifecycle",
+            "reproduced": false,
+            "details": {
+              "storedThumbnailPath": "thumbnails/clip-0.png",
+              "storedIsAbsolute": false,
+              "fileExistsBeforeDelete": true,
+              "fileExistsAfterDelete": false,
+              "movedDirectoryThumbnailReadable": true,
+              "orphanFilesAfterRestart": [],
+              "richStoredPathBeforeMove": "thumbnails/clip-1.png"
+            }
+          }
+        ],
+        "allFixed": true,
+        "reproducedCount": 0
+      },
+      "smoke": {
+        "ok": true,
+        "mode": "smoke",
+        "appReady": true,
+        "electron": "45.7.0",
+        "node": "24.23.0",
+        "entryCount": 20,
+        "ipcChannels": [
+          "history:list",
+          "history:get",
+          "history:search",
+          "history:delete",
+          "history:export",
+          "clipboard:ingest",
+          "app:state"
+        ],
+        "accelerator": "CommandOrControl+Shift+V",
+        "acceleratorRegistered": true
+      },
+      "sameCaseStatuses": true,
+      "sameSmoke": true,
+      "sameRepro": true
+    }
+  },
+  "allExpectationsMet": true
+}

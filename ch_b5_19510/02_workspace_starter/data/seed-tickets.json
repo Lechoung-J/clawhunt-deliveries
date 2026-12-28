@@ -1,0 +1,98 @@
+{
+  "generatedBy": "ticket-archive-desk synthetic seed (original, fictional)",
+  "tickets": [
+    {
+      "id": "T-2024-0001",
+      "title": "北区门禁控制器离线告警复盘",
+      "description": "汇总北区 3 台门禁控制器夜间离线告警的排查过程：供电模块老化导致心跳丢失。已更换电源模块并完成 24 小时观察。",
+      "status": "archived",
+      "priority": "high",
+      "assignee": "运维一组",
+      "version": 2,
+      "archived_at": "2024-11-05T10:40:00.000Z",
+      "created_at": "2024-11-02T08:15:00.000Z",
+      "updated_at": "2024-11-05T10:40:00.000Z",
+      "relations": [
+        { "related_ticket_id": "T-2024-0002", "relation_type": "related" },
+        { "related_ticket_id": "T-2024-0003", "relation_type": "related" }
+      ],
+      "attachments": [
+        {
+          "id": "ATT-0001-A",
+          "filename": "北区门禁离线日志摘录.txt",
+          "size_bytes": 20480,
+          "sha256": "9f2c1d0b7a4e6f8c5b3a2d1e0f9c8b7a6d5e4f3c2b1a0f9e8d7c6b5a4f3e2d1c",
+          "verified": 1,
+          "created_at": "2024-11-03T09:10:00.000Z"
+        },
+        {
+          "id": "ATT-0001-B",
+          "filename": "电源模块更换记录.md",
+          "size_bytes": 4096,
+          "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+          "verified": 1,
+          "created_at": "2024-11-05T10:35:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "T-2024-0002",
+      "title": "门禁控制器固件回滚核对",
+      "description": "固件 2.3.1 在弱网环境出现心跳超时，需回滚至 2.2.8 并核对 12 台设备的离线补录开关状态。",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "固件支持组",
+      "version": 1,
+      "archived_at": null,
+      "created_at": "2024-11-06T09:00:00.000Z",
+      "updated_at": "2024-11-07T14:20:00.000Z",
+      "relations": [
+        { "related_ticket_id": "T-2024-0001", "relation_type": "related" }
+      ],
+      "attachments": [
+        {
+          "id": "ATT-0002-A",
+          "filename": "固件回滚检查清单.csv",
+          "size_bytes": 1536,
+          "sha256": "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b",
+          "verified": 0,
+          "created_at": "2024-11-06T09:25:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "T-2024-0003",
+      "title": "离线补录批次差异核对单",
+      "description": "核对 11 月 6 日至 8 日离线补录批次的 47 条工单记录，确认无重复归档与缺失附件索引。",
+      "status": "open",
+      "priority": "normal",
+      "assignee": "归档值班台",
+      "version": 1,
+      "archived_at": null,
+      "created_at": "2024-11-08T11:30:00.000Z",
+      "updated_at": "2024-11-08T11:30:00.000Z",
+      "relations": [
+        { "related_ticket_id": "T-2024-0002", "relation_type": "related" },
+        { "related_ticket_id": "T-2024-0001", "relation_type": "related" }
+      ],
+      "attachments": [
+        {
+          "id": "ATT-0003-A",
+          "filename": "离线补录批次清单.csv",
+          "size_bytes": 6144,
+          "sha256": "5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+          "verified": 0,
+          "created_at": "2024-11-08T11:35:00.000Z"
+        },
+        {
+          "id": "ATT-0003-B",
+          "filename": "附件索引校验结果.txt",
+          "size_bytes": 1024,
+          "sha256": "708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f",
+          "verified": 0,
+          "created_at": "2024-11-08T11:36:00.000Z"
+        }
+      ]
+    }
+  ]
+}

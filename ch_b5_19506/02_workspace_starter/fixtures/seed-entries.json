@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "description": "Original synthetic seed data for the Local Snippet Clipboard Manager task.",
+  "entries": [
+    {
+      "id": "seed-01",
+      "kind": "text",
+      "title": "发布前检查清单：迁移脚本已在影子库回",
+      "content": "发布前检查清单：迁移脚本已在影子库回放，回滚脚本与负责人已登记。",
+      "thumbnail": null,
+      "createdAt": 1767600000000,
+      "updatedAt": 1767603600000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-02",
+      "kind": "text",
+      "title": "git 提交规范：标题不超过 72 ",
+      "content": "git 提交规范：标题不超过 72 字符，正文说明动机与影响范围。",
+      "thumbnail": null,
+      "createdAt": 1767599580000,
+      "updatedAt": 1767603180000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-03",
+      "kind": "text",
+      "title": "索引原子写入：先写同目录临时文件，f",
+      "content": "索引原子写入：先写同目录临时文件，fsync 后 rename 替换目标文件。",
+      "thumbnail": null,
+      "createdAt": 1767599160000,
+      "updatedAt": 1767602760000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-04",
+      "kind": "text",
+      "title": "Node 调试内存：启动参数加 --",
+      "content": "Node 调试内存：启动参数加 --max-old-space-size=4096 后再采集堆快照。",
+      "thumbnail": null,
+      "createdAt": 1767598740000,
+      "updatedAt": 1767602340000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-05",
+      "kind": "text",
+      "title": "接口错误码约定：参数校验失败返回 4",
+      "content": "接口错误码约定：参数校验失败返回 400，未找到返回 404，冲突返回 409。",
+      "thumbnail": null,
+      "createdAt": 1767598320000,
+      "updatedAt": 1767601920000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-06",
+      "kind": "text",
+      "title": "SQLite 备份命令：使用 VAC",
+      "content": "SQLite 备份命令：使用 VACUUM INTO 生成一致性快照后再归档压缩。",
+      "thumbnail": null,
+      "createdAt": 1767597900000,
+      "updatedAt": 1767601500000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-07",
+      "kind": "text",
+      "title": "前端列表虚拟滚动：仅渲染可视区域条目",
+      "content": "前端列表虚拟滚动：仅渲染可视区域条目，滚动时复用节点避免抖动。",
+      "thumbnail": null,
+      "createdAt": 1767597480000,
+      "updatedAt": 1767601080000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-08",
+      "kind": "text",
+      "title": "日志脱敏规则：令牌、邮箱与手机号在写",
+      "content": "日志脱敏规则：令牌、邮箱与手机号在写入前统一替换为占位符。",
+      "thumbnail": null,
+      "createdAt": 1767597060000,
+      "updatedAt": 1767600660000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-09",
+      "kind": "text",
+      "title": "时区处理提醒：数据库存 UTC 毫秒",
+      "content": "时区处理提醒：数据库存 UTC 毫秒时间戳，界面按本地时区格式化。",
+      "thumbnail": null,
+      "createdAt": 1767596640000,
+      "updatedAt": 1767600240000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-10",
+      "kind": "text",
+      "title": "批处理限流：每批 200 条，失败条",
+      "content": "批处理限流：每批 200 条，失败条目进入重试队列并记录原因。",
+      "thumbnail": null,
+      "createdAt": 1767596220000,
+      "updatedAt": 1767599820000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-11",
+      "kind": "text",
+      "title": "Electron 窗口状态：保存位置",
+      "content": "Electron 窗口状态：保存位置与尺寸前先校验显示器边界，避免离屏。",
+      "thumbnail": null,
+      "createdAt": 1767595800000,
+      "updatedAt": 1767599400000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-12",
+      "kind": "text",
+      "title": "导出文件命名：使用小写短横线连接关键",
+      "content": "导出文件命名：使用小写短横线连接关键词，去掉路径分隔符。",
+      "thumbnail": null,
+      "createdAt": 1767595380000,
+      "updatedAt": 1767598980000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-13",
+      "kind": "image",
+      "title": "架构草图：主进程、预加载桥与渲染层的",
+      "content": "架构草图：主进程、预加载桥与渲染层的职责边界",
+      "thumbnail": "seed-01.png",
+      "createdAt": 1767594960000,
+      "updatedAt": 1767598560000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-14",
+      "kind": "image",
+      "title": "剪贴板轮询时序：轮询读取、规范化哈希",
+      "content": "剪贴板轮询时序：轮询读取、规范化哈希、索引落盘",
+      "thumbnail": "seed-02.png",
+      "createdAt": 1767594540000,
+      "updatedAt": 1767598140000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-15",
+      "kind": "image",
+      "title": "搜索请求时序：旧词慢返回、新词快返回",
+      "content": "搜索请求时序：旧词慢返回、新词快返回的竞态示意",
+      "thumbnail": "seed-03.png",
+      "createdAt": 1767594120000,
+      "updatedAt": 1767597720000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-16",
+      "kind": "image",
+      "title": "目录结构速览：索引文件、缩略图目录与",
+      "content": "目录结构速览：索引文件、缩略图目录与导出目录",
+      "thumbnail": "seed-04.png",
+      "createdAt": 1767593700000,
+      "updatedAt": 1767597300000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-17",
+      "kind": "image",
+      "title": "配色板：界面主色、强调色与告警色",
+      "content": "配色板：界面主色、强调色与告警色",
+      "thumbnail": "seed-05.png",
+      "createdAt": 1767593280000,
+      "updatedAt": 1767596880000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-18",
+      "kind": "image",
+      "title": "快捷键示意：全局唤起与失焦再聚焦流程",
+      "content": "快捷键示意：全局唤起与失焦再聚焦流程",
+      "thumbnail": "seed-06.png",
+      "createdAt": 1767592860000,
+      "updatedAt": 1767596460000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-19",
+      "kind": "image",
+      "title": "持久化写入：临时文件、重命名与目录 ",
+      "content": "持久化写入：临时文件、重命名与目录 fsync",
+      "thumbnail": "seed-07.png",
+      "createdAt": 1767592440000,
+      "updatedAt": 1767596040000,
+      "source": "seed"
+    },
+    {
+      "id": "seed-20",
+      "kind": "image",
+      "title": "清理流程：删除条目与磁盘缩略图同步回",
+      "content": "清理流程：删除条目与磁盘缩略图同步回收",
+      "thumbnail": "seed-08.png",
+      "createdAt": 1767592020000,
+      "updatedAt": 1767595620000,
+      "source": "seed"
+    }
+  ]
+}

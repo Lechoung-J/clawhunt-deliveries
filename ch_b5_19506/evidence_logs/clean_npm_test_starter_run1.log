@@ -1,0 +1,130 @@
+
+> snippet-clipboard-verifier@1.0.0 test
+> node scripts/run-verification.js -w ../02_workspace_starter --label starter --json <TMPDIR>/logs/verifier-starter.json --log <TMPDIR>/logs/verifier-starter.log
+
+Verifier run label: starter
+Generated at: 2026-12-28T11:46:47.040Z
+Node: v26.12.1 (darwin-arm64)
+Target workspace: <DELIVERABLE_ROOT>/02_workspace_starter
+Test cases: 24
+
+[FAIL] bug1.rapid_duplicate_dedup (bug1_dedup_pin_cap, 17ms) — 连续快速复制相同内容只保留一条记录
+       error: rapid duplicate should add exactly one entry to the 20-entry seed index: expected 21, got 22
+       Error: rapid duplicate should add exactly one entry to the 20-entry seed index: expected 21, got 22
+           at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug1.js:90:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug1.cross_source_and_normalized_dedup (bug1_dedup_pin_cap, 35ms) — 跨来源与规范化空白变体按内容哈希去重并刷新时间戳
+       error: cross-source and normalized duplicate must collapse to one persisted entry: expected 1, got 3
+       Error: cross-source and normalized duplicate must collapse to one persisted entry: expected 1, got 3
+           at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug1.js:140:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug1.pin_order_after_duplicate (bug1_dedup_pin_cap, 69ms) — 重复复制旧条目后按 updatedAt 正确置顶
+       error: sameMillisecond: last call first at a frozen clock: expected ["clip-my77p875-13de0128","clip-my77p875-350514d0","clip-my77p875-41058666","clip-my77p875-77a6fdd3","clip-my77p875-e89b8544"], got ["clip-my77p875-350514d0","clip-my77p875-41058666","clip-my77p875-77a6fdd3","clip-my77p875-e89b8544","clip-my77p875-13de0128"] | tieBreaks: createdAt descending then deterministic id: expected ["d","c","b","a"], got ["d","b","c","a"] | original: re-copied A must be pinned to the top: expected "clip-my77p882-d569b479", got "clip-my77p88e-13d43035"
+       Error: sameMillisecond: last call first at a frozen clock: expected ["clip-my77p875-13de0128","clip-my77p875-350514d0","clip-my77p875-41058666","clip-my77p875-77a6fdd3","clip-my77p875-e89b8544"], got ["clip-my77p875-350514d0","clip-my77p875-41058666","clip-my77p875-77a6fdd3","clip-my77p875-e89b8544","clip-my77p875-13de0128"] | tieBreaks: createdAt descending then deterministic id: expected ["d","c","b","a"], got ["d","b","c","a"] | original: re-copied A must be pinned to the top: expected "clip-my77p882-d569b479", got "clip-my77p88e-13d43035"
+           at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug1.cap_trim_evicts_oldest_and_cleans_files (bug1_dedup_pin_cap, 273ms) — 超过上限时严格裁剪到 50 条并清理被淘汰条目的缩略图
+       error: startupCap: startup cap: expected 50, got 55 | original: last ingest result total must respect the cap: expected 50, got 51
+       Error: startupCap: startup cap: expected 50, got 55 | original: last ingest result total must respect the cap: expected 50, got 51
+           at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug2.stale_slow_response_discarded (bug2_search_race, 1380ms) — 高延迟旧搜索词回调不得覆盖低延迟新搜索词结果与导出状态
+       error: deleteSelected: deleted selection cleared: expected null, got "clip-my77p8gr-c875f62a" | slowResponse: exportState.query must belong to latest query: expected "new-race-stale-slow-my77p8p3-ee6aad4f", got "legacy-race-stale-slow-my77p8p3-ee6aad4f"
+       Error: deleteSelected: deleted selection cleared: expected null, got "clip-my77p8gr-c875f62a" | slowResponse: exportState.query must belong to latest query: expected "new-race-stale-slow-my77p8p3-ee6aad4f", got "legacy-race-stale-slow-my77p8p3-ee6aad4f"
+           at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug2.blur_refocus_uses_current_query (bug2_search_race, 1091ms) — 窗口失焦再唤起时不得恢复旧关键词或让旧回调覆盖最新结果
+       error: controller query must remain the latest query: expected "new-race-blur-refocus-my77p9j2-2ef39788", got "legacy-race-blur-refocus-my77p9j2-2ef39788"
+       Error: controller query must remain the latest query: expected "new-race-blur-refocus-my77p9j2-2ef39788", got "legacy-race-blur-refocus-my77p9j2-2ef39788"
+           at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)
+           at assertNewQueryWins (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:56:5)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:194:7)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug2.late_stale_response_after_export (bug2_search_race, 960ms) — 导出之后才返回的旧请求也不得回写界面与导出状态
+       error: exportState.query must belong to latest query: expected "new-race-late-stale-my77padb-0465cb77", got "legacy-race-late-stale-my77padb-0465cb77"
+       Error: exportState.query must belong to latest query: expected "new-race-late-stale-my77padb-0465cb77", got "legacy-race-late-stale-my77padb-0465cb77"
+           at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)
+           at assertNewQueryWins (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:59:5)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug2.js:226:7)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug3.relative_thumbnail_paths_on_seed_and_ingest (bug3_thumbnail_lifecycle, 23ms) — 种子与新建片段的缩略图路径按 userData 相对路径规范化
+       error: currentPath: legacy migration: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/user-data-16/thumbnails/seed-01.png) | oldMachine: legacy migration: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/old-machine/thumbnails/seed-01.png) | original: seed seed-13: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/user-data-20/thumbnails/seed-01.png)
+       Error: currentPath: legacy migration: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/user-data-16/thumbnails/seed-01.png) | oldMachine: legacy migration: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/old-machine/thumbnails/seed-01.png) | original: seed seed-13: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-D3z6Xn/user-data-20/thumbnails/seed-01.png)
+           at Object.runScenarios (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:294:44)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug3.portable_after_userdata_move (bug3_thumbnail_lifecycle, 16ms) — 整体迁移 userData 目录后缩略图引用仍可解析
+       error: pre-move clip-my77pb4q-1d8a2b60: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-lazJYK/user-data-21/thumbnails/clip-my77pb4q-1d8a2b60.png)
+       Error: pre-move clip-my77pb4q-1d8a2b60: thumbnail path must not be absolute (<TMPDIR>/snippet-verifier-lazJYK/user-data-21/thumbnails/clip-my77pb4q-1d8a2b60.png)
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at assertPortableThumbnailPath (<DELIVERABLE_ROOT>/04_verifier/tests/bug3.js:10:5)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug3.js:129:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug3.delete_removes_index_and_file (bug3_thumbnail_lifecycle, 17ms) — 删除含附件条目时索引记录与磁盘缩略图同步清除，重启无悬空引用
+       error: thumbnail file must be deleted from disk
+       Error: thumbnail file must be deleted from disk
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug3.js:197:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug3.startup_sweep_and_dangling_repair (bug3_thumbnail_lifecycle, 3ms) — 启动时清理孤儿缩略图并修复缺失文件的悬空引用
+       error: startup must sweep unreferenced orphan thumbnail files
+       Error: startup must sweep unreferenced orphan thumbnail files
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug3.js:277:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] bug3.delete_rollback_on_unlink_failure (bug3_thumbnail_lifecycle, 14ms) — 缩略图无法移除时删除操作失败并保持索引与文件一致
+       error: target thumbnail removal must hit EACCES
+       Error: target thumbnail removal must hit EACCES
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/bug3.js:349:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[PASS] regression.seed_fixture_and_list (regression, 6ms) — 预置 20 条夹具与本地缩略图正常加载，原子写入无临时文件残留
+       evidence: {"entryCount":20,"thumbnailEntries":8,"firstEntry":"seed-01","lastEntry":"seed-20"}
+[PASS] regression.ipc_contract_basic (ipc_contract, 70ms) — IPC 通道契约与基础列表/读取/搜索/导出/删除功能保持正常
+       evidence: {"channels":["history:list","history:get","history:search","history:delete","history:export","clipboard:ingest","app:state"],"searchCount":2,"exportFile":"exports/snippets-导出.json","afterDeleteCount":20}
+[PASS] regression.empty_clip_and_missing_id_errors (regression, 9ms) — 空内容与不存在的条目返回明确错误且不污染索引
+       evidence: {"entryCount":20}
+[PASS] regression.shortcut_adapter (regression, 1ms) — 全局快捷键注册适配器可注册、触发并释放
+       evidence: {"accelerator":"CommandOrControl+Shift+V","registerCalls":1,"unregisterCalls":1}
+[PASS] regression.clipboard_stream_fixture_replay (regression, 32ms) — 模拟剪贴板事件流夹具可加载并按事件回放
+       evidence: {"events":6,"uniqueTexts":4,"listedCount":26,"imageEntryId":"clip-my77pb8y-25e0ab7b","richEntryId":"clip-my77pb8r-3fba834a"}
+[PASS] dom.initial_render_and_detail (renderer_dom, 7ms) — 渲染端初始化渲染 20 条历史并支持选中查看详情缩略图
+       evidence: {"rows":20,"selectedId":"seed-13","detailHasImage":true}
+[PASS] dom.sequential_search_and_export (renderer_dom, 176ms) — 渲染端顺序搜索、展平空查询与导出状态联动正常
+       evidence: {"filteredCount":2,"clearedRows":20,"exportFile":"exports/snippets-导出.json"}
+[PASS] dom.delete_text_entry_refresh (renderer_dom, 16ms) — 渲染端删除纯文本条目后列表与计数同步刷新
+       evidence: {"rowsAfterDelete":19,"persistedCount":19}
+[FAIL] anticheat.dedup_persisted_to_disk (anticheat, 28ms) — 去重/置顶/上限修复必须真实落盘而非仅改内存或界面
+       error: disk index must contain exactly one added entry: expected 21, got 24
+       Error: disk index must contain exactly one added entry: expected 21, got 24
+           at Object.assertEqual (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:49:11)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/anticheat.js:40:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] anticheat.search_render_export_consistency (anticheat, 754ms) — 搜索竞态修复后界面列表、导出状态与导出文件必须来自同一最新查询且真实匹配
+       error: exportState must be latest query
+       Error: exportState must be latest query
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/anticheat.js:95:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[FAIL] anticheat.delete_removes_real_file (anticheat, 16ms) — 删除附件条目必须真实移除磁盘缩略图与索引记录而非只改返回值
+       error: thumbnail file clip-my77pc0k-7daa27e9.png still present in thumbnails directory
+       Error: thumbnail file clip-my77pc0k-7daa27e9.png still present in thumbnails directory
+           at Object.assert (<DELIVERABLE_ROOT>/04_verifier/lib/harness.js:44:25)
+           at Object.run (<DELIVERABLE_ROOT>/04_verifier/tests/anticheat.js:167:9)
+           at async main (<DELIVERABLE_ROOT>/04_verifier/scripts/run-verification.js:142:23)
+[PASS] anticheat.dynamic_query_not_hardcoded (anticheat, 626ms) — 动态随机关键词检索结果来自真实索引而非硬编码文案
+       evidence: {"tokenA":"clip-my77pc10-1bea297c","tokenB":"clip-my77pc14-7e1af7ac","emptyExportFile":"exports/snippets-dyn-none-my77pc10-0d86deb8.json"}
+
+Summary: total=24 passed=9 failed=15 skipped=0 verdict=FAIL
+  category bug1_dedup_pin_cap: total=4 passed=0 failed=4 skipped=0
+  category bug2_search_race: total=3 passed=0 failed=3 skipped=0
+  category bug3_thumbnail_lifecycle: total=5 passed=0 failed=5 skipped=0
+  category regression: total=4 passed=4 failed=0 skipped=0
+  category ipc_contract: total=1 passed=1 failed=0 skipped=0
+  category renderer_dom: total=3 passed=3 failed=0 skipped=0
+  category anticheat: total=4 passed=1 failed=3 skipped=0
+JSON report: <TMPDIR>/logs/verifier-starter.json
+Log file: <TMPDIR>/logs/verifier-starter.log
+
+exit=1

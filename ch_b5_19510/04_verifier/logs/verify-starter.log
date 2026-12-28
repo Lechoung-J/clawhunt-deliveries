@@ -1,0 +1,54 @@
+$ node 04_verifier/verify.js --workspace starter --expect starter --json-out 04_verifier/logs/verify-starter.json
+Darwin arm64 Node v26.12.1 npm 11.20.0
+[verify] workspace : starter
+[verify] electron  : starter/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+[verify] node      : v26.12.1
+[verify] expect    : starter
+[verify] cases     : basic_list_search_shortcuts, basic_history_detail_save, defect1_concurrent_save_archive, defect1b_stale_save_conflict, defect2_force_close_draft_lock, defect3_export_cancel_500, defect4_broadcast_dedup_attachment
+
+[PASS] basic_list_search_shortcuts (637ms)
+[PASS] basic_history_detail_save (1054ms)
+[FAIL] defect1_concurrent_save_archive (3761ms)
+        Error: Timed out after 2500ms waiting for 保存与归档均落盘（version >= 3）
+        当前落盘：{"id":"T-2024-0003","title":"离线补录批次差异核对单","description":"核对 11 月 6 日至 8 日离线补录批次的 47 条工单记录，确认无重复归档与缺失附件索引。","status":"archived","priority":"normal","assignee":"归档值班台","version":2,"archived_at":"2026-12-28T12:07:02.293Z","created_at":"2024-11-08T11:30:00.000Z","updated_at":"2026-12-28T12:07:02.293Z"}
+        save={"ok":false,"code":"SQLITE_BUSY","message":"SQLITE_BUSY: database is locked"}
+        archive={"ok":true,"ticket":{"id":"T-2024-0003","title":"离线补录批次差异核对单","description":"核对 11 月 6 日至 8 日离线补录批次的 47 条工单记录，确认无重复归档与缺失附件索引。","status":"archived","priority":"normal","assignee":"归档值班台","version":2,"archived_at":"2026-12-28T12:07:02.293Z","created_at":"2024-11-08T11:30:00.000Z","updated_at":"2026-12-28T12:07:02.293Z"}}
+        stderr:
+        (node:68725) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+        (Use `Electron --trace-warnings ...` to show where the warning was created)
+        
+[FAIL] defect1b_stale_save_conflict (1070ms)
+        AssertionError [ERR_ASSERTION]: IPC 回执中不应出现 SQLITE_BUSY
+            at Object.run (04_verifier/cases/defect1.js:248:14)
+            at async main (04_verifier/verify.js:176:7)
+[defect2] duplicate {"ok":false,"code":"TICKET_LOCKED","message":"工单 T-2024-0002 正在另一个详情窗口中编辑，请先保存并关闭该窗口。"}
+[FAIL] defect2_force_close_draft_lock (4622ms)
+        Error: 详情窗崩溃后草稿锁未释放：locks=[{"ticket_id":"T-2024-0002","window_id":2,"acquired_at":"2026-12-28T12:07:06.853Z"}] drafts=[{"ticket_id":"T-2024-0002","window_id":2,"payload":"{\"title\":\"未保存的脏草稿标题（崩溃前）\",\"description\":\"固件 2.3.1 在弱网环境出现心跳超时，需回滚至 2.2.8 并核对 12 台设备的离线补录开关状态。\",\"priority\":\"high\",\"assignee\":\"固件支持组\"}","updated_at":"2026-12-28T12:07:07.083Z"}]
+            at Object.run (04_verifier/cases/defect2.js:114:15)
+            at async main (04_verifier/verify.js:176:7)
+[defect3] exporting {"staleName":"tickets-export-1700000000000.csv.tmp","stalePresent":true}
+[FAIL] defect3_export_cancel_500 (7251ms)
+        Error: 取消后导出状态未复位：state={"ok":true,"state":{"status":"exporting","processed":60,"total":500,"file":null,"lastResult":null,"error":null}} list={"datasetStatus":"exporting","lastResult":"","text":"状态：导出中","fillWidth":"12%","progressText":"60 / 500"} detail={"datasetStatus":"idle","lastResult":"","text":"状态：空闲","fillWidth":"0%","progressText":"0 / 0"} tmp=["tickets-export-1700000000000.csv.tmp","tickets-export-1798459631637.csv.tmp"]
+            at Object.run (04_verifier/cases/defect3.js:113:15)
+            at async main (04_verifier/verify.js:176:7)
+[FAIL] defect4_broadcast_dedup_attachment (5214ms)
+        Error: Timed out after 4000ms waiting for 列表窗同步状态 open / v2
+        列表 DOM：[{"id":"T-2024-0001","title":"北区门禁控制器离线告警复盘","status":"archived","statusText":"已归档","version":2,"attachmentsText":"2/2","attachmentsVerified":2,"attachmentsTotal":2,"relationsText":"T-2024-0002、T-2024-0003"},{"id":"T-2024-0002","title":"门禁控制器固件回滚核对","status":"in_progress","statusText":"处理中","version":1,"attachmentsText":"0/1","attachmentsVerified":0,"attachmentsTotal":1,"relationsText":"T-2024-0001、T-2024-0003"},{"id":"T-2024-0003","title":"离线补录批次差异核对单","status":"open","statusText":"待处理","version":1,"attachmentsText":"0/2","attachmentsVerified":0,"attachmentsTotal":2,"relationsText":"T-2024-0001、T-2024-0002"}]
+            at 04_verifier/cases/defect4.js:42:15
+            at async Object.run (04_verifier/cases/defect4.js:35:7)
+            at async main (04_verifier/verify.js:176:7)
+
+[verify] summary:
+{
+  "total": 7,
+  "passed": 2,
+  "failed": 5,
+  "basicPassed": 2,
+  "basicTotal": 2,
+  "defectFailed": 5,
+  "defectTotal": 5
+}
+[verify] expectation (starter): SATISFIED
+[verify] json report: 04_verifier/logs/verify-starter.json
+
+[exit code: 0]

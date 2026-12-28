@@ -1,0 +1,41 @@
+[screenshot] history -> <TMPDIR>/shots/starter_01_history_dedup.png (264836 bytes) {"scenario":"history","entryCount":25,"duplicateRowsForClipA":4,"topContents":["发布窗口:周六 09:00 灰度放量(新内容)","发布窗口:周五 18:00 冻结变更(连续复制去重演示)","发布窗口:周五 18:00 冻结变更(连续复制去重演示)","发布窗口:周五 18:00 冻结变更(连续复制去重演示)","发布窗口:周五 18:00 冻结变更(连续复制去重演示)","发布前检查清单：迁移脚本已在影子库回放，回滚脚本与负责人已登记。"]}
+[screenshot] search -> <TMPDIR>/shots/starter_02_search_race.png (163668 bytes) {"scenario":"search","oldQuery":"legacy-shot-e1f24c","newQuery":"new-shot-e1f24c","oldResultCount":1,"newResultCount":2}
+{
+  "workspace": "<DELIVERABLE_ROOT>/02_workspace_starter",
+  "label": "starter",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "screenshots": [
+    {
+      "scenario": "history",
+      "screenshot": "<TMPDIR>/shots/starter_01_history_dedup.png",
+      "bytes": 264836,
+      "summary": {
+        "scenario": "history",
+        "entryCount": 25,
+        "duplicateRowsForClipA": 4,
+        "topContents": [
+          "发布窗口:周六 09:00 灰度放量(新内容)",
+          "发布窗口:周五 18:00 冻结变更(连续复制去重演示)",
+          "发布窗口:周五 18:00 冻结变更(连续复制去重演示)",
+          "发布窗口:周五 18:00 冻结变更(连续复制去重演示)",
+          "发布窗口:周五 18:00 冻结变更(连续复制去重演示)",
+          "发布前检查清单：迁移脚本已在影子库回放，回滚脚本与负责人已登记。"
+        ]
+      }
+    },
+    {
+      "scenario": "search",
+      "screenshot": "<TMPDIR>/shots/starter_02_search_race.png",
+      "bytes": 163668,
+      "summary": {
+        "scenario": "search",
+        "oldQuery": "legacy-shot-e1f24c",
+        "newQuery": "new-shot-e1f24c",
+        "oldResultCount": 1,
+        "newResultCount": 2
+      }
+    }
+  ]
+}
+
+exit=0
