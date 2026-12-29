@@ -1,0 +1,62 @@
+{
+  "title": "夜班烘焙坊",
+  "schema_version": 1,
+  "total_points": 100,
+  "unit": "integer_step",
+  "baseline": "标准班，每条独立路线先按 R。D1/08 表示第一夜第 8 步已处理完毕。键串从左到右逐次按下并释放。",
+  "scoring": "每个子项全对才得该项分值，任一采样不符为零分。自动断言全通过、独立可启动与权利合规为硬门槛。",
+  "prerequisites": ["REQ-07", "符合版本和离线条件", "起始工程隔离导入与导航正常", "来源授权与清单完整"],
+  "plans": {
+    "P1": {"0":"FFFFMMQS", "8":"WD", "14":"E", "15":"A", "21":"QS"},
+    "P2": {"0":"FFFFFFMMMMWA", "7":"QD", "11":"Q", "14":"E", "15":"S", "21":"WD"},
+    "P3": {"0":"FFFFFFMMMMWA", "6":"D", "7":"W", "11":"Q", "14":"S", "15":"E", "20":"A", "22":"E"}
+  },
+  "cases": [
+    {
+      "id":"C1", "requirement":"REQ-01", "related":["REQ-04"], "points":30,
+      "initial_input":"R Q S；第 8 步按 F M W D",
+      "sample_steps":["D1/00","D1/01","D1/02","D1/04","D1/05","D1/08","D1/10","D1/11","D1/14","D1/15"],
+      "tolerance":{"steps":0,"units":0,"money":0},
+      "failure_example":"第 2 步 A 炉烘焙已经只剩 2 步，或第 10 步 B 炉已经开始烤黑麦。",
+      "items":[
+        {"id":"C1.1","points":12,"input":"RQS","samples":{"D1/00":"A 预热2，B 预热4，粉4油3","D1/01":"预热1和3","D1/02":"A 烘焙3","D1/04":"B 烘焙4，交付0","D1/05":"交付2","D1/08":"交付5，现金134"},"failure":"提前出炉或容量不符"},
+        {"id":"C1.2","points":12,"input":"接上项，08 按 FMWD","samples":{"D1/08":"换温2和3","D1/10":"A 烘焙4，B 预热1","D1/11":"B 烘焙4","D1/14":"交付7","D1/15":"交付10，现金159"},"failure":"换温与烤制同一步扣时"},
+        {"id":"C1.3","points":6,"input":"接上项，15 按 FW；19 按 FQFMA。另起 R 到31按 SAQ","samples":{"D1/15":"A 同温烘焙4","D1/19":"降温1和3","D1/31":"只有 Q 接单，粉10油3","D1/36":"余货2，损耗7"},"failure":"同温仍预热、降温跳过或超时扣料"}
+      ],
+      "test_tags":["C1","C1.GRID"],"screenshots":["02_cold.png","03_change.png"]
+    },
+    {
+      "id":"C2", "requirement":"REQ-02", "related":["REQ-04","REQ-05"], "points":30,
+      "initial_input":"R 后不操作至首夜日结，Enter，Q，再 FMQ T",
+      "sample_steps":["D1/35","D1/36","D2/00","D2/36"],
+      "tolerance":{"steps":0,"units":0,"money":0},
+      "failure_example":"冷藏期结束后仍能用首夜黄油投料，或先消耗次夜刚买的面粉。",
+      "items":[
+        {"id":"C2.1","points":10,"input":"R 空等","samples":{"D1/35":"粉12油5，现金96","D1/36":"报废油5，损耗5，现金69，结转粉12油0"},"failure":"早一步报废或重复扣进价"},
+        {"id":"C2.2","points":8,"input":"首夜空等后 Enter Q","samples":{"D2/00":"提示差2份黄油，粉12油0，冷炉，现金69"},"failure":"扣面粉、负库存或烤炉启动"},
+        {"id":"C2.3","points":12,"input":"接上项 FMQT，Enter 关闭后空等；独立 R F W S，在08再按 S","samples":{"D2/00":"面粉10至第2夜、6至第3夜，油2","D2/36":"报废粉10油2，损耗12，现金25，结转粉6","D1/08":"独立路线的面粉剩2，单盘取旧批2和新批4"},"failure":"新批先出、不能跨批或夜结清掉有效面粉"}
+      ],
+      "test_tags":["C2"],"screenshots":["04_expired.png","05_blocked.png","06_fifo.png"]
+    },
+    {
+      "id":"C3", "requirement":"REQ-03", "related":["REQ-04","REQ-05","REQ-06"], "points":40,
+      "initial_input":"R 后依次执行 P1、P2，结账按 Enter。第三夜分别走空等、P3、少交付和过购路线。",
+      "sample_steps":["D1/36","D2/36","D3/11","D3/12","D3/15","D3/16","D3/17","D3/36","R1/D1/00","R2/D1/00","R3/D1/00"],
+      "tolerance":{"steps":0,"units":0,"money":0,"reputation":0,"extra_connections":0},
+      "failure_example":"最后一格耐心提前消失、离店重复扣分、只达一目标即胜或 R 后单击采购扣两次。",
+      "items":[
+        {"id":"C3.1","points":12,"input":"P1、P2，第三夜空等；另起 R 在05按 Q","samples":{"D3/11":"口碑75、流失5","D3/12":"8人，耐心4","D3/15":"8人，耐心1，口碑75","D3/16":"0人，口碑35，流失13，现金206","D3/17":"口碑35，流失13","D1/10":"独立路线离店5，口碑45，可颂余2"},"failure":"到零不离开或压线成交"},
+        {"id":"C3.2","points":10,"input":"P1、P2、P3 全程","samples":{"D1/36":"现金169，净利73，口碑90","D2/36":"现金206，净利110，口碑100，仍须继续","D3/36":"现金252，净利156，口碑95，胜利"},"failure":"第二夜提前胜利或账单重复结算"},
+        {"id":"C3.3","points":8,"input":"P3 略去20和22；或 P3 第0步末追加 FFFFF；另起 R 按9次M后空等","samples":{"D3/36":"少交付净利108口碑65，过购净利96口碑95，均未达标","D1/36":"最多买8包，黄油报废37，现金负59，破产"},"failure":"双门槛按或计算、允许赊账或破产未停止"},
+        {"id":"C3.4","points":10,"requirements":["REQ-04","REQ-06"],"input":"终局 R，另两轮在有排队、四倍速和工作中的炉子时 R，每轮单击 F；追加 RRR。再验证 V、T 与 N","samples":{"R1/D1/00":"现金96，口碑70，粉12油5，队列0，净利0，暂停1倍","R2/D1/00":"同初态，残余时长0，额外信号0","R3/D1/00":"同初态，每轮单击 F 后现金84、粉18","D1/05":"1.5秒常速加1.5秒四倍速，翻页保持第5步"},"failure":"加速或旧炉残留、重复回调、暂停仍步进、同种子不同表"}
+      ],
+      "boundary_samples": {
+        "initial_input":"R、P1、P2，按试玩手册附加复核第 1 至 4 行分别执行第三夜",
+        "sample_step":"D3/36", "tolerance":0,
+        "expected_profit_rep_result":[[106,90,"loss"],[107,90,"win"],[132,83,"loss"],[132,84,"win"]],
+        "applies_to":["C3.2","C3.3"], "failure":"刚好达到目标却判负，或差一分也判胜"
+      },
+      "test_tags":["C3.PEAK","C3.WIN","C3.LOSS","C3.LIMIT","C3.RESET","INPUT"],"screenshots":["07_peak.png","08_left.png","09_statement.png","10_win.png","11_reset.png","12_broke.png","13_loss.png"]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+[
+  {
+    "id": "R01",
+    "topic": "展台",
+    "documents": [
+      "01_request/00_commission.md"
+    ],
+    "fields": "离线入口与默认设置",
+    "inputs": [
+      "02_inputs/sunset.json",
+      "02_inputs/palettes.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/index.html",
+      "03_reference_solution/src/style.css",
+      "03_reference_solution/scripts/serve.mjs",
+      "03_reference_solution/scripts/build.mjs",
+      "03_reference_solution/scripts/reproduce.mjs",
+      "03_reference_solution/scripts/check-pack.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V01",
+      "E01",
+      "E02",
+      "E04"
+    ],
+    "cases": [
+      "T01",
+      "T07",
+      "T09",
+      "T10"
+    ]
+  },
+  {
+    "id": "R02",
+    "topic": "唱盘辨识",
+    "documents": [
+      "01_request/00_commission.md"
+    ],
+    "fields": "盘心与针尖",
+    "inputs": [
+      "02_inputs/schematic.svg",
+      "02_inputs/palettes.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/arm.js",
+      "03_reference_solution/src/render.js",
+      "03_reference_solution/src/mark.svg",
+      "03_reference_solution/src/grain.svg",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V01",
+      "V02",
+      "E04"
+    ],
+    "cases": [
+      "T01",
+      "T02",
+      "T10"
+    ]
+  },
+  {
+    "id": "R03",
+    "topic": "落针",
+    "documents": [
+      "01_request/01_round1.md"
+    ],
+    "fields": "offset 和 RPM",
+    "inputs": [
+      "02_inputs/README.md",
+      "02_inputs/sunset.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/src/arm.js",
+      "03_reference_solution/scripts/pixels.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V02",
+      "F01",
+      "Q01",
+      "E03"
+    ],
+    "cases": [
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T09"
+    ]
+  },
+  {
+    "id": "R04",
+    "topic": "刻痕",
+    "documents": [
+      "01_request/01_round1.md"
+    ],
+    "fields": "energy[0…15]",
+    "inputs": [
+      "02_inputs/sunset.json",
+      "02_inputs/crossing.json",
+      "02_inputs/schematic.svg"
+    ],
+    "modules": [
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/src/render.js",
+      "03_reference_solution/scripts/pixels.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V03",
+      "F01",
+      "Q01",
+      "E03"
+    ],
+    "cases": [
+      "T02",
+      "T03",
+      "T05",
+      "T09"
+    ]
+  },
+  {
+    "id": "R05",
+    "topic": "节拍与高潮",
+    "documents": [
+      "01_request/01_round1.md",
+      "01_request/02_round2.md"
+    ],
+    "fields": "bpm、meter、peak",
+    "inputs": [
+      "02_inputs/crossing.json",
+      "02_inputs/sunset.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/src/render.js",
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V04",
+      "F05",
+      "Q02",
+      "E03"
+    ],
+    "cases": [
+      "T02",
+      "T03",
+      "T05",
+      "T08",
+      "T09"
+    ]
+  },
+  {
+    "id": "R06",
+    "topic": "步进",
+    "documents": [
+      "01_request/01_round1.md"
+    ],
+    "fields": "60 帧每秒",
+    "inputs": [
+      "02_inputs/README.md"
+    ],
+    "modules": [
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V04",
+      "F02",
+      "E03"
+    ],
+    "cases": [
+      "T02",
+      "T03",
+      "T05",
+      "T09"
+    ]
+  },
+  {
+    "id": "R07",
+    "topic": "恢复",
+    "documents": [
+      "01_request/01_round1.md",
+      "01_request/02_round2.md"
+    ],
+    "fields": "总时长和偏好",
+    "inputs": [
+      "02_inputs/crossing.json",
+      "02_inputs/palettes.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/test/transport.test.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "F03",
+      "F06",
+      "Q03"
+    ],
+    "cases": [
+      "T04",
+      "T06",
+      "T08",
+      "T09"
+    ]
+  },
+  {
+    "id": "R08",
+    "topic": "声音与键盘",
+    "documents": [
+      "01_request/01_round1.md"
+    ],
+    "fields": "bpm、energy、peak",
+    "inputs": [
+      "02_inputs/sunset.json",
+      "02_inputs/crossing.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/audio.js",
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/src/index.html",
+      "03_reference_solution/scripts/chrome.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "F04",
+      "E02",
+      "E04"
+    ],
+    "cases": [
+      "T01",
+      "T06",
+      "T09",
+      "T10"
+    ]
+  },
+  {
+    "id": "R09",
+    "topic": "切片",
+    "documents": [
+      "01_request/02_round2.md"
+    ],
+    "fields": "title、beats",
+    "inputs": [
+      "02_inputs/sunset.json",
+      "02_inputs/crossing.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/src/render.js",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V05",
+      "F05"
+    ],
+    "cases": [
+      "T05",
+      "T06",
+      "T08",
+      "T09"
+    ]
+  },
+  {
+    "id": "R10",
+    "topic": "颜色",
+    "documents": [
+      "01_request/02_round2.md"
+    ],
+    "fields": "id、name、ink、light、paper",
+    "inputs": [
+      "02_inputs/palettes.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/render.js",
+      "03_reference_solution/src/style.css",
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "V05",
+      "F06"
+    ],
+    "cases": [
+      "T05",
+      "T06",
+      "T08",
+      "T09"
+    ]
+  },
+  {
+    "id": "R11",
+    "topic": "导入",
+    "documents": [
+      "01_request/02_round2.md"
+    ],
+    "fields": "title、beats",
+    "inputs": [
+      "02_inputs/sunset.json",
+      "02_inputs/README.md"
+    ],
+    "modules": [
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "F07",
+      "E01"
+    ],
+    "cases": [
+      "T01",
+      "T07",
+      "T08",
+      "T10"
+    ]
+  },
+  {
+    "id": "R12",
+    "topic": "错误保护",
+    "documents": [
+      "01_request/02_round2.md"
+    ],
+    "fields": "offset、energy、文件字节数",
+    "inputs": [
+      "02_inputs/README.md",
+      "02_inputs/crossing.json"
+    ],
+    "modules": [
+      "03_reference_solution/src/model.js",
+      "03_reference_solution/src/app.js",
+      "03_reference_solution/test/transport.test.mjs",
+      "03_reference_solution/scripts/verify.mjs"
+    ],
+    "criteria": [
+      "F08"
+    ],
+    "cases": [
+      "T07"
+    ]
+  }
+]

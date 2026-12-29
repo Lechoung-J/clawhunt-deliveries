@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+
+PASS starter View expected=true actual=true
+PASS starter HUD expected=true actual=true
+PASS starter ShopWindow expected=true actual=true
+PASS starter MintOven expected=true actual=true
+PASS starter CaramelOven expected=true actual=true
+PASS starter Pantry expected=true actual=true
+PASS starter Actions expected=true actual=true
+PASS starter Overlay/KeyT expected=true actual=true
+PASS starter camera expected=true actual=true
+PASS starter wave days expected=3 actual=3
+PASS starter heat rows expected=4 actual=4
+PASS starter butter shelf life expected=1 actual=1
+PASS starter peak expected=8 actual=8
+PASS starter book expected=T actual=T
+PASS starter preview expected=2 actual=2
+PASS starter back expected= actual=
+PASS starter help expected=H actual=H
+PASS starter home expected=1 actual=1
+PASS starter placeholder expected=true actual=true
+STARTER PASS

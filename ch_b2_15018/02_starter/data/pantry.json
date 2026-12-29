@@ -1,0 +1,9 @@
+{
+  "items":[
+    {"name":"面粉", "days":2, "pack":6, "cost":12, "initial":12},
+    {"name":"黄油", "days":1, "pack":4, "cost":12, "initial":5}
+  ],
+  "opening":96, "rent":22, "expired_fee":1, "leftover_fee":2,
+  "reputation":70, "serve":1, "leave":5, "profit_goal":107, "rep_goal":84,
+  "steps":36, "seconds":1.5, "days":3
+}

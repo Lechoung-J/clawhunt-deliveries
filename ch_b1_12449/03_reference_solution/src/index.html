@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑胶唱盘几何声波生成器</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="studio">
+  <header>
+    <h1><img src="mark.svg" alt="">黑胶唱盘<span>几何声波生成器</span></h1>
+    <nav><button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span>声音开启</span></button><button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.1-2 2.6m0 3v.1"/></svg>操作说明</button></nav>
+  </header>
+  <section class="machine" aria-label="唱盘工作台">
+    <div class="deck" id="deck">
+      <canvas id="platter" width="1480" height="1200" aria-label="黑胶纹理、同心刻痕、动态频谱与粒子"></canvas>
+      <svg id="hardware" viewBox="0 0 740 600" aria-label="唱臂和针架"></svg>
+      <div class="side">SIDE <strong id="side">A</strong></div>
+      <div class="lamp"><i></i><span id="needle">唱臂归位</span></div>
+      <div class="grille" aria-hidden="true"></div>
+    </div>
+    <div class="panel">
+      <div class="track" id="track">
+        <svg id="sleeve" viewBox="0 0 80 80" aria-hidden="true"></svg>
+        <div class="record">
+          <label class="choice"><b id="title"></b><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg><select id="score" aria-label="选择节拍段落"></select></label>
+          <div class="tempo"><span id="bpm"></span><em></em><span id="meter"></span> 拍</div>
+        </div>
+        <input hidden id="file" type="file" accept=".json,application/json">
+        <button id="load" title="导入本地节拍 JSON" aria-label="导入本地节拍 JSON"><svg viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h8v3M3 19h16l3-8H6z"/></svg>导入</button>
+      </div>
+      <div class="scope" id="scope">
+        <div class="readout"><div id="status"><i></i><span>待机</span></div><div class="counter"><strong id="time"></strong> <span>/</span> <span id="total"></span></div></div>
+        <canvas id="wave" width="1000" height="182" aria-label="全曲能量包络与播放位置"></canvas>
+        <div class="legend"><span id="position">01 / 16 小节</span><span id="peak"><b>◆</b> 高潮</span></div>
+      </div>
+      <div class="stats">
+        <div><label>转速 <small>RPM</small></label><output id="rpm">0.0</output></div>
+        <div><label>节拍 <small>BEAT</small></label><output id="beat"></output></div>
+        <div><label>帧号 <small>FRAME</small></label><output id="frame"></output></div>
+      </div>
+      <div class="colors"><h2>盘面配色</h2><div id="swatches" role="group" aria-label="盘面配色"></div></div>
+      <div class="transport">
+        <button id="play" class="primary"><svg viewBox="0 0 24 24"><path class="start" d="M5 4Q5 1 8 3l13 8q2 1 0 2L8 21Q5 23 5 20Z"/><path class="stop" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg><span>播放</span></button>
+        <button id="step"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor" stroke-width="1"/><path d="M18.5 5v14" stroke-width="2.5"/></svg>单步</button>
+        <button id="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6"/><path d="m10.5 9 5 3-5 3z" fill="currentColor" stroke-width="1"/></svg>重播</button>
+        <button id="reset"><svg viewBox="0 0 24 24"><path d="M5 6v12M19 6v12L9 12z" stroke-width="2.2"/></svg>复位</button>
+      </div>
+    </div>
+    <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+  </section>
+  <footer><div class="keys"><kbd>Space</kbd> 播放 / 暂停 <kbd>→</kbd> 单步 <kbd>R</kbd> 复位</div><div class="spec"><span class="stripes"></span>16 BAND<span class="dot">·</span>60 FPS</div></footer>
+</main>
+<dialog id="guide"><div><button id="close" aria-label="关闭说明">×</button><h2>操作说明</h2>
+<p>选择封套旁的段落名换片。点「播放」让唱针落下，按空格暂停或继续。声音可以单独关闭。</p>
+<p>盘面从内到外对应低频到高频，每拍留下 16 道刻痕。弧越长，能量越高。显示窗中的菱形标出高潮，经过它时可以看见粒子向外散开。</p>
+<p>暂停后按 → 逐帧看。选「折线变拍」，在第 276 帧观察 4/4 转为 3/4。「重播」从头开始，「复位」或 R 让唱臂归位并清空刻痕。</p>
+<p>「导入」读取本地节拍 JSON，最大 256 KiB。换片会复位，换色保留进度。</p></div></dialog>
+<aside id="notice" role="alert" hidden><span></span><button aria-label="关闭提示">×</button></aside>
+<script type="module" src="app.js"></script>
+</body></html>

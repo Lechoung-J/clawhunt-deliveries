@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5 Pro
+
+VIEW 01_open 1152x720 png_result=0
+VIEW 02_cold 1152x720 png_result=0
+VIEW 03_change 1152x720 png_result=0
+VIEW 04_expired 1152x720 png_result=0
+VIEW 05_blocked 1152x720 png_result=0
+VIEW 06_fifo 1152x720 png_result=0
+VIEW 07_peak 1152x720 png_result=0
+VIEW 08_left 1152x720 png_result=0
+VIEW 09_statement 1152x720 png_result=0
+VIEW 10_win 1152x720 png_result=0
+VIEW 11_reset 1152x720 png_result=0
+VIEW 12_broke 1152x720 png_result=0
+VIEW 13_loss 1152x720 png_result=0
+CAPTURE PASS frames=13

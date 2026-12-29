@@ -1,0 +1,3230 @@
+{
+  "pass": true,
+  "total": 194,
+  "failed": 0,
+  "serverExit": 0,
+  "sessions": [
+    {
+      "viewport": "1280x720",
+      "version": "Chrome/159.0.8154.108",
+      "freshProfile": true,
+      "cache": false,
+      "audio": {
+        "oscillators": 165,
+        "contexts": 2
+      },
+      "exitCode": 0
+    },
+    {
+      "viewport": "1440x900",
+      "version": "Chrome/159.0.8154.108",
+      "freshProfile": true,
+      "cache": false,
+      "audio": {
+        "oscillators": 165,
+        "contexts": 2
+      },
+      "exitCode": 0
+    }
+  ],
+  "assertions": [
+    {
+      "viewport": "1280x720",
+      "step": 1,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 2,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "初态",
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        false,
+        0,
+        0,
+        "ready",
+        "A",
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        false,
+        0,
+        0,
+        "ready",
+        "A",
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 3,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "盘标红通道与黑胶的亮度差 ≥ 100",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 4,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "待机彩色痕迹采样数",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 5,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "越界、遮挡或不可点击区域",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 6,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 7,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "进入起臂",
+      "expected": [
+        1,
+        "play",
+        true
+      ],
+      "actual": [
+        1,
+        "play",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 8,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "运行中禁止单步",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 9,
+      "caseId": "T02",
+      "frame": 35,
+      "input": "继续至 F35",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_02-lift.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 10,
+      "caseId": "T02",
+      "frame": 35,
+      "input": "继续至 F35",
+      "metric": "落针前转速、角度、刻痕",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_02-lift.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 11,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 12,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "接触时刻",
+      "expected": [
+        36,
+        25,
+        0,
+        true,
+        16
+      ],
+      "actual": [
+        36,
+        25,
+        0,
+        true,
+        16
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 13,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "从独立针尖角沿 16 个半径采到有色短弧的频段数",
+      "expected": 16,
+      "actual": 16,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 14,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "首拍 16 弧长误差最大值（度）",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 1e-8,
+      "screenshot": "screenshots/1280x720_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 15,
+      "caseId": "T02",
+      "frame": 60,
+      "input": "F60 半程",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_04-mid.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 16,
+      "caseId": "T02",
+      "frame": 60,
+      "input": "F60 半程",
+      "metric": "半程 RPM",
+      "expected": 16.65,
+      "actual": 16.65,
+      "tolerance": 0.001,
+      "screenshot": "screenshots/1280x720_04-mid.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 17,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 18,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "稳态 RPM",
+      "expected": 33.3,
+      "actual": 33.3,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1280x720_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 19,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "累计角（度）",
+      "expected": 81.585,
+      "actual": 81.58499999999998,
+      "tolerance": 0.000001,
+      "screenshot": "screenshots/1280x720_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 20,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "截图拟合盘标角（度）",
+      "expected": 81.585,
+      "actual": 81.30000000000001,
+      "tolerance": 0.7,
+      "screenshot": "screenshots/1280x720_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 21,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 22,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "暂停冻结",
+      "expected": [
+        144,
+        "pause"
+      ],
+      "actual": [
+        144,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 23,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "一秒转角折合 RPM",
+      "expected": 33.3,
+      "actual": 33.30000000000006,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1280x720_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 24,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "截图转角折合 RPM",
+      "expected": 33.3,
+      "actual": 33.33333333333332,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1280x720_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 25,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "静置后整屏 PNG 的 SHA-256",
+      "expected": "699fd6a517e846512101ec7d7ca3fd75acfd54ae5748d2b3770f15ccd369b27c",
+      "actual": "699fd6a517e846512101ec7d7ca3fd75acfd54ae5748d2b3770f15ccd369b27c",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 26,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 27,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "单步后的帧号、状态",
+      "expected": [
+        145,
+        "pause"
+      ],
+      "actual": [
+        145,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 28,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "单步角度增量",
+      "expected": 3.33,
+      "actual": 3.329999999999984,
+      "tolerance": 0.0001,
+      "screenshot": "screenshots/1280x720_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 29,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 30,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "重播首帧快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 31,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "重播首帧 PNG",
+      "expected": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17",
+      "actual": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 32,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 33,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "复位快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 34,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "复位待机 PNG",
+      "expected": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e",
+      "actual": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 35,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "重复复位无变化",
+      "expected": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e",
+      "actual": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 36,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 37,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "再次播放首帧快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 38,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "复位再播首帧 PNG",
+      "expected": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17",
+      "actual": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 39,
+      "caseId": "T05",
+      "frame": 0,
+      "input": "运行中切换至 B",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_10b-switch.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 40,
+      "caseId": "T05",
+      "frame": 0,
+      "input": "运行中切换至 B",
+      "metric": "换片即时归位",
+      "expected": [
+        "B",
+        "ready",
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        "ready",
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_10b-switch.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 41,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 42,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "突变前",
+      "expected": [
+        275,
+        120,
+        4,
+        4,
+        0,
+        0,
+        []
+      ],
+      "actual": [
+        275,
+        120,
+        4,
+        4,
+        0,
+        0,
+        []
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 43,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "脉冲起始半径的彩色角采样",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 44,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 45,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "拍号突变同帧双触发",
+      "expected": [
+        276,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          0
+        ]
+      ],
+      "actual": [
+        276,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          0
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 46,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "F276 起始光环有色角度数",
+      "expected": 360,
+      "actual": 360,
+      "tolerance": 15,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 47,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "截留八拍、128 道弧",
+      "expected": [
+        8,
+        128
+      ],
+      "actual": [
+        8,
+        128
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 48,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "暂停重绘不重发",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 49,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "暂停重绘同屏",
+      "expected": "fcf7f5a55e388615272c48ef3543b2a2c1283fed708a18c40b2ccea57ec9cb74",
+      "actual": "fcf7f5a55e388615272c48ef3543b2a2c1283fed708a18c40b2ccea57ec9cb74",
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 50,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 51,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "突变后",
+      "expected": [
+        277,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          1
+        ]
+      ],
+      "actual": [
+        277,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          1
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 52,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "起始半径无重复光环",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 53,
+      "caseId": "T05",
+      "frame": 312,
+      "input": "恢复 35 帧至 F312，暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_14-fade.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 54,
+      "caseId": "T05",
+      "frame": 312,
+      "input": "恢复 35 帧至 F312，暂停",
+      "metric": "脉冲消退且未重发",
+      "expected": [
+        312,
+        1,
+        1,
+        []
+      ],
+      "actual": [
+        312,
+        1,
+        1,
+        []
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_14-fade.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 55,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 56,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "依次换色，进度不变",
+      "expected": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 57,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "蓝色盘标像素与静音",
+      "expected": [
+        true,
+        false
+      ],
+      "actual": [
+        true,
+        false
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 58,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入损坏 JSON",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-1.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 59,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入损坏 JSON",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "JSON 格式错误",
+        true
+      ],
+      "actual": [
+        "JSON 格式错误",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-1.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 60,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入超长文件",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-2.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 61,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入超长文件",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "超过 256 KiB",
+        true
+      ],
+      "actual": [
+        "超过 256 KiB",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-2.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 62,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入15 个频段",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-3.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 63,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入15 个频段",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "16 个频段",
+        true
+      ],
+      "actual": [
+        "16 个频段",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-3.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 64,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入能量越界",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-4.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 65,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入能量越界",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "能量须在",
+        true
+      ],
+      "actual": [
+        "能量须在",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-4.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 66,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入重复拍点",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-5.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 67,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入重复拍点",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "时间与前拍不连续",
+        true
+      ],
+      "actual": [
+        "时间与前拍不连续",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_16-invalid-5.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 68,
+      "caseId": "T07",
+      "frame": 0,
+      "input": "关闭提示，导入有效的自制本地表",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17-local.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 69,
+      "caseId": "T07",
+      "frame": 0,
+      "input": "关闭提示，导入有效的自制本地表",
+      "metric": "有效文件恢复",
+      "expected": [
+        "C",
+        "庭院练习",
+        0,
+        1956,
+        true
+      ],
+      "actual": [
+        "C",
+        "庭院练习",
+        0,
+        1956,
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17-local.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 70,
+      "caseId": "T07",
+      "frame": 55,
+      "input": "播放有效导入表至 F55",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17b-local-playing.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 71,
+      "caseId": "T07",
+      "frame": 55,
+      "input": "播放有效导入表至 F55",
+      "metric": "自选表可落针并留痕",
+      "expected": [
+        55,
+        16
+      ],
+      "actual": [
+        55,
+        16
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17b-local-playing.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 72,
+      "caseId": "T07",
+      "frame": 66,
+      "input": "播放中导入损坏 JSON，继续 11 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17c-running-error.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 73,
+      "caseId": "T07",
+      "frame": 66,
+      "input": "播放中导入损坏 JSON，继续 11 帧",
+      "metric": "保留当前表并继续播放",
+      "expected": [
+        "C",
+        "play",
+        66,
+        32
+      ],
+      "actual": [
+        "C",
+        "play",
+        66,
+        32
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_17c-running-error.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 74,
+      "caseId": "T08",
+      "frame": 0,
+      "input": "从导入表换回 B，高潮时复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_18-restore.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 75,
+      "caseId": "T08",
+      "frame": 0,
+      "input": "从导入表换回 B，高潮时复位",
+      "metric": "复位保留输入、颜色、静音，清空瞬态",
+      "expected": [
+        "B",
+        1,
+        false,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        1,
+        false,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_18-restore.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 76,
+      "caseId": "T08",
+      "frame": 852,
+      "input": "重播并走过末帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_19-end.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 77,
+      "caseId": "T08",
+      "frame": 852,
+      "input": "重播并走过末帧",
+      "metric": "停止不越界",
+      "expected": [
+        852,
+        "end",
+        0,
+        0,
+        128,
+        1,
+        1
+      ],
+      "actual": [
+        852,
+        "end",
+        0,
+        0,
+        128,
+        1,
+        1
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_19-end.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 78,
+      "caseId": "T08",
+      "frame": 1,
+      "input": "曲终重播，推进 1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_19b-restart.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 79,
+      "caseId": "T08",
+      "frame": 1,
+      "input": "曲终重播，推进 1 帧",
+      "metric": "曲终仍可重播",
+      "expected": [
+        "B",
+        1,
+        "play",
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        1,
+        "play",
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_19b-restart.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 80,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "打开说明，右箭头不操作唱盘",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20-guide.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 81,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "打开说明，右箭头不操作唱盘",
+      "metric": "说明开启不抢键",
+      "expected": [
+        "ready",
+        0,
+        true
+      ],
+      "actual": [
+        "ready",
+        0,
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20-guide.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 82,
+      "caseId": "T09",
+      "frame": 1,
+      "input": "关说明，右箭头单步",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20b-key-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 83,
+      "caseId": "T09",
+      "frame": 1,
+      "input": "关说明，右箭头单步",
+      "metric": "键盘单步",
+      "expected": [
+        1,
+        "pause"
+      ],
+      "actual": [
+        1,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20b-key-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 84,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "R 键复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20c-key-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 85,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "R 键复位",
+      "metric": "键盘复位",
+      "expected": [
+        0,
+        "ready"
+      ],
+      "actual": [
+        0,
+        "ready"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_20c-key-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 86,
+      "caseId": "T09",
+      "frame": 1236,
+      "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_21-sunset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 87,
+      "caseId": "T09",
+      "frame": 1236,
+      "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+      "metric": "键盘操作与常规高潮",
+      "expected": [
+        1236,
+        1,
+        1,
+        "pause"
+      ],
+      "actual": [
+        1236,
+        1,
+        1,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_21-sunset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 88,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "刷新并回到实时时钟入口",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_21b-reload.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 89,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "刷新并回到实时时钟入口",
+      "metric": "刷新恢复默认设置",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_21b-reload.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 90,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 91,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "实时时钟实际推进且可暂停",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 92,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "实时稳态 RPM",
+      "expected": 33.3,
+      "actual": 33.3,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 93,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "真实播放建立合成声部",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 94,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "真实暂停快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 95,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "外链与被拦截请求",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 96,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "控制台、未捕获异常、请求失败及警告",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "step": 97,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "数据表均有本地请求",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1280x720_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 1,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 2,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "初态",
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        false,
+        0,
+        0,
+        "ready",
+        "A",
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        false,
+        0,
+        0,
+        "ready",
+        "A",
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 3,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "盘标红通道与黑胶的亮度差 ≥ 100",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 4,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "待机彩色痕迹采样数",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 5,
+      "caseId": "T01",
+      "frame": 0,
+      "input": "全新配置打开默认段落",
+      "metric": "越界、遮挡或不可点击区域",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_00-ready.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 6,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 7,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "进入起臂",
+      "expected": [
+        1,
+        "play",
+        true
+      ],
+      "actual": [
+        1,
+        "play",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 8,
+      "caseId": "T02",
+      "frame": 1,
+      "input": "播放 +1 帧",
+      "metric": "运行中禁止单步",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_01-first.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 9,
+      "caseId": "T02",
+      "frame": 35,
+      "input": "继续至 F35",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_02-lift.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 10,
+      "caseId": "T02",
+      "frame": 35,
+      "input": "继续至 F35",
+      "metric": "落针前转速、角度、刻痕",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_02-lift.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 11,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 12,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "接触时刻",
+      "expected": [
+        36,
+        25,
+        0,
+        true,
+        16
+      ],
+      "actual": [
+        36,
+        25,
+        0,
+        true,
+        16
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 13,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "从独立针尖角沿 16 个半径采到有色短弧的频段数",
+      "expected": 16,
+      "actual": 16,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 14,
+      "caseId": "T02",
+      "frame": 36,
+      "input": "F36 落针",
+      "metric": "首拍 16 弧长误差最大值（度）",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 1e-8,
+      "screenshot": "screenshots/1440x900_03-contact.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 15,
+      "caseId": "T02",
+      "frame": 60,
+      "input": "F60 半程",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_04-mid.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 16,
+      "caseId": "T02",
+      "frame": 60,
+      "input": "F60 半程",
+      "metric": "半程 RPM",
+      "expected": 16.65,
+      "actual": 16.65,
+      "tolerance": 0.001,
+      "screenshot": "screenshots/1440x900_04-mid.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 17,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 18,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "稳态 RPM",
+      "expected": 33.3,
+      "actual": 33.3,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1440x900_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 19,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "累计角（度）",
+      "expected": 81.585,
+      "actual": 81.58499999999998,
+      "tolerance": 0.000001,
+      "screenshot": "screenshots/1440x900_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 20,
+      "caseId": "T02",
+      "frame": 84,
+      "input": "F84 进入稳态",
+      "metric": "截图拟合盘标角（度）",
+      "expected": 81.585,
+      "actual": 81.60000000000002,
+      "tolerance": 0.7,
+      "screenshot": "screenshots/1440x900_05-speed.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 21,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 22,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "暂停冻结",
+      "expected": [
+        144,
+        "pause"
+      ],
+      "actual": [
+        144,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 23,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "一秒转角折合 RPM",
+      "expected": 33.3,
+      "actual": 33.30000000000006,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1440x900_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 24,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "截图转角折合 RPM",
+      "expected": 33.3,
+      "actual": 33.35,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1440x900_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 25,
+      "caseId": "T03",
+      "frame": 144,
+      "input": "继续 60 帧，暂停，尝试再走 19 帧",
+      "metric": "静置后整屏 PNG 的 SHA-256",
+      "expected": "e4fd1f1e19f391579d291107e49cca80f25a457400d6c370ac090bfde297732e",
+      "actual": "e4fd1f1e19f391579d291107e49cca80f25a457400d6c370ac090bfde297732e",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_06-pause.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 26,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 27,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "单步后的帧号、状态",
+      "expected": [
+        145,
+        "pause"
+      ],
+      "actual": [
+        145,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 28,
+      "caseId": "T03",
+      "frame": 145,
+      "input": "点击单步一次",
+      "metric": "单步角度增量",
+      "expected": 3.33,
+      "actual": 3.329999999999984,
+      "tolerance": 0.0001,
+      "screenshot": "screenshots/1440x900_07-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 29,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 30,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "重播首帧快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 31,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "重播 +1 帧",
+      "metric": "重播首帧 PNG",
+      "expected": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb",
+      "actual": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_08-replay.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 32,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 33,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "复位快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 34,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "复位待机 PNG",
+      "expected": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f",
+      "actual": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 35,
+      "caseId": "T04",
+      "frame": 0,
+      "input": "有八拍刻痕时复位",
+      "metric": "重复复位无变化",
+      "expected": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f",
+      "actual": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_09-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 36,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 37,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "再次播放首帧快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 38,
+      "caseId": "T04",
+      "frame": 1,
+      "input": "复位后播放 +1 帧",
+      "metric": "复位再播首帧 PNG",
+      "expected": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb",
+      "actual": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_10-again.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 39,
+      "caseId": "T05",
+      "frame": 0,
+      "input": "运行中切换至 B",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_10b-switch.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 40,
+      "caseId": "T05",
+      "frame": 0,
+      "input": "运行中切换至 B",
+      "metric": "换片即时归位",
+      "expected": [
+        "B",
+        "ready",
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        "ready",
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_10b-switch.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 41,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 42,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "突变前",
+      "expected": [
+        275,
+        120,
+        4,
+        4,
+        0,
+        0,
+        []
+      ],
+      "actual": [
+        275,
+        120,
+        4,
+        4,
+        0,
+        0,
+        []
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 43,
+      "caseId": "T05",
+      "frame": 275,
+      "input": "运行中选 B，播放到 F275 并暂停",
+      "metric": "脉冲起始半径的彩色角采样",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_11-before.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 44,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 45,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "拍号突变同帧双触发",
+      "expected": [
+        276,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          0
+        ]
+      ],
+      "actual": [
+        276,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          0
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 46,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "F276 起始光环有色角度数",
+      "expected": 360,
+      "actual": 360,
+      "tolerance": 15,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 47,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "截留八拍、128 道弧",
+      "expected": [
+        8,
+        128
+      ],
+      "actual": [
+        8,
+        128
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 48,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "暂停重绘不重发",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 49,
+      "caseId": "T05",
+      "frame": 276,
+      "input": "单步至 F276",
+      "metric": "暂停重绘同屏",
+      "expected": "9ffc5e6942c1c5fdd1f4ae20f06eda4258046a4356d3298660f95b9bce79034e",
+      "actual": "9ffc5e6942c1c5fdd1f4ae20f06eda4258046a4356d3298660f95b9bce79034e",
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_12-peak.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 50,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 51,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "突变后",
+      "expected": [
+        277,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          1
+        ]
+      ],
+      "actual": [
+        277,
+        150,
+        3,
+        1,
+        1,
+        1,
+        [
+          1
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 52,
+      "caseId": "T05",
+      "frame": 277,
+      "input": "单步至 F277",
+      "metric": "起始半径无重复光环",
+      "expected": 0,
+      "actual": 0,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_13-after.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 53,
+      "caseId": "T05",
+      "frame": 312,
+      "input": "恢复 35 帧至 F312，暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_14-fade.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 54,
+      "caseId": "T05",
+      "frame": 312,
+      "input": "恢复 35 帧至 F312，暂停",
+      "metric": "脉冲消退且未重发",
+      "expected": [
+        312,
+        1,
+        1,
+        []
+      ],
+      "actual": [
+        312,
+        1,
+        1,
+        []
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_14-fade.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 55,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 56,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "依次换色，进度不变",
+      "expected": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 57,
+      "caseId": "T06",
+      "frame": 312,
+      "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+      "metric": "蓝色盘标像素与静音",
+      "expected": [
+        true,
+        false
+      ],
+      "actual": [
+        true,
+        false
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_15-blue.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 58,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入损坏 JSON",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-1.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 59,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入损坏 JSON",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "JSON 格式错误",
+        true
+      ],
+      "actual": [
+        "JSON 格式错误",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-1.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 60,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入超长文件",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-2.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 61,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入超长文件",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "超过 256 KiB",
+        true
+      ],
+      "actual": [
+        "超过 256 KiB",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-2.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 62,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入15 个频段",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-3.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 63,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入15 个频段",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "16 个频段",
+        true
+      ],
+      "actual": [
+        "16 个频段",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-3.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 64,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入能量越界",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-4.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 65,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入能量越界",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "能量须在",
+        true
+      ],
+      "actual": [
+        "能量须在",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-4.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 66,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入重复拍点",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-5.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 67,
+      "caseId": "T07",
+      "frame": 312,
+      "input": "暂停时导入重复拍点",
+      "metric": "可见原因包含指定文字且快照未变",
+      "expected": [
+        "时间与前拍不连续",
+        true
+      ],
+      "actual": [
+        "时间与前拍不连续",
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_16-invalid-5.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 68,
+      "caseId": "T07",
+      "frame": 0,
+      "input": "关闭提示，导入有效的自制本地表",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17-local.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 69,
+      "caseId": "T07",
+      "frame": 0,
+      "input": "关闭提示，导入有效的自制本地表",
+      "metric": "有效文件恢复",
+      "expected": [
+        "C",
+        "庭院练习",
+        0,
+        1956,
+        true
+      ],
+      "actual": [
+        "C",
+        "庭院练习",
+        0,
+        1956,
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17-local.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 70,
+      "caseId": "T07",
+      "frame": 55,
+      "input": "播放有效导入表至 F55",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17b-local-playing.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 71,
+      "caseId": "T07",
+      "frame": 55,
+      "input": "播放有效导入表至 F55",
+      "metric": "自选表可落针并留痕",
+      "expected": [
+        55,
+        16
+      ],
+      "actual": [
+        55,
+        16
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17b-local-playing.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 72,
+      "caseId": "T07",
+      "frame": 66,
+      "input": "播放中导入损坏 JSON，继续 11 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17c-running-error.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 73,
+      "caseId": "T07",
+      "frame": 66,
+      "input": "播放中导入损坏 JSON，继续 11 帧",
+      "metric": "保留当前表并继续播放",
+      "expected": [
+        "C",
+        "play",
+        66,
+        32
+      ],
+      "actual": [
+        "C",
+        "play",
+        66,
+        32
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_17c-running-error.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 74,
+      "caseId": "T08",
+      "frame": 0,
+      "input": "从导入表换回 B，高潮时复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_18-restore.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 75,
+      "caseId": "T08",
+      "frame": 0,
+      "input": "从导入表换回 B，高潮时复位",
+      "metric": "复位保留输入、颜色、静音，清空瞬态",
+      "expected": [
+        "B",
+        1,
+        false,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        1,
+        false,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_18-restore.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 76,
+      "caseId": "T08",
+      "frame": 852,
+      "input": "重播并走过末帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_19-end.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 77,
+      "caseId": "T08",
+      "frame": 852,
+      "input": "重播并走过末帧",
+      "metric": "停止不越界",
+      "expected": [
+        852,
+        "end",
+        0,
+        0,
+        128,
+        1,
+        1
+      ],
+      "actual": [
+        852,
+        "end",
+        0,
+        0,
+        128,
+        1,
+        1
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_19-end.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 78,
+      "caseId": "T08",
+      "frame": 1,
+      "input": "曲终重播，推进 1 帧",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_19b-restart.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 79,
+      "caseId": "T08",
+      "frame": 1,
+      "input": "曲终重播，推进 1 帧",
+      "metric": "曲终仍可重播",
+      "expected": [
+        "B",
+        1,
+        "play",
+        0,
+        0
+      ],
+      "actual": [
+        "B",
+        1,
+        "play",
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_19b-restart.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 80,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "打开说明，右箭头不操作唱盘",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20-guide.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 81,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "打开说明，右箭头不操作唱盘",
+      "metric": "说明开启不抢键",
+      "expected": [
+        "ready",
+        0,
+        true
+      ],
+      "actual": [
+        "ready",
+        0,
+        true
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20-guide.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 82,
+      "caseId": "T09",
+      "frame": 1,
+      "input": "关说明，右箭头单步",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20b-key-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 83,
+      "caseId": "T09",
+      "frame": 1,
+      "input": "关说明，右箭头单步",
+      "metric": "键盘单步",
+      "expected": [
+        1,
+        "pause"
+      ],
+      "actual": [
+        1,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20b-key-step.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 84,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "R 键复位",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20c-key-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 85,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "R 键复位",
+      "metric": "键盘复位",
+      "expected": [
+        0,
+        "ready"
+      ],
+      "actual": [
+        0,
+        "ready"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_20c-key-reset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 86,
+      "caseId": "T09",
+      "frame": 1236,
+      "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_21-sunset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 87,
+      "caseId": "T09",
+      "frame": 1236,
+      "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+      "metric": "键盘操作与常规高潮",
+      "expected": [
+        1236,
+        1,
+        1,
+        "pause"
+      ],
+      "actual": [
+        1236,
+        1,
+        1,
+        "pause"
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_21-sunset.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 88,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "刷新并回到实时时钟入口",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_21b-reload.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 89,
+      "caseId": "T09",
+      "frame": 0,
+      "input": "刷新并回到实时时钟入口",
+      "metric": "刷新恢复默认设置",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_21b-reload.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 90,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "页面各项与帧快照不同的字段",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 91,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "实时时钟实际推进且可暂停",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 92,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "实时稳态 RPM",
+      "expected": 33.3,
+      "actual": 33.3,
+      "tolerance": 0.333,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 93,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "真实播放建立合成声部",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 94,
+      "caseId": "T09",
+      "frame": 91,
+      "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+      "metric": "真实暂停快照一致",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 95,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "外链与被拦截请求",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 96,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "控制台、未捕获异常、请求失败及警告",
+      "expected": [],
+      "actual": [],
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "step": 97,
+      "caseId": "T10",
+      "frame": 91,
+      "input": "逐项复核当前视口的请求、例外和日志",
+      "metric": "数据表均有本地请求",
+      "expected": true,
+      "actual": true,
+      "tolerance": 0,
+      "screenshot": "screenshots/1440x900_22-live.png",
+      "pass": true
+    }
+  ]
+}

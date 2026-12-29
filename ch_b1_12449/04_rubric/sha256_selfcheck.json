@@ -1,0 +1,234 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "所有源码、测试、工具、输入、委托、评分和说明文件。派生 dist、浏览器证据、双份截图、本自查表和引用自查值的差异表由根清单另行覆盖。",
+  "moduleCount": 42,
+  "uniqueHashes": 42,
+  "comparisons": [
+    {
+      "project": "one-more-layer",
+      "method": "本地工作树中 src、games、variants、test、scripts 下受版本控制文件的字节摘要",
+      "referenceFiles": 39,
+      "referenceSetDigest": "af5c96c70ebb8d3284e7e8f900be520b7ff9402a1b72f85b57de0b51e9b5356f",
+      "identical": []
+    },
+    {
+      "project": "ch_b1_12823",
+      "method": "对照交付包的公开文件清单字段，仅使用摘要，与 README 描述的产品机制对照",
+      "referenceFiles": 106,
+      "referenceSetDigest": "6ed096aee7f821717e78726f759a45d019734594910fa7348809604a586f8e95",
+      "identical": []
+    }
+  ],
+  "modules": [
+    {
+      "path": "01_request/00_commission.md",
+      "bytes": 1230,
+      "sha256": "764f5352d7dc44b6008f6fe2305d4f3f39e8b09e6a3a4a017d0863120da5f9dc"
+    },
+    {
+      "path": "01_request/01_round1.md",
+      "bytes": 2176,
+      "sha256": "dfc23f20d5a44eaed3a38a93a9ad4621966e82503ac40c3a31c7ddb564a39b9f"
+    },
+    {
+      "path": "01_request/02_round2.md",
+      "bytes": 2471,
+      "sha256": "da925de2fc9cae89b9f203cd4b662141c111d8a3f387da1112b4e1bb48b78ffc"
+    },
+    {
+      "path": "02_inputs/README.md",
+      "bytes": 3588,
+      "sha256": "ebad684fb6732ad77bdaf5246b7ce468cd1ac854407d757325ff5aa9c17b12a1"
+    },
+    {
+      "path": "02_inputs/SOURCES.md",
+      "bytes": 483,
+      "sha256": "51c327536e41042c4845172023325fae0df889d901146973baa5f13099834b4f"
+    },
+    {
+      "path": "02_inputs/compose.mjs",
+      "bytes": 1284,
+      "sha256": "c1150d4fa982ade5030548780c7a34d0bc96ab271d980e4fbf5ce9a256a48a14"
+    },
+    {
+      "path": "02_inputs/crossing.json",
+      "bytes": 5082,
+      "sha256": "10a17103261d4f22b11d27b418bcdad8a0628352f7b6927bb96dcfbeccf9955e"
+    },
+    {
+      "path": "02_inputs/palettes.json",
+      "bytes": 346,
+      "sha256": "f77fef3dfd7b3ab105115af52a6aa69f8c0b5b912f5695fc59b6b488ac5b2dd7"
+    },
+    {
+      "path": "02_inputs/schematic.svg",
+      "bytes": 25693,
+      "sha256": "dcdc8af977a484d1ebeb26c653f49544217111be791aed63efd9e78171b44d3b"
+    },
+    {
+      "path": "02_inputs/sunset.json",
+      "bytes": 10167,
+      "sha256": "da1feb9e53145426e044510831cc9117a62e96c5ae41b19ce507545990ef4b17"
+    },
+    {
+      "path": "03_reference_solution/README.md",
+      "bytes": 4804,
+      "sha256": "17668d709e7cc0523d9159ecc06f8f2ae900f47b893948746ea71abc2c325030"
+    },
+    {
+      "path": "03_reference_solution/package-lock.json",
+      "bytes": 244,
+      "sha256": "94bbc39c47aa45cfa24f390c5f3ff3c3b25cb40bb9b9633fe1b5e898b9fa2fc3"
+    },
+    {
+      "path": "03_reference_solution/package.json",
+      "bytes": 353,
+      "sha256": "1fc44ba4a7ca738bfba6a0e69549a623a5bf05d9c6099797f6a4d2d665066872"
+    },
+    {
+      "path": "03_reference_solution/scripts/build.mjs",
+      "bytes": 1463,
+      "sha256": "2900d4a39148df9afbedbc49b06445ac852334648f73350bf929f498c3a56dbd"
+    },
+    {
+      "path": "03_reference_solution/scripts/check-pack.mjs",
+      "bytes": 3736,
+      "sha256": "fdb63f6bb88c0563a8f4a529a1cb8fc33f2c46b74f3266e6d86b673117556ab3"
+    },
+    {
+      "path": "03_reference_solution/scripts/chrome.mjs",
+      "bytes": 6068,
+      "sha256": "351d017d60671bb42f89674119b482141e3afcbb71a5cd70f9a1ad72490dc9ad"
+    },
+    {
+      "path": "03_reference_solution/scripts/pixels.mjs",
+      "bytes": 2183,
+      "sha256": "b7fd117301404ed7335031eaac83f955c574a3d76d955c6f34521769c6051837"
+    },
+    {
+      "path": "03_reference_solution/scripts/reproduce.mjs",
+      "bytes": 3241,
+      "sha256": "6a6f83c9961a70db9e29a408ec04f9fa860e6cb9f6f636e2cc5f9a4978925979"
+    },
+    {
+      "path": "03_reference_solution/scripts/serve.mjs",
+      "bytes": 1237,
+      "sha256": "3f8d8ae3e6a4f86112040eced8f11f6ad874c5b4039744211897df0aa151c14d"
+    },
+    {
+      "path": "03_reference_solution/scripts/verify.mjs",
+      "bytes": 17486,
+      "sha256": "fab304832d97d36ca9ff2ac1fbd0c83ae5a0f5b9ae0abf7ecaacb48485161776"
+    },
+    {
+      "path": "03_reference_solution/src/app.js",
+      "bytes": 3821,
+      "sha256": "cad1678d417a9aecc5683da995fba2dd6fd37e7ef1228a581438b46c55e7731f"
+    },
+    {
+      "path": "03_reference_solution/src/arm.js",
+      "bytes": 3666,
+      "sha256": "3478fccbe8fbb946d5722ff872293a2f4ae6ce9bff89aac4bfc0f4967778cf58"
+    },
+    {
+      "path": "03_reference_solution/src/audio.js",
+      "bytes": 1400,
+      "sha256": "51c32b769848c3cf69b62ecc049e016183c868aa2b293d2bcacf07d3ece1dfa5"
+    },
+    {
+      "path": "03_reference_solution/src/grain.svg",
+      "bytes": 286,
+      "sha256": "6933fecf40fb694d722a8d4570ea2c6f4f401b96704a9e79bb17a766bf68629a"
+    },
+    {
+      "path": "03_reference_solution/src/index.html",
+      "bytes": 4919,
+      "sha256": "2f95c5eae400f4758170df97b23b9119d3fa258c29aed2fbe63d1a15407eba3d"
+    },
+    {
+      "path": "03_reference_solution/src/mark.svg",
+      "bytes": 371,
+      "sha256": "7816ae39723f2882f82cf0f9522f239f79afbfe66cc0c3f80098cb2298d43e3d"
+    },
+    {
+      "path": "03_reference_solution/src/model.js",
+      "bytes": 3866,
+      "sha256": "e2e96f8cb02fd7615b095f02add167c57010b45fbd06598c6b9d86aa5c91737d"
+    },
+    {
+      "path": "03_reference_solution/src/render.js",
+      "bytes": 8292,
+      "sha256": "a289cac194ce5cf388108c8b31772517d886edfc014593f7ebfc006d69261007"
+    },
+    {
+      "path": "03_reference_solution/src/style.css",
+      "bytes": 11421,
+      "sha256": "7b1d534a02419bf949adeea2243edf5d673eac4ee6b936e43454912ee9842bed"
+    },
+    {
+      "path": "03_reference_solution/test/transport.test.mjs",
+      "bytes": 4240,
+      "sha256": "73549bb82c1830dd53133eea9030cd60d2a112a13fbdd6051c861f32a23f3444"
+    },
+    {
+      "path": "04_rubric/README.md",
+      "bytes": 3824,
+      "sha256": "393b76b3a0cd2074b42d55f2bcc11358d3148965073dbe4270aed559652976aa"
+    },
+    {
+      "path": "04_rubric/compare.html",
+      "bytes": 4140,
+      "sha256": "39dd5a9e15ea3e0d307290521ce368186dfdeb3d8ea89346dbfcc286fe023a5b"
+    },
+    {
+      "path": "04_rubric/requirement_trace.json",
+      "bytes": 7017,
+      "sha256": "403d96d83d8f0de00b230fca176247eefc46acb456778831a6ec04d2b50a1d2c"
+    },
+    {
+      "path": "04_rubric/requirement_trace.md",
+      "bytes": 2641,
+      "sha256": "63677f9ebad414107d13c50db3362e8afabdc0ab551f9e75909c099dfc51a230"
+    },
+    {
+      "path": "04_rubric/rubric.json",
+      "bytes": 8950,
+      "sha256": "413889e11f458978e27cc1633660572f14211d7683b4877163ff01e48018d327"
+    },
+    {
+      "path": "04_rubric/rubric.md",
+      "bytes": 4582,
+      "sha256": "423598b7e938064f74190cb456f92725b9cdec94b82eb973f72a94fde5eb2d03"
+    },
+    {
+      "path": "04_rubric/screenshot_index.md",
+      "bytes": 4303,
+      "sha256": "4fcb5ac369bdcdc5778668d719b3612806e430aff1e93f4cccfdc47b5c9e220f"
+    },
+    {
+      "path": "04_rubric/sources_and_licenses_check.md",
+      "bytes": 1424,
+      "sha256": "632decedf6ee7a5faf06ab0f91d1ff2610d03d6d1f4671b896c9bf62464b33a5"
+    },
+    {
+      "path": "04_rubric/test_cases.json",
+      "bytes": 5671,
+      "sha256": "fad2d028d3127ab52bcaee8fb820cf5adb1c97242a653a2fb93ac2e60c9501e7"
+    },
+    {
+      "path": "04_rubric/test_cases.md",
+      "bytes": 4169,
+      "sha256": "4af135df0020d829f5d7a4bc4beb14cb7aa2817ab5f117a8f330e16c99b00374"
+    },
+    {
+      "path": "SOURCES_AND_LICENSES.md",
+      "bytes": 3218,
+      "sha256": "eec19c9c9e9fdfc08f07bda2a76ad537417091e0a8a3ed01929cf57ec1abd854"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3727,
+      "sha256": "6c83534efb1bb9d0f4e907009ea287c7711c240279c0e49019dfcec1cdde70d0"
+    }
+  ]
+}

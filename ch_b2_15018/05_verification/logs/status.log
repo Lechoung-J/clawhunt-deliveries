@@ -1,0 +1,16 @@
+godot=4.7.2.stable.official.ed1daf0bf
+mode=--capture
+starter_isolation reference_present=no
+starter_import exit=0
+starter_boot exit=0
+starter_nodes exit=0
+STARTER PASS
+reference_import exit=0
+reference_boot exit=0
+run_all exit=0
+SUITE PASS checks=200 failures=0 exit=0
+window_boot exit=0
+window_capture exit=0
+CAPTURE PASS frames=13
+PNG frames=13 size=1152x720 distinct=12 open_equals_triple_reset=True
+OFFLINE VERIFY PASS

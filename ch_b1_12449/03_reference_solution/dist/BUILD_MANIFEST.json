@@ -1,0 +1,67 @@
+[
+  {
+    "path": "app.js",
+    "bytes": 3821,
+    "sha256": "cad1678d417a9aecc5683da995fba2dd6fd37e7ef1228a581438b46c55e7731f"
+  },
+  {
+    "path": "arm.js",
+    "bytes": 3666,
+    "sha256": "3478fccbe8fbb946d5722ff872293a2f4ae6ce9bff89aac4bfc0f4967778cf58"
+  },
+  {
+    "path": "audio.js",
+    "bytes": 1400,
+    "sha256": "51c32b769848c3cf69b62ecc049e016183c868aa2b293d2bcacf07d3ece1dfa5"
+  },
+  {
+    "path": "data/crossing.json",
+    "bytes": 5082,
+    "sha256": "10a17103261d4f22b11d27b418bcdad8a0628352f7b6927bb96dcfbeccf9955e"
+  },
+  {
+    "path": "data/palettes.json",
+    "bytes": 346,
+    "sha256": "f77fef3dfd7b3ab105115af52a6aa69f8c0b5b912f5695fc59b6b488ac5b2dd7"
+  },
+  {
+    "path": "data/sunset.json",
+    "bytes": 10167,
+    "sha256": "da1feb9e53145426e044510831cc9117a62e96c5ae41b19ce507545990ef4b17"
+  },
+  {
+    "path": "grain.svg",
+    "bytes": 286,
+    "sha256": "6933fecf40fb694d722a8d4570ea2c6f4f401b96704a9e79bb17a766bf68629a"
+  },
+  {
+    "path": "index.html",
+    "bytes": 4919,
+    "sha256": "2f95c5eae400f4758170df97b23b9119d3fa258c29aed2fbe63d1a15407eba3d"
+  },
+  {
+    "path": "mark.svg",
+    "bytes": 371,
+    "sha256": "7816ae39723f2882f82cf0f9522f239f79afbfe66cc0c3f80098cb2298d43e3d"
+  },
+  {
+    "path": "model.js",
+    "bytes": 3866,
+    "sha256": "e2e96f8cb02fd7615b095f02add167c57010b45fbd06598c6b9d86aa5c91737d"
+  },
+  {
+    "path": "render.js",
+    "bytes": 8292,
+    "sha256": "a289cac194ce5cf388108c8b31772517d886edfc014593f7ebfc006d69261007"
+  },
+  {
+    "path": "serve.mjs",
+    "bytes": 1237,
+    "sha256": "3f8d8ae3e6a4f86112040eced8f11f6ad874c5b4039744211897df0aa151c14d"
+  },
+  {
+    "path": "style.css",
+    "bytes": 11421,
+    "sha256": "7b1d534a02419bf949adeea2243edf5d673eac4ee6b936e43454912ee9842bed"
+  }
+]

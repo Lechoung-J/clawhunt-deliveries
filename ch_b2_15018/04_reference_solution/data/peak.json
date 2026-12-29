@@ -1,0 +1,4 @@
+{
+  "day":3,"step":12,"patience":4,"counts":[3,2,3],"queue_limit":8,
+  "idle_expiry":16,"idle_departures":8,"penalty_before_clamp":40
+}

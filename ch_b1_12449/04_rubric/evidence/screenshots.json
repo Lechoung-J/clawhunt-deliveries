@@ -1,0 +1,682 @@
+[
+  {
+    "viewport": "1280x720",
+    "caseId": "T01",
+    "frame": 0,
+    "input": "全新配置打开默认段落",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1280x720_00-ready.png",
+    "sha256": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T02",
+    "frame": 1,
+    "input": "播放 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_01-first.png",
+    "sha256": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T02",
+    "frame": 35,
+    "input": "继续至 F35",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_02-lift.png",
+    "sha256": "9a19d540408c66bad70407a9e290b3cdb894d2a74ba6ce5fe5def17024165ee5"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T02",
+    "frame": 36,
+    "input": "F36 落针",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_03-contact.png",
+    "sha256": "c79c67405505e43c198aa7e4added183a2dd6a5272803fb0d9c14c4bd969a665"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T02",
+    "frame": 60,
+    "input": "F60 半程",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_04-mid.png",
+    "sha256": "282fcc21aedcb64ab9a3f13b9ed0daa30f2a9a6b0485c678eb7b60c06f3cee4e"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T02",
+    "frame": 84,
+    "input": "F84 进入稳态",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_05-speed.png",
+    "sha256": "33dfe637dc6e3101a8632a17634d1d0e2fb353b663b35f9c426ceab7766a99ef"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T03",
+    "frame": 144,
+    "input": "继续 60 帧，暂停，尝试再走 19 帧",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1280x720_06-pause.png",
+    "sha256": "699fd6a517e846512101ec7d7ca3fd75acfd54ae5748d2b3770f15ccd369b27c"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T03",
+    "frame": 145,
+    "input": "点击单步一次",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1280x720_07-step.png",
+    "sha256": "38197cef3980ee33fb49a2e50bd3a1faa7e75b4ff1422f53c986e92430941cb5"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T04",
+    "frame": 1,
+    "input": "重播 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_08-replay.png",
+    "sha256": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T04",
+    "frame": 0,
+    "input": "有八拍刻痕时复位",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1280x720_09-reset.png",
+    "sha256": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T04",
+    "frame": 1,
+    "input": "复位后播放 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1280x720_10-again.png",
+    "sha256": "9aa0a5243dfbbb8eae892ca79ca9f6f7fa452dc308a689fd6ea204f66c948f17"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T05",
+    "frame": 0,
+    "input": "运行中切换至 B",
+    "mode": "ready",
+    "side": "B",
+    "path": "screenshots/1280x720_10b-switch.png",
+    "sha256": "9dff9fe981c634e609e9225f96b52def2a8f85a405fed62fbe5a0a7519acaa2d"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T05",
+    "frame": 275,
+    "input": "运行中选 B，播放到 F275 并暂停",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_11-before.png",
+    "sha256": "f7084922482cbc96bf44c697f33e4d4233ce8108ea478687100a3667331e47e5"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T05",
+    "frame": 276,
+    "input": "单步至 F276",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_12-peak.png",
+    "sha256": "fcf7f5a55e388615272c48ef3543b2a2c1283fed708a18c40b2ccea57ec9cb74"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T05",
+    "frame": 277,
+    "input": "单步至 F277",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_13-after.png",
+    "sha256": "3a2290e62ea99e0c82ddc4f6189069f6e8fa8e2995ee11747752426d4dc4a433"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T05",
+    "frame": 312,
+    "input": "恢复 35 帧至 F312，暂停",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_14-fade.png",
+    "sha256": "a31b0574430a2420b7904e797a6b10afc9d565c531a5570ca266896182e7bf7f"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T06",
+    "frame": 312,
+    "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_15-blue.png",
+    "sha256": "13dca848cdf94e2d721eede92d91e9bfe1a101606600299f41328590c5b79973"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入损坏 JSON",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_16-invalid-1.png",
+    "sha256": "c0957dcfdd52888ccf66a9443a3dc522a9c091d3e0ea24cf3c476f9b8bb95098"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入超长文件",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_16-invalid-2.png",
+    "sha256": "e9c2181cc151343bf51a6453b92022c0cf2409edb7366b08ad24f50841aac201"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入15 个频段",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_16-invalid-3.png",
+    "sha256": "3a9530c921e8ec231705646c271951ee81a7ba610dcc807bf0e26b0dbea377ae"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入能量越界",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_16-invalid-4.png",
+    "sha256": "88d291532b938ab12c7d45a889c0370029f887567c0b9965e835d9598948ec13"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入重复拍点",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1280x720_16-invalid-5.png",
+    "sha256": "5df735c6ee1bc13b69a378be65197ac77325a0de6a55e3b78c1cfc09cec99e94"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 0,
+    "input": "关闭提示，导入有效的自制本地表",
+    "mode": "ready",
+    "side": "C",
+    "path": "screenshots/1280x720_17-local.png",
+    "sha256": "64b1fbd6430f95a83a2babd6fd8b14f010c3036caaa6e90c350f20a41f4b1551"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 55,
+    "input": "播放有效导入表至 F55",
+    "mode": "play",
+    "side": "C",
+    "path": "screenshots/1280x720_17b-local-playing.png",
+    "sha256": "f5ad66531b8c4f8aa4d4f21ae55ace01a32db1aa3f0d43438fd18d2ef4f71484"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T07",
+    "frame": 66,
+    "input": "播放中导入损坏 JSON，继续 11 帧",
+    "mode": "play",
+    "side": "C",
+    "path": "screenshots/1280x720_17c-running-error.png",
+    "sha256": "052b8f9cbd4103af85e8ba73ae0e236aa44a76996cd3167688a4428438ec5b8c"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T08",
+    "frame": 0,
+    "input": "从导入表换回 B，高潮时复位",
+    "mode": "ready",
+    "side": "B",
+    "path": "screenshots/1280x720_18-restore.png",
+    "sha256": "08b4c22ce5af606bfbf365d38f5da52b5baf041014653c1eefa4079ad748ae08"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T08",
+    "frame": 852,
+    "input": "重播并走过末帧",
+    "mode": "end",
+    "side": "B",
+    "path": "screenshots/1280x720_19-end.png",
+    "sha256": "a91bc8621e8a99336a336953ea7fb95c777bb079b28ac3d603cccaae7d362747"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T08",
+    "frame": 1,
+    "input": "曲终重播，推进 1 帧",
+    "mode": "play",
+    "side": "B",
+    "path": "screenshots/1280x720_19b-restart.png",
+    "sha256": "81b681b023b5e2a2c7c8f7bdc2a3ba76d0b1ec42f6316919c4274ac0e14a3ea6"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "打开说明，右箭头不操作唱盘",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1280x720_20-guide.png",
+    "sha256": "ba3ac1b605f78ea408f7a4f12a0d3c7da8711cc321766d6890fb45387b2db4a1"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 1,
+    "input": "关说明，右箭头单步",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1280x720_20b-key-step.png",
+    "sha256": "665e6cfb93539d3a5388a00e9bb49ed445bd6b9ba1abdfbeb711d14aaaf4b7c4"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "R 键复位",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1280x720_20c-key-reset.png",
+    "sha256": "0f4f1aa6758c187eb9d8b334b0a9df2994937c4b756640c351362be233306ad6"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 1236,
+    "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1280x720_21-sunset.png",
+    "sha256": "0a6d6a69c248831c45ff33eb81c54759380311740def6bf4af8e738dcc9df262"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "刷新并回到实时时钟入口",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1280x720_21b-reload.png",
+    "sha256": "b4faf9bfed3edb167a7e401af744eb7a6c167553ae6d0c945e7dd849bcdb2b1e"
+  },
+  {
+    "viewport": "1280x720",
+    "caseId": "T09",
+    "frame": 91,
+    "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1280x720_22-live.png",
+    "sha256": "1afd77af621267ebab88c05a510d0d558c2cbe41dceee6e41f472bb6e8aef6dc"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T01",
+    "frame": 0,
+    "input": "全新配置打开默认段落",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1440x900_00-ready.png",
+    "sha256": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T02",
+    "frame": 1,
+    "input": "播放 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_01-first.png",
+    "sha256": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T02",
+    "frame": 35,
+    "input": "继续至 F35",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_02-lift.png",
+    "sha256": "3a542ead373a03ecdadd4741ea691a091750fde376024cf2c48e37797defbfb8"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T02",
+    "frame": 36,
+    "input": "F36 落针",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_03-contact.png",
+    "sha256": "2e265e382e8ca064d2e16d26e3721fccfd575a4a5eb43c5c0e13a3961821eb1c"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T02",
+    "frame": 60,
+    "input": "F60 半程",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_04-mid.png",
+    "sha256": "d93c0a940d6a608cd2948131b27cb51eb35fdbc9f122dce38fe0ce6af3c5e7c7"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T02",
+    "frame": 84,
+    "input": "F84 进入稳态",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_05-speed.png",
+    "sha256": "56709fe7384f587606992655f85a1723e378b3ee6a450d77c89565509fb8693a"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T03",
+    "frame": 144,
+    "input": "继续 60 帧，暂停，尝试再走 19 帧",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1440x900_06-pause.png",
+    "sha256": "e4fd1f1e19f391579d291107e49cca80f25a457400d6c370ac090bfde297732e"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T03",
+    "frame": 145,
+    "input": "点击单步一次",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1440x900_07-step.png",
+    "sha256": "44c9a6b9bbf0c731dd4a8850798d31e5cd7a7b838449f7b940a8caa218b8e463"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T04",
+    "frame": 1,
+    "input": "重播 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_08-replay.png",
+    "sha256": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T04",
+    "frame": 0,
+    "input": "有八拍刻痕时复位",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1440x900_09-reset.png",
+    "sha256": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T04",
+    "frame": 1,
+    "input": "复位后播放 +1 帧",
+    "mode": "play",
+    "side": "A",
+    "path": "screenshots/1440x900_10-again.png",
+    "sha256": "f442a963ae846db37e581d92b5cf9a685bee6070bb1bd58b15f8d32fc2f566fb"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T05",
+    "frame": 0,
+    "input": "运行中切换至 B",
+    "mode": "ready",
+    "side": "B",
+    "path": "screenshots/1440x900_10b-switch.png",
+    "sha256": "c28d5330cca08c7620e0b3aea9ac4f34b9486aff1bcf39f0e0ad28254321e5aa"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T05",
+    "frame": 275,
+    "input": "运行中选 B，播放到 F275 并暂停",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_11-before.png",
+    "sha256": "3f137bcc0a36f3043c42bbbd00c414010a1eb976076be15bfb293e7df6997031"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T05",
+    "frame": 276,
+    "input": "单步至 F276",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_12-peak.png",
+    "sha256": "9ffc5e6942c1c5fdd1f4ae20f06eda4258046a4356d3298660f95b9bce79034e"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T05",
+    "frame": 277,
+    "input": "单步至 F277",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_13-after.png",
+    "sha256": "164bce024f1a381ed089b87f63a580bb6e91adec88832bb9eb924560f865b73f"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T05",
+    "frame": 312,
+    "input": "恢复 35 帧至 F312，暂停",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_14-fade.png",
+    "sha256": "56cf3a91fdfbe39aa5f633e01d1e94729db9aa8a395453a1e13d99ada82d0d2d"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T06",
+    "frame": 312,
+    "input": "蓝绿紫配色逐项切换，重复选蓝，关闭声音",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_15-blue.png",
+    "sha256": "4a45a153de84602bbfbe60e8e11c565c3e4ca94495dfcd88967ca04b0e5ece4e"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入损坏 JSON",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_16-invalid-1.png",
+    "sha256": "86cac93734ad0dd43af6b21192b704b17e5e637a5bcb13da39cadbc116036b51"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入超长文件",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_16-invalid-2.png",
+    "sha256": "67d29daa6fb399e06831a215b6eac1051c234fe57e035198af093cc78510a2bf"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入15 个频段",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_16-invalid-3.png",
+    "sha256": "5bf3be61a38b1fcefc01066a4657cdfdaac45e7809fe8395a20afab0c9e0cb17"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入能量越界",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_16-invalid-4.png",
+    "sha256": "49cdfea70cd3d154b6cebdcb47d972511e0a6f0146bf18d9d5b33d3f9f92b897"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 312,
+    "input": "暂停时导入重复拍点",
+    "mode": "pause",
+    "side": "B",
+    "path": "screenshots/1440x900_16-invalid-5.png",
+    "sha256": "444265227d4a7c6668f60492922d5adfd192b7f108fa350fe2db988f295d3b07"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 0,
+    "input": "关闭提示，导入有效的自制本地表",
+    "mode": "ready",
+    "side": "C",
+    "path": "screenshots/1440x900_17-local.png",
+    "sha256": "8ba9db5d7dabf2fc179ef1d7ee6288ac6792dc8af8542ab874962d0f8431e357"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 55,
+    "input": "播放有效导入表至 F55",
+    "mode": "play",
+    "side": "C",
+    "path": "screenshots/1440x900_17b-local-playing.png",
+    "sha256": "71ca0beb48a52c606ced4bcc8fa805a9cc09f286046000b364c034f9fed7f38b"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T07",
+    "frame": 66,
+    "input": "播放中导入损坏 JSON，继续 11 帧",
+    "mode": "play",
+    "side": "C",
+    "path": "screenshots/1440x900_17c-running-error.png",
+    "sha256": "5fd6303b4d9a5e0c098ae6c5c921b74619e97f9d21c62006449075be6dc93f3a"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T08",
+    "frame": 0,
+    "input": "从导入表换回 B，高潮时复位",
+    "mode": "ready",
+    "side": "B",
+    "path": "screenshots/1440x900_18-restore.png",
+    "sha256": "7b9e1d073af398e1884d7e73c678f001d0ffa87f5dd2205324017d2da9a8fdc2"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T08",
+    "frame": 852,
+    "input": "重播并走过末帧",
+    "mode": "end",
+    "side": "B",
+    "path": "screenshots/1440x900_19-end.png",
+    "sha256": "7449a9b27e57a7058ef9a0497b8145560c5d5502da816edbacceb03b147eb380"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T08",
+    "frame": 1,
+    "input": "曲终重播，推进 1 帧",
+    "mode": "play",
+    "side": "B",
+    "path": "screenshots/1440x900_19b-restart.png",
+    "sha256": "afacdebee72f9ebd90130954c65ca5b6107ccf1786fe6847d878a90b334d4fa1"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "打开说明，右箭头不操作唱盘",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1440x900_20-guide.png",
+    "sha256": "e82a58c03b7a070126e83996b65f741c46ae34c7b38eb9c691c7223254bca8cd"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 1,
+    "input": "关说明，右箭头单步",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1440x900_20b-key-step.png",
+    "sha256": "66e24f6ea523b52d529783b30c674cc947c508a010b4d7c2743b3cc7a9ad8202"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "R 键复位",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1440x900_20c-key-reset.png",
+    "sha256": "66d2386b5a39cff47457ff8c98cffb2872204ebc1777a59a241838f9d9d72250"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 1236,
+    "input": "键盘单步、复位、空格播放，正常段 F1236 空格暂停",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1440x900_21-sunset.png",
+    "sha256": "dbeaa79d15978445c99f61eb84535f71f71b8444e87fb2a88727fdf60a20b99f"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 0,
+    "input": "刷新并回到实时时钟入口",
+    "mode": "ready",
+    "side": "A",
+    "path": "screenshots/1440x900_21b-reload.png",
+    "sha256": "da9d25dabcc1df2d8681bf4c4cf79bee7d283807258642d4723170a0e830326f"
+  },
+  {
+    "viewport": "1440x900",
+    "caseId": "T09",
+    "frame": 91,
+    "input": "刷新，使用真实动画时钟播放超过 90 帧，暂停",
+    "mode": "pause",
+    "side": "A",
+    "path": "screenshots/1440x900_22-live.png",
+    "sha256": "04b1930d037f751b59a26d636f1fc802727069fb2916358656581318d33b0f75"
+  }
+]

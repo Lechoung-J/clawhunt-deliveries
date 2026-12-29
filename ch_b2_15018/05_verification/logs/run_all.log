@@ -1,0 +1,311 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+
+PASS [C1 D1/00] two tray costs expected=[4, 3] actual=[4, 3]
+PASS [C1 D1/00] busy rejection atomic expected=[4, 3, 0, 1] actual=[4, 3, 0, 1]
+PASS [C1 D1/00] A/B [zone,heat,bake] +served expected=[0, 2, 3, 0, 4, 4, 0] actual=[0, 2, 3, 0, 4, 4, 0]
+PASS [C1 D1/00] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/01] A/B [zone,heat,bake] +served expected=[0, 1, 3, 0, 3, 4, 0] actual=[0, 1, 3, 0, 3, 4, 0]
+PASS [C1 D1/01] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/02] A/B [zone,heat,bake] +served expected=[1, 0, 3, 0, 2, 4, 0] actual=[1, 0, 3, 0, 2, 4, 0]
+PASS [C1 D1/02] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/03] A/B [zone,heat,bake] +served expected=[1, 0, 2, 0, 1, 4, 0] actual=[1, 0, 2, 0, 1, 4, 0]
+PASS [C1 D1/03] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/04] A/B [zone,heat,bake] +served expected=[1, 0, 1, 2, 0, 4, 0] actual=[1, 0, 1, 2, 0, 4, 0]
+PASS [C1 D1/04] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/05] A/B [zone,heat,bake] +served expected=[1, 0, 0, 2, 0, 3, 2] actual=[1, 0, 0, 2, 0, 3, 2]
+PASS [C1 D1/05] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/06] A/B [zone,heat,bake] +served expected=[1, 0, 0, 2, 0, 2, 2] actual=[1, 0, 0, 2, 0, 2, 2]
+PASS [C1 D1/06] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/07] A/B [zone,heat,bake] +served expected=[1, 0, 0, 2, 0, 1, 2] actual=[1, 0, 0, 2, 0, 1, 2]
+PASS [C1 D1/07] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/08] A/B [zone,heat,bake] +served expected=[1, 0, 0, 2, 0, 0, 5] actual=[1, 0, 0, 2, 0, 0, 5]
+PASS [C1 D1/08] no spare goods expected=[0, 0, 0] actual=[0, 0, 0]
+PASS [C1 D1/08] first receipts expected=[134, 75] actual=[134, 75]
+PASS [C1 D1/08] A/B [zone,heat,bake] +served expected=[1, 2, 4, 2, 3, 4, 5] actual=[1, 2, 4, 2, 3, 4, 5]
+PASS [C1 D1/09] A/B [zone,heat,bake] +served expected=[1, 1, 4, 2, 2, 4, 5] actual=[1, 1, 4, 2, 2, 4, 5]
+PASS [C1 D1/10] A/B [zone,heat,bake] +served expected=[2, 0, 4, 2, 1, 4, 5] actual=[2, 0, 4, 2, 1, 4, 5]
+PASS [C1 D1/11] A/B [zone,heat,bake] +served expected=[2, 0, 3, 3, 0, 4, 5] actual=[2, 0, 3, 3, 0, 4, 5]
+PASS [C1 D1/12] A/B [zone,heat,bake] +served expected=[2, 0, 2, 3, 0, 3, 5] actual=[2, 0, 2, 3, 0, 3, 5]
+PASS [C1 D1/13] A/B [zone,heat,bake] +served expected=[2, 0, 1, 3, 0, 2, 5] actual=[2, 0, 1, 3, 0, 2, 5]
+PASS [C1 D1/14] A/B [zone,heat,bake] +served expected=[2, 0, 0, 3, 0, 1, 7] actual=[2, 0, 0, 3, 0, 1, 7]
+PASS [C1 D1/15] A/B [zone,heat,bake] +served expected=[2, 0, 0, 3, 0, 0, 10] actual=[2, 0, 0, 3, 0, 0, 10]
+PASS [C1 D1/15] wave two expected=[159, 80, 0] actual=[159, 80, 0]
+PASS [C1 D1/15] same zone no heat expected=[0, 4] actual=[0, 4]
+PASS [C1 D1/19] same zone ready expected=[0, 2, 0] actual=[0, 2, 0]
+PASS [C1 D1/19] cooling 200->160 and 240->160 expected=[1, 3] actual=[1, 3]
+PASS [C1 D1/31] allow exactly step 36 only expected=[0, -1, 10, 3] actual=[0, -1, 10, 3]
+PASS [C1 D1/36] late leftover fee expected=[2, 7] actual=[2, 7]
+PASS [C1.GRID D1/00] oven0 zone0->1 load expected=[0, 0, 2, 3] actual=[0, 0, 2, 3]
+PASS [C1.GRID D1/02] oven0 zone0->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/04] oven0 zone0->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/05] oven0 zone0->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/00] oven0 zone0->2 load expected=[0, 1, 3, 4] actual=[0, 1, 3, 4]
+PASS [C1.GRID D1/03] oven0 zone0->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/06] oven0 zone0->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/07] oven0 zone0->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/00] oven0 zone0->3 load expected=[0, 2, 4, 4] actual=[0, 2, 4, 4]
+PASS [C1.GRID D1/04] oven0 zone0->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/07] oven0 zone0->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/08] oven0 zone0->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/05] oven0 zone1->1 load expected=[1, 0, 0, 3] actual=[1, 0, 0, 3]
+PASS [C1.GRID D1/05] oven0 zone1->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/07] oven0 zone1->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/08] oven0 zone1->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/05] oven0 zone1->2 load expected=[1, 1, 2, 4] actual=[1, 1, 2, 4]
+PASS [C1.GRID D1/07] oven0 zone1->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/10] oven0 zone1->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/11] oven0 zone1->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/05] oven0 zone1->3 load expected=[1, 2, 3, 4] actual=[1, 2, 3, 4]
+PASS [C1.GRID D1/08] oven0 zone1->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/11] oven0 zone1->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/12] oven0 zone1->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/07] oven0 zone2->1 load expected=[2, 0, 1, 3] actual=[2, 0, 1, 3]
+PASS [C1.GRID D1/08] oven0 zone2->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/10] oven0 zone2->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/11] oven0 zone2->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/07] oven0 zone2->2 load expected=[2, 1, 0, 4] actual=[2, 1, 0, 4]
+PASS [C1.GRID D1/07] oven0 zone2->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/10] oven0 zone2->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/11] oven0 zone2->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/07] oven0 zone2->3 load expected=[2, 2, 2, 4] actual=[2, 2, 2, 4]
+PASS [C1.GRID D1/09] oven0 zone2->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/12] oven0 zone2->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/13] oven0 zone2->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven0 zone3->1 load expected=[3, 0, 2, 3] actual=[3, 0, 2, 3]
+PASS [C1.GRID D1/10] oven0 zone3->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/12] oven0 zone3->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/13] oven0 zone3->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven0 zone3->2 load expected=[3, 1, 1, 4] actual=[3, 1, 1, 4]
+PASS [C1.GRID D1/09] oven0 zone3->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/12] oven0 zone3->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/13] oven0 zone3->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven0 zone3->3 load expected=[3, 2, 0, 4] actual=[3, 2, 0, 4]
+PASS [C1.GRID D1/08] oven0 zone3->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/11] oven0 zone3->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/12] oven0 zone3->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/00] oven1 zone0->1 load expected=[0, 0, 3, 3] actual=[0, 0, 3, 3]
+PASS [C1.GRID D1/03] oven1 zone0->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/05] oven1 zone0->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/06] oven1 zone0->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/00] oven1 zone0->2 load expected=[0, 1, 4, 4] actual=[0, 1, 4, 4]
+PASS [C1.GRID D1/04] oven1 zone0->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/07] oven1 zone0->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/08] oven1 zone0->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/00] oven1 zone0->3 load expected=[0, 2, 5, 4] actual=[0, 2, 5, 4]
+PASS [C1.GRID D1/05] oven1 zone0->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/08] oven1 zone0->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/09] oven1 zone0->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/06] oven1 zone1->1 load expected=[1, 0, 0, 3] actual=[1, 0, 0, 3]
+PASS [C1.GRID D1/06] oven1 zone1->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/08] oven1 zone1->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/09] oven1 zone1->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/06] oven1 zone1->2 load expected=[1, 1, 3, 4] actual=[1, 1, 3, 4]
+PASS [C1.GRID D1/09] oven1 zone1->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/12] oven1 zone1->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/13] oven1 zone1->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/06] oven1 zone1->3 load expected=[1, 2, 4, 4] actual=[1, 2, 4, 4]
+PASS [C1.GRID D1/10] oven1 zone1->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/13] oven1 zone1->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/14] oven1 zone1->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven1 zone2->1 load expected=[2, 0, 2, 3] actual=[2, 0, 2, 3]
+PASS [C1.GRID D1/10] oven1 zone2->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/12] oven1 zone2->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/13] oven1 zone2->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven1 zone2->2 load expected=[2, 1, 0, 4] actual=[2, 1, 0, 4]
+PASS [C1.GRID D1/08] oven1 zone2->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/11] oven1 zone2->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/12] oven1 zone2->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/08] oven1 zone2->3 load expected=[2, 2, 3, 4] actual=[2, 2, 3, 4]
+PASS [C1.GRID D1/11] oven1 zone2->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/14] oven1 zone2->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/15] oven1 zone2->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/09] oven1 zone3->1 load expected=[3, 0, 3, 3] actual=[3, 0, 3, 3]
+PASS [C1.GRID D1/12] oven1 zone3->1 preheated expected=[1, 0, 3] actual=[1, 0, 3]
+PASS [C1.GRID D1/14] oven1 zone3->1 not yet expected=[0, 1] actual=[0, 1]
+PASS [C1.GRID D1/15] oven1 zone3->1 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/09] oven1 zone3->2 load expected=[3, 1, 2, 4] actual=[3, 1, 2, 4]
+PASS [C1.GRID D1/11] oven1 zone3->2 preheated expected=[2, 0, 4] actual=[2, 0, 4]
+PASS [C1.GRID D1/14] oven1 zone3->2 not yet expected=[1, 1] actual=[1, 1]
+PASS [C1.GRID D1/15] oven1 zone3->2 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C1.GRID D1/09] oven1 zone3->3 load expected=[3, 2, 0, 4] actual=[3, 2, 0, 4]
+PASS [C1.GRID D1/09] oven1 zone3->3 preheated expected=[3, 0, 4] actual=[3, 0, 4]
+PASS [C1.GRID D1/12] oven1 zone3->3 not yet expected=[2, 1] actual=[2, 1]
+PASS [C1.GRID D1/13] oven1 zone3->3 ready expected=[-1, 0] actual=[-1, 0]
+PASS [C2 D1/35] before close expected=[12, 5, 96] actual=[12, 5, 96]
+PASS [C2 D1/36] expiry on close expected=["close", [0, 5], 5, 69, 12, 0] actual=["close", [0, 5], 5, 69, 12, 0]
+PASS [C2 D1/36] scrap entry expected=[1, 36, "scrap", 1, 2, 5] actual=[1, 36, "scrap", 1, 2, 5]
+PASS [C2 D2/00] no use after expiry expected=[12, 0, 69, -1, 1] actual=[12, 0, 69, -1, 1]
+PASS [C2 D2/00] old flour, fresh butter expected=[[2, 0, "use", 0, 1, 2], [2, 0, "use", 1, 4, 2]] actual=[[2, 0, "use", 0, 1, 2], [2, 0, "use", 1, 4, 2]]
+PASS [C2 D2/00] lot balances expected=[10, 6, 2] actual=[10, 6, 2]
+PASS [C2 D2/36] D2 expiry, fees, carry expected=[[10, 2], 12, 6, 0, 25] actual=[[10, 2], 12, 6, 0, 25]
+PASS [C2 D2/36] no stale lot on D3 expected=[3, 6, 3] actual=[3, 6, 3]
+PASS [C2 D1/08] FIFO splits a tray expected=[[1, 8, "use", 0, 1, 2], [1, 8, "use", 0, 3, 4]] actual=[[1, 8, "use", 0, 1, 2], [1, 8, "use", 0, 3, 4]]
+PASS [C2 D1/08] split remainder expected=2 actual=2
+PASS [C3.PEAK D3/00] fixture expected=[3.0, 12.0, 4.0, [3.0, 2.0, 3.0], 8.0, 16.0, 8.0, 40.0] actual=[3.0, 12.0, 4.0, [3.0, 2.0, 3.0], 8.0, 16.0, 8.0, 40.0]
+PASS [C3.PEAK D3/00] peak matches table expected=[12.0, 4.0, 3.0, 2.0, 3.0] actual=[12.0, 4.0, 3.0, 2.0, 3.0]
+PASS [C3.PEAK D3/11] D3 control expected=[206, 75, 5, 0] actual=[206, 75, 5, 0]
+PASS [C3.PEAK D3/12] eight deadlines expected=[4, 4, 4, 4, 4, 4, 4, 4] actual=[4, 4, 4, 4, 4, 4, 4, 4]
+PASS [C3.PEAK D3/12] orders and patience alive expected=[[3, 2, 3], 75, 5] actual=[[3, 2, 3], 75, 5]
+PASS [C3.PEAK D3/13] eight deadlines expected=[3, 3, 3, 3, 3, 3, 3, 3] actual=[3, 3, 3, 3, 3, 3, 3, 3]
+PASS [C3.PEAK D3/13] orders and patience alive expected=[[3, 2, 3], 75, 5] actual=[[3, 2, 3], 75, 5]
+PASS [C3.PEAK D3/14] eight deadlines expected=[2, 2, 2, 2, 2, 2, 2, 2] actual=[2, 2, 2, 2, 2, 2, 2, 2]
+PASS [C3.PEAK D3/14] orders and patience alive expected=[[3, 2, 3], 75, 5] actual=[[3, 2, 3], 75, 5]
+PASS [C3.PEAK D3/15] eight deadlines expected=[1, 1, 1, 1, 1, 1, 1, 1] actual=[1, 1, 1, 1, 1, 1, 1, 1]
+PASS [C3.PEAK D3/15] orders and patience alive expected=[[3, 2, 3], 75, 5] actual=[[3, 2, 3], 75, 5]
+PASS [C3.PEAK D3/16] exit at zero expected=[0, 35, 13, 206] actual=[0, 35, 13, 206]
+PASS [C3.PEAK D3/16] exit feedback expected=true actual=true
+PASS [C3.PEAK D3/17] no second penalty expected=[35, 13] actual=[35, 13]
+PASS [C3.PEAK D1/10] ready on deadline loses sale expected=[5, 45, 2, 96] actual=[5, 45, 2, 96]
+TRACE D1/01 input_before=FFFFMMQS cash=24 rep=70 profit=-72 food=[0, 0, 0] stock=28,11 queue=0 served=0 lost=0 oven[heat,bake]=[[1, 3], [3, 4]] phase=work
+TRACE D1/02 input_before=- cash=24 rep=70 profit=-72 food=[0, 0, 0] stock=28,11 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 3], [2, 4]] phase=work
+TRACE D1/03 input_before=- cash=24 rep=70 profit=-72 food=[0, 0, 0] stock=28,11 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 2], [1, 4]] phase=work
+TRACE D1/04 input_before=- cash=24 rep=70 profit=-72 food=[0, 0, 0] stock=28,11 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 1], [0, 4]] phase=work
+TRACE D1/05 input_before=- cash=38 rep=72 profit=-58 food=[0, 0, 0] stock=28,11 queue=3 served=2 lost=0 oven[heat,bake]=[[0, 0], [0, 3]] phase=work
+TRACE D1/06 input_before=- cash=38 rep=72 profit=-58 food=[0, 0, 0] stock=28,11 queue=3 served=2 lost=0 oven[heat,bake]=[[0, 0], [0, 2]] phase=work
+TRACE D1/07 input_before=- cash=38 rep=72 profit=-58 food=[0, 0, 0] stock=28,11 queue=3 served=2 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D1/08 input_before=- cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=28,11 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/09 input_before=WD cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=18,8 queue=0 served=5 lost=0 oven[heat,bake]=[[1, 4], [2, 4]] phase=work
+TRACE D1/10 input_before=- cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=18,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 4], [1, 4]] phase=work
+TRACE D1/11 input_before=- cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=18,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 3], [0, 4]] phase=work
+TRACE D1/12 input_before=- cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=18,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 2], [0, 3]] phase=work
+TRACE D1/13 input_before=- cash=62 rep=75 profit=-34 food=[0, 0, 0] stock=18,8 queue=5 served=5 lost=0 oven[heat,bake]=[[0, 1], [0, 2]] phase=work
+TRACE D1/14 input_before=- cash=78 rep=77 profit=-18 food=[0, 0, 0] stock=18,8 queue=3 served=7 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D1/15 input_before=E cash=111 rep=80 profit=15 food=[0, 0, 0] stock=14,6 queue=0 served=10 lost=0 oven[heat,bake]=[[1, 4], [0, 0]] phase=work
+TRACE D1/16 input_before=A cash=111 rep=80 profit=15 food=[0, 0, 0] stock=11,3 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 4], [2, 3]] phase=work
+TRACE D1/17 input_before=- cash=111 rep=80 profit=15 food=[0, 0, 0] stock=11,3 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 3], [1, 3]] phase=work
+TRACE D1/18 input_before=- cash=111 rep=80 profit=15 food=[0, 0, 0] stock=11,3 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 2], [0, 3]] phase=work
+TRACE D1/19 input_before=- cash=111 rep=80 profit=15 food=[0, 0, 0] stock=11,3 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 1], [0, 2]] phase=work
+TRACE D1/20 input_before=- cash=111 rep=80 profit=15 food=[0, 0, 2] stock=11,3 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D1/21 input_before=- cash=154 rep=85 profit=58 food=[0, 0, 0] stock=11,3 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/22 input_before=QS cash=154 rep=85 profit=58 food=[0, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[1, 3], [2, 4]] phase=work
+TRACE D1/23 input_before=- cash=154 rep=85 profit=58 food=[0, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 3], [1, 4]] phase=work
+TRACE D1/24 input_before=- cash=154 rep=85 profit=58 food=[0, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 2], [0, 4]] phase=work
+TRACE D1/25 input_before=- cash=154 rep=85 profit=58 food=[0, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 1], [0, 3]] phase=work
+TRACE D1/26 input_before=- cash=154 rep=85 profit=58 food=[2, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 0], [0, 2]] phase=work
+TRACE D1/27 input_before=- cash=154 rep=85 profit=58 food=[2, 0, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D1/28 input_before=- cash=154 rep=85 profit=58 food=[2, 3, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/29 input_before=- cash=154 rep=85 profit=58 food=[2, 3, 0] stock=3,1 queue=0 served=15 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/30 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/31 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/32 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/33 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/34 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/35 input_before=- cash=192 rep=90 profit=96 food=[0, 0, 0] stock=3,1 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D1/36 input_before=- cash=169 rep=90 profit=73 food=[0, 0, 0] stock=3,0 queue=0 served=20 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=close
+PASS [C3.WIN D1/36] night result expected=[169, 73, 90, 20, 0, 1, 3, "close"] actual=[169, 73, 90, 20, 0, 1, 3, "close"]
+PASS [C3.WIN D1/36] settle once expected=[1, "report", false, 0.0] actual=[1, "report", false, 0.0]
+PASS [C3.WIN D1/36] frozen statement expected=[36, 169, 1] actual=[36, 169, 1]
+TRACE D2/01 input_before=FFFFFFMMMMWA cash=49 rep=90 profit=-47 food=[0, 0, 0] stock=32,13 queue=0 served=0 lost=0 oven[heat,bake]=[[2, 4], [2, 3]] phase=work
+TRACE D2/02 input_before=- cash=49 rep=90 profit=-47 food=[0, 0, 0] stock=32,13 queue=0 served=0 lost=0 oven[heat,bake]=[[1, 4], [1, 3]] phase=work
+TRACE D2/03 input_before=- cash=49 rep=90 profit=-47 food=[0, 0, 0] stock=32,13 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 4], [0, 3]] phase=work
+TRACE D2/04 input_before=- cash=49 rep=90 profit=-47 food=[0, 0, 0] stock=32,13 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 3], [0, 2]] phase=work
+TRACE D2/05 input_before=- cash=49 rep=90 profit=-47 food=[0, 0, 0] stock=32,13 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 2], [0, 1]] phase=work
+TRACE D2/06 input_before=- cash=70 rep=93 profit=-26 food=[0, 0, 0] stock=32,13 queue=2 served=3 lost=0 oven[heat,bake]=[[0, 1], [0, 0]] phase=work
+TRACE D2/07 input_before=- cash=86 rep=95 profit=-10 food=[0, 0, 0] stock=32,13 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/08 input_before=QD cash=86 rep=95 profit=-10 food=[0, 0, 0] stock=24,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 3], [3, 4]] phase=work
+TRACE D2/09 input_before=- cash=86 rep=95 profit=-10 food=[0, 0, 0] stock=24,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 2], [2, 4]] phase=work
+TRACE D2/10 input_before=- cash=86 rep=95 profit=-10 food=[0, 0, 0] stock=24,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 1], [1, 4]] phase=work
+TRACE D2/11 input_before=- cash=86 rep=95 profit=-10 food=[2, 0, 0] stock=24,8 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 0], [0, 4]] phase=work
+TRACE D2/12 input_before=Q cash=86 rep=95 profit=-10 food=[2, 0, 0] stock=22,6 queue=0 served=5 lost=0 oven[heat,bake]=[[0, 2], [0, 3]] phase=work
+TRACE D2/13 input_before=- cash=100 rep=97 profit=4 food=[0, 0, 0] stock=22,6 queue=3 served=7 lost=0 oven[heat,bake]=[[0, 1], [0, 2]] phase=work
+TRACE D2/14 input_before=- cash=100 rep=97 profit=4 food=[2, 0, 0] stock=22,6 queue=3 served=7 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D2/15 input_before=E cash=133 rep=100 profit=37 food=[2, 0, 0] stock=18,4 queue=0 served=10 lost=0 oven[heat,bake]=[[2, 4], [0, 0]] phase=work
+TRACE D2/16 input_before=S cash=133 rep=100 profit=37 food=[2, 0, 0] stock=12,4 queue=0 served=10 lost=0 oven[heat,bake]=[[1, 4], [1, 4]] phase=work
+TRACE D2/17 input_before=- cash=133 rep=100 profit=37 food=[2, 0, 0] stock=12,4 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 4], [0, 4]] phase=work
+TRACE D2/18 input_before=- cash=133 rep=100 profit=37 food=[2, 0, 0] stock=12,4 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 3], [0, 3]] phase=work
+TRACE D2/19 input_before=- cash=133 rep=100 profit=37 food=[2, 0, 0] stock=12,4 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 2], [0, 2]] phase=work
+TRACE D2/20 input_before=- cash=133 rep=100 profit=37 food=[2, 0, 0] stock=12,4 queue=0 served=10 lost=0 oven[heat,bake]=[[0, 1], [0, 1]] phase=work
+TRACE D2/21 input_before=- cash=182 rep=100 profit=86 food=[0, 0, 1] stock=12,4 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/22 input_before=WD cash=182 rep=100 profit=86 food=[0, 0, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 4], [2, 4]] phase=work
+TRACE D2/23 input_before=- cash=182 rep=100 profit=86 food=[0, 0, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 3], [1, 4]] phase=work
+TRACE D2/24 input_before=- cash=182 rep=100 profit=86 food=[0, 0, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 2], [0, 4]] phase=work
+TRACE D2/25 input_before=- cash=182 rep=100 profit=86 food=[0, 0, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 1], [0, 3]] phase=work
+TRACE D2/26 input_before=- cash=182 rep=100 profit=86 food=[0, 2, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 0], [0, 2]] phase=work
+TRACE D2/27 input_before=- cash=182 rep=100 profit=86 food=[0, 2, 1] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 0], [0, 1]] phase=work
+TRACE D2/28 input_before=- cash=182 rep=100 profit=86 food=[0, 2, 4] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/29 input_before=- cash=182 rep=100 profit=86 food=[0, 2, 4] stock=2,1 queue=0 served=16 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/30 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/31 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/32 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/33 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/34 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/35 input_before=- cash=231 rep=100 profit=135 food=[0, 0, 1] stock=2,1 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D2/36 input_before=- cash=206 rep=100 profit=110 food=[0, 0, 0] stock=2,0 queue=0 served=21 lost=0 oven[heat,bake]=[[0, 0], [0, 0]] phase=close
+PASS [C3.WIN D2/36] night result expected=[206, 110, 100, 21, 0, 3, 2, "close"] actual=[206, 110, 100, 21, 0, 3, 2, "close"]
+PASS [C3.WIN D2/36] settle once expected=[2, "report", false, 0.0] actual=[2, "report", false, 0.0]
+PASS [C3.WIN D2/36] frozen statement expected=[36, 206, 2] actual=[36, 206, 2]
+TRACE D3/01 input_before=FFFFFFMMMMWA cash=86 rep=100 profit=-10 food=[0, 0, 0] stock=31,13 queue=0 served=0 lost=0 oven[heat,bake]=[[2, 4], [2, 3]] phase=work
+TRACE D3/02 input_before=- cash=86 rep=100 profit=-10 food=[0, 0, 0] stock=31,13 queue=0 served=0 lost=0 oven[heat,bake]=[[1, 4], [1, 3]] phase=work
+TRACE D3/03 input_before=- cash=86 rep=100 profit=-10 food=[0, 0, 0] stock=31,13 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 4], [0, 3]] phase=work
+TRACE D3/04 input_before=- cash=86 rep=100 profit=-10 food=[0, 0, 0] stock=31,13 queue=0 served=0 lost=0 oven[heat,bake]=[[0, 3], [0, 2]] phase=work
+TRACE D3/05 input_before=- cash=86 rep=100 profit=-10 food=[0, 0, 0] stock=31,13 queue=5 served=0 lost=0 oven[heat,bake]=[[0, 2], [0, 1]] phase=work
+TRACE D3/06 input_before=- cash=100 rep=100 profit=4 food=[1, 0, 0] stock=31,13 queue=3 served=2 lost=0 oven[heat,bake]=[[0, 1], [0, 0]] phase=work
+TRACE D3/07 input_before=D cash=116 rep=100 profit=20 food=[1, 0, 0] stock=25,10 queue=1 served=4 lost=0 oven[heat,bake]=[[0, 0], [3, 4]] phase=work
+TRACE D3/08 input_before=W cash=116 rep=100 profit=20 food=[1, 0, 0] stock=21,10 queue=1 served=4 lost=0 oven[heat,bake]=[[0, 3], [2, 4]] phase=work
+TRACE D3/09 input_before=- cash=116 rep=95 profit=20 food=[1, 0, 0] stock=21,10 queue=0 served=4 lost=1 oven[heat,bake]=[[0, 2], [1, 4]] phase=work
+TRACE D3/10 input_before=- cash=116 rep=95 profit=20 food=[1, 0, 0] stock=21,10 queue=0 served=4 lost=1 oven[heat,bake]=[[0, 1], [0, 4]] phase=work
+TRACE D3/11 input_before=- cash=116 rep=95 profit=20 food=[1, 2, 0] stock=21,10 queue=0 served=4 lost=1 oven[heat,bake]=[[0, 0], [0, 3]] phase=work
+TRACE D3/12 input_before=Q cash=139 rep=98 profit=43 food=[0, 0, 0] stock=19,8 queue=5 served=7 lost=1 oven[heat,bake]=[[0, 3], [0, 2]] phase=work
+TRACE D3/13 input_before=- cash=139 rep=98 profit=43 food=[0, 0, 0] stock=19,8 queue=5 served=7 lost=1 oven[heat,bake]=[[0, 2], [0, 1]] phase=work
+TRACE D3/14 input_before=- cash=172 rep=100 profit=76 food=[0, 0, 0] stock=19,8 queue=2 served=10 lost=1 oven[heat,bake]=[[0, 1], [0, 0]] phase=work
+TRACE D3/15 input_before=S cash=186 rep=100 profit=90 food=[0, 0, 0] stock=13,8 queue=0 served=12 lost=1 oven[heat,bake]=[[0, 0], [1, 4]] phase=work
+TRACE D3/16 input_before=E cash=186 rep=100 profit=90 food=[0, 0, 0] stock=9,6 queue=0 served=12 lost=1 oven[heat,bake]=[[2, 4], [0, 4]] phase=work
+TRACE D3/17 input_before=- cash=186 rep=100 profit=90 food=[0, 0, 0] stock=9,6 queue=0 served=12 lost=1 oven[heat,bake]=[[1, 4], [0, 3]] phase=work
+TRACE D3/18 input_before=- cash=186 rep=100 profit=90 food=[0, 0, 0] stock=9,6 queue=0 served=12 lost=1 oven[heat,bake]=[[0, 4], [0, 2]] phase=work
+TRACE D3/19 input_before=- cash=186 rep=100 profit=90 food=[0, 0, 0] stock=9,6 queue=0 served=12 lost=1 oven[heat,bake]=[[0, 3], [0, 1]] phase=work
+TRACE D3/20 input_before=- cash=186 rep=100 profit=90 food=[0, 3, 0] stock=9,6 queue=0 served=12 lost=1 oven[heat,bake]=[[0, 2], [0, 0]] phase=work
+TRACE D3/21 input_before=A cash=210 rep=100 profit=114 food=[0, 0, 0] stock=6,3 queue=4 served=15 lost=1 oven[heat,bake]=[[0, 1], [1, 3]] phase=work
+TRACE D3/22 input_before=- cash=232 rep=100 profit=136 food=[0, 0, 0] stock=6,3 queue=2 served=17 lost=1 oven[heat,bake]=[[0, 0], [0, 3]] phase=work
+TRACE D3/23 input_before=E cash=232 rep=100 profit=136 food=[0, 0, 0] stock=2,1 queue=2 served=17 lost=1 oven[heat,bake]=[[0, 3], [0, 2]] phase=work
+TRACE D3/24 input_before=- cash=232 rep=100 profit=136 food=[0, 0, 0] stock=2,1 queue=2 served=17 lost=1 oven[heat,bake]=[[0, 2], [0, 1]] phase=work
+TRACE D3/25 input_before=- cash=232 rep=90 profit=136 food=[3, 0, 0] stock=2,1 queue=0 served=17 lost=3 oven[heat,bake]=[[0, 1], [0, 0]] phase=work
+TRACE D3/26 input_before=- cash=232 rep=90 profit=136 food=[3, 0, 2] stock=2,1 queue=0 served=17 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/27 input_before=- cash=232 rep=90 profit=136 food=[3, 0, 2] stock=2,1 queue=0 served=17 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/28 input_before=- cash=232 rep=90 profit=136 food=[3, 0, 2] stock=2,1 queue=0 served=17 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/29 input_before=- cash=232 rep=90 profit=136 food=[3, 0, 2] stock=2,1 queue=0 served=17 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/30 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/31 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/32 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/33 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/34 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/35 input_before=- cash=275 rep=95 profit=179 food=[0, 0, 0] stock=2,1 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=work
+TRACE D3/36 input_before=- cash=252 rep=95 profit=156 food=[0, 0, 0] stock=2,0 queue=0 served=22 lost=3 oven[heat,bake]=[[0, 0], [0, 0]] phase=win
+PASS [C3.WIN D3/36] night result expected=[252, 156, 95, 22, 3, 1, 2, "win"] actual=[252, 156, 95, 22, 3, 1, 2, "win"]
+PASS [C3.WIN D3/36] settle once expected=[3, "report", false, 0.0] actual=[3, "report", false, 0.0]
+PASS [C3.WIN D3/36] frozen statement expected=[36, 252, 3] actual=[36, 252, 3]
+PASS [C3.RESET D1/00] R1 funds,queue,steps,elapsed,rate,clock expected=[96, 0, 0, 0.0, 1, false] actual=[96, 0, 0, 0.0, 1, false]
+PASS [C3.RESET D1/00] R1 active Timer nodes expected=0 actual=0
+PASS [C3.RESET D1/00] R1 signals expected=[18, 18, 18] actual=[18, 18, 18]
+PASS [C3.RESET D1/00] R1 identical to fresh scene expected=true actual=true
+PASS [C3.RESET D1/00] exactly one click expected=[84, 18] actual=[84, 18]
+PASS [C3.RESET D1/05] dirty run expected=[5, 5, 4, 0.5, true] actual=[5, 5, 4, 0.5, true]
+PASS [C3.RESET D1/00] R2 funds,queue,steps,elapsed,rate,clock expected=[96, 0, 0, 0.0, 1, false] actual=[96, 0, 0, 0.0, 1, false]
+PASS [C3.RESET D1/00] R2 active Timer nodes expected=0 actual=0
+PASS [C3.RESET D1/00] R2 signals expected=[18, 18, 18] actual=[18, 18, 18]
+PASS [C3.RESET D1/00] R2 identical to fresh scene expected=true actual=true
+PASS [C3.RESET D1/00] exactly one click expected=[84, 18] actual=[84, 18]
+PASS [C3.RESET D1/05] dirty run expected=[5, 5, 4, 0.5, true] actual=[5, 5, 4, 0.5, true]
+PASS [C3.RESET D1/00] R3 funds,queue,steps,elapsed,rate,clock expected=[96, 0, 0, 0.0, 1, false] actual=[96, 0, 0, 0.0, 1, false]
+PASS [C3.RESET D1/00] R3 active Timer nodes expected=0 actual=0
+PASS [C3.RESET D1/00] R3 signals expected=[18, 18, 18] actual=[18, 18, 18]
+PASS [C3.RESET D1/00] R3 identical to fresh scene expected=true actual=true
+PASS [C3.RESET D1/00] exactly one click expected=[84, 18] actual=[84, 18]
+PASS [C3.RESET D1/00] three consecutive keys expected=true actual=true
+PASS [C3.LOSS D3/36] late expected=[108, 65, "loss"] actual=[108, 65, "loss"]
+PASS [C3.LOSS D3/36] overspend expected=[96, 95, "loss"] actual=[96, 95, "loss"]
+PASS [C3.LOSS D1/00] credit blocked expected=[0, 37, 96] actual=[0, 37, 96]
+PASS [C3.LOSS D1/36] bankruptcy expected=["broke", -59, 37, 1] actual=["broke", -59, 37, 1]
+PASS [C3.LOSS D3/36] idle path expected=[13, -83, 0, "loss"] actual=[13, -83, 0, "loss"]
+PASS [C3.LIMIT D3/36] threshold 1 expected=[106, 90, "loss"] actual=[106, 90, "loss"]
+PASS [C3.LIMIT D3/36] threshold 2 expected=[107, 90, "win"] actual=[107, 90, "win"]
+PASS [C3.LIMIT D3/36] threshold 3 expected=[132, 83, "loss"] actual=[132, 83, "loss"]
+PASS [C3.LIMIT D3/36] threshold 4 expected=[132, 84, "win"] actual=[132, 84, "win"]
+PASS [INPUT D1/00] jitter applied expected=true actual=true
+PASS [INPUT D1/00] same seed expected=true actual=true
+PASS [INPUT D1/00] pointer loads A expected=[0, 2] actual=[0, 2]
+PASS [INPUT D1/01] normal 1.5s expected=1 actual=1
+PASS [INPUT D1/05] fast 1.5s expected=5 actual=5
+PASS [INPUT D1/05] modal pauses expected=[5, 2, false] actual=[5, 2, false]
+PASS [INPUT D1/05] paused planning expected=[5, 1] actual=[5, 1]
+PASS [INPUT D1/36] catch-up stops at close expected=[36, 1, "report", 0.0] actual=[36, 1, "report", 0.0]
+SUITE PASS checks=200 failures=0 exit=0
