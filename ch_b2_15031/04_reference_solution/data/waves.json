@@ -1,0 +1,14 @@
+{
+  "units": {
+    "archer":{"name":"灰弩手","hp":30,"attack":12,"range":5,"stride":1,"priority":"near"},
+    "hound":{"name":"焦牙兽","hp":23,"attack":10,"range":1,"stride":2,"priority":"near"},
+    "seer":{"name":"烬祷师","hp":28,"attack":11,"range":6,"stride":1,"priority":"weak"},
+    "king":{"name":"熔冠领主","hp":64,"attack":18,"range":2,"stride":1,"priority":"near"}
+  },
+  "priority":{"near":["distance","hp","index"],"weak":["hp","distance","index"]},
+  "waves":[
+    {"name":"断桥哨站", "line":[["archer","B2"],["hound","E2"]]},
+    {"name":"余烬长阶", "line":[["seer","D1"],["hound","A2"],["archer","F2"]]},
+    {"name":"熔冠王庭", "line":[["king","C2"],["seer","F1"],["hound","B1"]]}
+  ]
+}

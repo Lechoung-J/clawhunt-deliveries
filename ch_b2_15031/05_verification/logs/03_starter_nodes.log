@@ -1,0 +1,14 @@
+03_starter_nodes | 02_starter | godot --headless --path . --script res://tests/nodes.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+
+Field expected=true actual=true
+Interface/HUD expected=true actual=true
+Camera2D expected=true actual=true
+Pulse expected=true actual=true
+Chime expected=true actual=true
+navigation expected=[2, "D5", 2, "skill"] actual=[2, "D5", 2, "skill"]
+no damage expected=[32, 28, 46] actual=[32, 28, 46]
+no combat timer expected=true actual=true
+no simulator expected=false actual=false
+STARTER PASS
+PROCESS_EXIT=0

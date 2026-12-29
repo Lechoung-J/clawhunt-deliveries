@@ -1,0 +1,9 @@
+{
+  "ap": 3, "move": {"cost":1,"range":2}, "guard": {"cost":1,"percent":50},
+  "attack_cost":2, "skill_cost":2,
+  "party":[
+    {"id":"tide", "name":"汐弥", "role":"潮汐术士", "cell":"B5", "hp":32, "attack":7, "range":4, "skill":"涌潮", "power":6, "reach":5, "cd":1, "kind":"wet"},
+    {"id":"arc", "name":"朔羽", "role":"引雷游侠", "cell":"C5", "hp":28, "attack":9, "range":4, "skill":"雷击", "power":8, "reach":5, "cd":2, "kind":"bolt"},
+    {"id":"wall", "name":"赫岩", "role":"烬铁卫士", "cell":"E5", "hp":46, "attack":11, "range":1, "skill":"裂地", "power":14, "reach":2, "cd":3, "kind":"quake", "splash":7, "radius":1}
+  ]
+}

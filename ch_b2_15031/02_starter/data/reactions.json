@@ -1,0 +1,7 @@
+{
+  "wet": {"ttl":2, "cap":2, "max_effect":"失温", "move_at_cap":0},
+  "bolt": {"ttl":1, "cap":1},
+  "wet+bolt": {"clear":["wet","bolt"], "damage_by_stack":[12,16], "grant":"shock", "ttl":2},
+  "shock+attack": {"name":"过载", "true_damage":5, "clear":["shock"]},
+  "tick":"after_enemy_phase"
+}

@@ -1,0 +1,3 @@
+05_reference_start | 04_reference_solution | godot --headless --path . --quit-after 12
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+PROCESS_EXIT=0

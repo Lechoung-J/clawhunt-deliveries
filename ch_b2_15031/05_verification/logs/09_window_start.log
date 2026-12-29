@@ -1,0 +1,4 @@
+09_window_start | 04_reference_solution | godot --path . --quit-after 35
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5 Pro
+PROCESS_EXIT=0

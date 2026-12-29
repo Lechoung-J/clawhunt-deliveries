@@ -1,0 +1,39 @@
+{
+  "title":"灰烬编年史",
+  "version":1,
+  "total":100,
+  "pass_score":100,
+  "prerequisites":["REQ-07","独立导入与启动通过","清单一致且无越界素材","无脚本或渲染报错","执行负对照并确认其失败原因"],
+  "method":"按子项全得或零分，两条轨道核对同一事实，不重复加分。数值为整数，文本看语义，步骤从 1 起，R 不计步。若自动轨与界面冲突则相应子项不得分。",
+  "sequence_file":"04_reference_solution/data/sequences.json",
+  "evidence":"05_verification/logs/06_suite.log",
+  "cases":[
+    {
+      "id":"C1","requirement":"REQ-01","also":["REQ-04","REQ-06"],"points":30,
+      "start":"R 后第 1 波，B2 灰弩手 HP 30，无状态",
+      "checks":[
+        {"id":"C1a","points":8,"input":["1sB2"],"sample_steps":[1],"expected":"B2 HP 24，潮湿 1 层 2T。汐弥 AP 1 CD 1。","tolerance":0,"fail_example":"本次施法立即少一回合","log":"C1.01 wet"},
+        {"id":"C1b","points":12,"input":["1sB2","2sB2","e","e"],"sample_steps":[2,3,4],"expected":"8+12，HP 4，潮湿和雷痕均清除。感电 2T、1T、消失。朔羽 CD 2、1、0。","tolerance":0,"fail_example":"只扣 8，或感电永久驻留","log":"C1.02 shock / C1.03 tick / C1.04 expiration"},
+        {"id":"C1c","points":10,"input":["R 后 2sB2 1sB2","R 后 1sB2 2sE2","R 后 relay 1–43"],"sample_steps":[2,8,32,33,43],"expected":"错序 B2 HP 16，异目标 B2/E2 为 24/15。第 8 步过载加 5。第 32 步失温 2 层 2T，HP 58。第 33 步 4+16 后 HP 38。第 43 步 11+5 后 HP 22，感电消失。","tolerance":0,"fail_example":"跨目标引爆或二层照加 12","log":"C1.reverse / C1.split / C1.freeze / C3.shock on high / C3.overload on high"}
+      ]
+    },
+    {
+      "id":"C2","requirement":"REQ-02","also":["REQ-04","REQ-05","REQ-06"],"points":30,
+      "start":"R 后汐弥 B5 HP 32，灰弩手 B2 攻击 12",
+      "checks":[
+        {"id":"C2a","points":15,"input":["e"],"sample_steps":[1],"expected":"B5 高掩远射 12×0.5=6，HP 26。焦牙兽至 E4，赫岩 HP 36。","tolerance":0,"fail_example":"先攻击其他目标或扣 7","log":"C2.01 B5 high / C3.focus.01"},
+        {"id":"C2b","points":9,"input":["1d","e","R 后 relay 1–16"],"sample_steps":[2,7,16],"expected":"高掩叠防御扣 3，HP 29，新回合取消防御。relay 第 7 步赫岩近战受 5，16 步低掩防御受 4，平地受 12。","tolerance":0,"fail_example":"近战套高掩或低掩向上取整","log":"C2.guard result/reset / C3.relay.07 / C3.relay.16"},
+        {"id":"C2c","points":6,"input":["自动边界依序检查高掩远程基础值 1、低掩防御 0、高掩防御 -8","R 后 relay 1–8"],"sample_steps":[1,2,3,8],"expected":"三个边界均为 0。界面第 8 步过量伤害后 HP 0，不产生负血或回血。","tolerance":0,"fail_example":"最少强扣 1 或出现负伤害","log":"C2.boundary / C3.overload"}
+      ]
+    },
+    {
+      "id":"C3","requirement":"REQ-03","also":["REQ-04","REQ-05","REQ-06","REQ-07"],"points":40,
+      "start":"每条路线从独立 R 初态出发，站位 B5/C5/E5，HP 32/28/46，均 3 AP、CD 0",
+      "checks":[
+        {"id":"C3a","points":16,"input":["relay 全 50 步"],"sample_steps":[9,24,50],"expected":"第 3 回合波 2，第 6 回合波 3，第 10 回合胜利，击退 8，HP 6/1/11，1018 分。合法输入两次复现完全相同，非法操作无消耗。","tolerance":0,"fail_example":"第二波早胜、换波回血或多走一轮","log":"C3.wave2 / C3.wave3 / C3.relay settlement / UI.relay.50 / rules.reject"},
+        {"id":"C3b","points":9,"input":["focus 全 7 步"],"sample_steps":[1,5,6,7],"expected":"第 5 回合赫岩倒下，第 6 回合汐弥倒下，第 7 回合朔羽倒下，第 1 波失败，全员 HP 0，0 分，结算锁定。","tolerance":0,"fail_example":"失败后敌人继续攻击或战场无结算","log":"C3.focus settlement / UI.focus.07 / C3.focus terminal locked"},
+        {"id":"C3c","points":15,"input":["胜负各按 R","连续三轮 1sB2 2sB2 3mE3 e 立即 R","等待敌方动作窗口后再连按三次 R"],"sample_steps":[1,2,3],"expected":"每次均返回第 1 波第 1 回合，HP/AP/CD、位置、敌群、地形与初态一致，状态、旧战报和特效清空。计时停止且剩余 0，计时及两路绘制信号各 1，分数 106。","tolerance":0,"fail_example":"延迟挨打、按一次响应两次或残留冷却","log":"R after relay / R after focus / R1 immediate / R2 immediate / R3 immediate / R3 delayed / R burst"}
+      ]
+    }
+  ]
+}

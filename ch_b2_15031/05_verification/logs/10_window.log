@@ -1,0 +1,70 @@
+10_window | 04_reference_solution | godot --path . --script res://tests/window.gd -- <run>/screenshots
+Godot Engine v4.7.2.stable.official.ed1daf0bf
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5 Pro
+
+DISPLAY macOS renderer=gl_compatibility
+FRAME 01_deployment size=(1152, 720) save=0
+FRAME 02_wet size=(1152, 720) save=0
+FRAME 03_shock size=(1152, 720) save=0
+INPUT relay/3 3mE3
+INPUT relay/4 3sE2
+INPUT relay/5 1d
+INPUT relay/6 2d
+INPUT relay/7 e
+INPUT relay/8 1aB2
+INPUT relay/9 3aE2
+INPUT relay/10 1sA2
+INPUT relay/11 2sA2
+INPUT relay/12 3mE2
+INPUT relay/13 3aF2
+INPUT relay/14 1d
+INPUT relay/15 2d
+INPUT relay/16 e
+INPUT relay/17 3sF2
+INPUT relay/18 2mD4
+INPUT relay/19 2aF2
+INPUT relay/20 1mC4
+INPUT relay/21 1sD1
+INPUT relay/22 e
+INPUT relay/23 2sD1
+INPUT relay/24 1aD1
+INPUT relay/25 1sC2
+INPUT relay/26 2mE3
+INPUT relay/27 2aF1
+INPUT relay/28 3mF2
+INPUT relay/29 3aF1
+INPUT relay/30 1d
+INPUT relay/31 e
+INPUT relay/32 1sC2
+FRAME 04_frost size=(1152, 720) save=0
+INPUT relay/33 2sC2
+INPUT relay/34 3sF1
+INPUT relay/35 1d
+INPUT relay/36 2d
+INPUT relay/37 e
+INPUT relay/38 1aC3
+INPUT relay/39 1mB5
+INPUT relay/40 2aC3
+INPUT relay/41 2d
+INPUT relay/42 3mD2
+INPUT relay/43 3aC2
+INPUT relay/44 e
+INPUT relay/45 1sC2
+INPUT relay/46 2sC2
+INPUT relay/47 3aC2
+INPUT relay/48 2d
+INPUT relay/49 e
+INPUT relay/50 1aD3
+FRAME 05_victory size=(1152, 720) save=0
+INPUT focus/1 e
+FRAME 06_high_cover size=(1152, 720) save=0
+INPUT focus/2 e
+INPUT focus/3 e
+INPUT focus/4 e
+INPUT focus/5 e
+INPUT focus/6 e
+INPUT focus/7 e
+FRAME 07_defeat size=(1152, 720) save=0
+FRAME 08_restart size=(1152, 720) save=0
+WINDOW PASS
+PROCESS_EXIT=0

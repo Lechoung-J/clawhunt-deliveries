@@ -1,0 +1,5 @@
+{
+  "size":6, "high":["B5","E3","C2"], "low":["C5","D4","A3","F2"],
+  "ranged_percent":{"high":50, "low":75, "open":100}, "melee_percent":100,
+  "rounding":"floor_once", "directions":[[0,-1],[-1,0],[1,0],[0,1]]
+}
